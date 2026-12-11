@@ -219,7 +219,7 @@
 <script>
 import { defineAsyncComponent, defineComponent } from 'vue';
 import { mapGetters, mapState } from 'vuex';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import { getCachedCatalogGroups, loadCatalogIndex } from '../utils/saCatalogIndex';
 import {
   allEntries,

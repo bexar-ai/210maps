@@ -4,7 +4,7 @@
 // Tier 1: Cloud-native STAC Gazetteer v1.0.0 Parquet on Source Cooperative via hyparquet
 //         HTTP Range requests (997k Bexar County addresses, streets, subdivisions & civic POIs).
 
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import { isInBexar } from './saConstants';
 import {
   hasCachedRowGroup,

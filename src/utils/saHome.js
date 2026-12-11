@@ -5,7 +5,7 @@
 
 import { Link } from 'stac-js';
 import removeMarkdown from 'remove-markdown';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import { isCogAsset } from './mapAssets';
 
 const PARQUET_TYPES = ['application/vnd.apache.parquet', 'application/x-parquet'];

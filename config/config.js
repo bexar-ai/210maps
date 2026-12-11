@@ -1,4 +1,4 @@
-import { cleanStacEntity } from './src/utils/saStacClean.js';
+import { cleanStacEntity } from '../src/utils/saStacClean.js';
 
 export default {
   // The 210maps San Antonio open-data mirror on Source Cooperative.

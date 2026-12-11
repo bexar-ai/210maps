@@ -18,7 +18,7 @@ import yargs from "yargs";
 
 // Read JSON files using fs instead of require
 const configSchema = JSON.parse(
-  readFileSync(new URL("./config.schema.json", import.meta.url), "utf-8")
+  readFileSync(new URL("./config/config.schema.json", import.meta.url), "utf-8")
 );
 const package_ = JSON.parse(
   readFileSync(new URL("./package.json", import.meta.url), "utf-8")
@@ -32,7 +32,7 @@ const optionsForType = (type) =>
     .filter(([, schema]) => isSchemaType(schema, type))
     .map(([key]) => key);
 
-const defaultConfigPath = fileURLToPath(new URL("./config.js", import.meta.url));
+const defaultConfigPath = fileURLToPath(new URL("./config/config.js", import.meta.url));
 
 // Parse an array-typed option from a single environment variable value.
 // A full JSON array (e.g. '[{"label":"a","url":"b"}]') is used as-is, which

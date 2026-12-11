@@ -20,7 +20,7 @@ export default defineConfig({
       // defines CONFIG_FROM_ENV (see vite.config.js). A component spec reaches
       // src/merged-config.js through the auth utilities, so both are supplied
       // here: the shipped defaults, and no environment overrides.
-      '@stac-browser-external-config': path.resolve(__dirname, './config.js'),
+      '@stac-browser-external-config': path.resolve(__dirname, './config/config.js'),
     },
   },
 })

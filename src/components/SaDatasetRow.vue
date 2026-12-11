@@ -60,7 +60,7 @@ import { mapState } from 'vuex';
 import BIconImage from '~icons/bi/image';
 import BIconMap from '~icons/bi/map';
 import BIconTable from '~icons/bi/table';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import StacLink from './StacLink.vue';
 
 function formatUpdatedShort(iso) {

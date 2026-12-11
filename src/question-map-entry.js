@@ -5,7 +5,7 @@
 import maplibregl from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import './question-map-entry.css';
-import { MAP_CONSTRAINTS } from '../basemaps.config.js';
+import { MAP_CONSTRAINTS } from '../config/basemaps.config.js';
 import {
   DEFAULT_QUESTION_BASEMAP_URL,
   buildQuestionMapLayers,

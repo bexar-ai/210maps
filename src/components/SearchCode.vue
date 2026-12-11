@@ -29,7 +29,7 @@
 <script>
 import { defineComponent, defineAsyncComponent } from 'vue';
 import { BTabs, BTab } from 'bootstrap-vue-next';
-import generators, { defaultGenerator } from '../../codeGenerators.config.js';
+import generators, { defaultGenerator } from '../../config/codeGenerators.config.js';
 import BrowserStorage from '../browser-store';
 import { mapState } from 'vuex/dist/vuex.cjs.js';
 

@@ -52,7 +52,7 @@
 <script>
 import { defineComponent } from 'vue';
 import { mapGetters } from 'vuex';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 
 // Mounted at upstream's footer-start widget hook via widgets.config.js.
 // Carries the quiet community attribution and last-updated date instead of a top banner.

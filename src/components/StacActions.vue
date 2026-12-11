@@ -11,7 +11,7 @@
 import { defineComponent } from 'vue';
 import ActionButton from './ActionButton.vue';
 import Favorite from '../actions/stac/Favorite';
-import StacActionsConfig from '../../stacActions.config';
+import StacActionsConfig from '../../config/stacActions.config';
 
 export default defineComponent({
   name: 'StacActions',

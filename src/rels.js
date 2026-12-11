@@ -1,5 +1,5 @@
 import { hierarchical, pagination, queryables } from "stac-js/src/relationtypes.js";
-import { stacNavigation, hidden } from "../relationTypes.config.js";
+import { stacNavigation, hidden } from "../config/relationTypes.config.js";
 
 // STAC relation types
 

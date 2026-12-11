@@ -1,4 +1,4 @@
-import { ignoreMetadata } from '../fields.config.js';
+import { ignoreMetadata } from '../config/fields.config.js';
 
 const ignoredFields = {
   CatalogLike: [

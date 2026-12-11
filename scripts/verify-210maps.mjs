@@ -2,7 +2,7 @@
 //
 // Usage:
 //   SB_catalogUrl=http://localhost:8081/catalog.json SB_pathPrefix=/ node_modules/.bin/vite --port 8080 --strictPort &
-//   node verify-210maps.mjs [baseUrl] [catalogUrl]
+//   node scripts/verify-210maps.mjs [baseUrl] [catalogUrl]
 //
 // Screenshots are saved to ./verify-out (override with VERIFY_OUT).
 // Set CHROME to a Chromium binary to skip Playwright's own browser lookup.

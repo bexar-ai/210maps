@@ -502,8 +502,8 @@ import BIconClipboard from '~icons/bi/clipboard';
 import BIconLink45deg from '~icons/bi/link-45deg';
 import BIconSearch from '~icons/bi/search';
 import BIconXLg from '~icons/bi/x-lg';
-import { MAP_CONSTRAINTS } from '../../basemaps.config';
-import homeConfig from '../../home.config';
+import { MAP_CONSTRAINTS } from '../../config/basemaps.config';
+import homeConfig from '../../config/home.config';
 import {
   FEATURED_AGENT_QUESTIONS,
   QUESTION_THEMES,

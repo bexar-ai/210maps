@@ -6,7 +6,7 @@
 
 <script>
 import { defineAsyncComponent } from 'vue';
-import widgetConfig from '../../widgets.config';
+import widgetConfig from '../../config/widgets.config';
 
 export default {
   name: 'WidgetHook',

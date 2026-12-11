@@ -17,7 +17,7 @@ const registry = JSON.parse(fs.readFileSync(
 const listedCatalogs = registry.links.filter(
   link => link.rel === 'child' && link['portolan_registry:status'] !== 'removed'
 );
-import CONFIG from '../../config.js';
+import CONFIG from '../../config/config.js';
 
 test.describe('STAC Browser Data Source Selection', () => {
   // ensure every test uses the mocked registry response

@@ -93,7 +93,7 @@
 import { defineComponent } from 'vue';
 import BIconChevronDown from '~icons/bi/chevron-down';
 import BIconCodeSlash from '~icons/bi/code-slash';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import { querySnippets } from '../utils/saHome';
 import StacLink from './StacLink.vue';
 

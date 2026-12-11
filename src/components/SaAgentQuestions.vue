@@ -305,7 +305,7 @@ import BIconChevronRight from '~icons/bi/chevron-right';
 import BIconClipboard from '~icons/bi/clipboard';
 import BIconSearch from '~icons/bi/search';
 import BIconXLg from '~icons/bi/x-lg';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import {
   FEATURED_AGENT_QUESTIONS,
   QUESTION_THEMES,

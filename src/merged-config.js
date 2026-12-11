@@ -1,4 +1,4 @@
-import defaultConfig from "../config.js";
+import defaultConfig from "../config/config.js";
 import externalConfig from "@stac-browser-external-config";
 
 export default Object.assign(

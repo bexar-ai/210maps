@@ -296,7 +296,7 @@ import BIconCheck2 from '~icons/bi/check2';
 import BIconChevronDown from '~icons/bi/chevron-down';
 import BIconDownload from '~icons/bi/download';
 import BIconLink45deg from '~icons/bi/link-45deg';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import { buildBytesByKey } from '../utils/saNeighborhood3d';
 import {
   aquiferPlain,

@@ -6,7 +6,7 @@ export default {
   'footer-start': [
     {
       id: 'SaFooter',
-      component: defineAsyncComponent(() => import('./src/components/SaFooter.vue'))
+      component: defineAsyncComponent(() => import('../src/components/SaFooter.vue'))
     }
   ]
 };

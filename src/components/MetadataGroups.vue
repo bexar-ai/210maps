@@ -56,7 +56,7 @@ import { isoDuration } from "@musement/iso-duration";
 import { mapState } from "vuex";
 // Register custom fields for the metadata rendering
  
-import "../../fields.config";
+import "../../config/fields.config";
 
 export default {
   name: "MetadataGroups",

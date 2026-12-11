@@ -48,10 +48,10 @@ Keep site-local changes isolated to these files so `git pull upstream main` stay
 
 | File | Owns |
 | --- | --- |
-| `config.js` | Catalog URL, title, `enforcedColorMode: "light"`, `/` pathPrefix, hash routing |
-| `basemaps.config.js` | Earth basemaps and San Antonio / Bexar County `MAP_CONSTRAINTS` |
-| `home.config.js` | Starter dataset IDs & example San Antonio places, catalog base URL, official source / repo / issue URLs, footer columns |
-| `widgets.config.js` | Mounts `SaFooter` at upstream's `footer-start` hook |
+| `config/config.js` | Catalog URL, title, `enforcedColorMode: "light"`, `/` pathPrefix, hash routing |
+| `config/basemaps.config.js` | Earth basemaps and San Antonio / Bexar County `MAP_CONSTRAINTS` |
+| `config/home.config.js` | Starter dataset IDs & example San Antonio places, catalog base URL, official source URLs, footer columns |
+| `config/widgets.config.js` | Mounts `SaFooter` at upstream's `footer-start` hook |
 | `src/locales/en/custom.json` | Plain civic noun overrides ("Dataset", "Topic", "Files & Downloads", "Table Preview") and `sa.*` UI strings |
 | `src/theme/variables.scss` | `$sa-*` Alamo × ObsidianUI color, type, concentric radius, hairline shadow and motion tokens (single source of truth) |
 | `src/theme/custom.scss` | Page width, translucent header, softened survey grid, ObsidianUI card/control/map overrides, all from `$sa-*` variables |
@@ -62,7 +62,7 @@ Keep site-local changes isolated to these files so `git pull upstream main` stay
 | `src/utils/saHome.js`, `saProjections.js`, `saGeocoder.js`, `saDuckdb.js`, `saFeatureFormat.js`, `saStacClean.js`, `saVoxelRenderer.js` | `index.json` hydration, Popular ranking, EPSG:2278/3857 projections, tiered geocoding, lazy DuckDB-WASM lookups, map attribute formatting, STAC sanitization, and Canvas2D isometric voxel renderer |
 | `src/components/SaFooter.vue` | Quiet community attribution, last-updated date, official portal links and link columns |
 | `tests/unit/saHome.spec.js` | Unit tests for hydration, search ranking, projections, geocoding helpers, location relevance and snippets |
-| `verify-210maps.mjs` | Playwright smoke check of a running build (branding, search, address briefing, map constraints, console errors) |
+| `scripts/verify-210maps.mjs` | Playwright smoke check of a running build (branding, search, address briefing, map constraints, console errors) |
 | `scripts/generate-seo.mjs` | Build-time generator emitting `llms.txt`, `llms-full.txt`, `robots.txt`, `sitemap.xml`, and static `schema.org/Dataset` HTML pages under `dist/datasets/` |
 | `.github/workflows/deploy.yml` | GitHub Pages build & publish (`SB_pathPrefix="/"`, `SB_historyMode="hash"`, `cname: 210maps.com`) |
 

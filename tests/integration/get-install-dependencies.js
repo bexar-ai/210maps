@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 
-import generators from '../../codeGenerators.config.js';
+import generators from '../../config/codeGenerators.config.js';
 import { Link } from 'stac-js';
 
 const language = process.argv[2];

@@ -15,7 +15,7 @@ import { writeFileSync, mkdirSync } from 'fs';
 import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
-import generators from '../../codeGenerators.config.js';
+import generators from '../../config/codeGenerators.config.js';
 import { Link } from 'stac-js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));

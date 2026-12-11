@@ -100,7 +100,7 @@ import { BOffcanvas } from 'bootstrap-vue-next';
 import { mapGetters, mapState } from 'vuex';
 import BIconChevronRight from '~icons/bi/chevron-right';
 import BIconGridFill from '~icons/bi/grid-fill';
-import homeConfig from '../../home.config';
+import homeConfig from '../../config/home.config';
 import {
   buildSidebarCategories,
   getCachedCatalogGroups,
