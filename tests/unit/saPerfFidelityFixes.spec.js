@@ -4,7 +4,7 @@ import StacBrowser from '../../src/StacBrowser.vue';
 import { SHARE_QUERY_KEYS, isInBexar } from '../../src/utils/saConstants';
 import { rowAnswerFor } from '../../src/utils/saDuckdb';
 import { formatFieldValue, humanizeFieldName, pickFeatureTitle } from '../../src/utils/saFeatureFormat';
-import { formatPhotonLabel, geocodeAddress } from '../../src/utils/saGeocoder';
+import { geocodeAddress, normalizeGazetteerQuery } from '../../src/utils/saGeocoder';
 import { DEFAULT_BYTES, buildBytesByKey, detectCoverage } from '../../src/utils/saNeighborhood3d';
 import { floodPlain, zoningPlain } from '../../src/utils/saPlainLanguage';
 import {
@@ -351,31 +351,19 @@ describe('Data fidelity & performance regression suite', () => {
       });
     });
 
-    it('deduplicates repeated city tokens in formatPhotonLabel', () => {
-      expect(formatPhotonLabel({ name: 'San Antonio', city: 'San Antonio' })).toBe('San Antonio');
-      expect(formatPhotonLabel({ housenumber: '300', street: 'Alamo Plaza', city: 'San Antonio', postcode: '78205' }))
-        .toBe('300 Alamo Plaza, San Antonio, 78205');
+    it('normalizes accented and punctuated queries per stac-gazetteer nfd-strip-marks-lower/1', () => {
+      expect(normalizeGazetteerQuery('300 Álamo Plz., San Antonio!')).toBe('300 alamo plz san antonio');
+      expect(normalizeGazetteerQuery("  O'Connor  Rd.  ")).toBe("o'connor rd");
     });
 
-    it('rejects Photon city-centroid fallback when query did not ask for San Antonio', async () => {
-      vi.spyOn(globalThis, 'fetch').mockImplementation(async url => {
-        if (String(url).includes('geocode.arcgis.com')) {
-          return { ok: true, json: async () => ({ candidates: [] }) };
-        }
-        return {
-          ok: true,
-          json: async () => ({
-            features: [
-              {
-                geometry: { coordinates: [-98.49514, 29.4246] },
-                properties: { name: 'San Antonio', city: 'San Antonio', type: 'city', osm_value: 'city' }
-              }
-            ]
-          })
-        };
-      });
+    it('returns empty hits with zero external API calls when gazetteer collection is unreachable', async () => {
+      const fetchSpy = vi.spyOn(globalThis, 'fetch').mockResolvedValue({ ok: false, status: 404 });
       const hits = await geocodeAddress('NonexistentPlace99999');
       expect(hits).toEqual([]);
+      for (const [url] of fetchSpy.mock.calls) {
+        expect(String(url)).not.toContain('geocode.arcgis.com');
+        expect(String(url)).not.toContain('photon.komoot.io');
+      }
     });
   });
 

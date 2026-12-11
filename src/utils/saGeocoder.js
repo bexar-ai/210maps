@@ -1,22 +1,35 @@
-// Tiered zero-API-key geocoding & local San Antonio civic place autocomplete.
+// Pure zero-API cloud-native geocoding & local San Antonio civic place autocomplete.
 //
 // Tier 0: Local public/data/sa_places.json (799 neighborhoods, districts, ZIPs, parks) — <1ms.
-// Tier 1: ArcGIS World Geocoder (CORS-clean, Bexar-bounded, forStorage=false).
-// Tier 2: Photon (photon.komoot.io/api) fallback.
+// Tier 1: Cloud-native STAC Gazetteer v1.0.0 Parquet on Source Cooperative via hyparquet
+//         HTTP Range requests (997k Bexar County addresses, streets, subdivisions & civic POIs).
 
+import homeConfig from '../../home.config';
 import { isInBexar } from './saConstants';
+import {
+  hasCachedRowGroup,
+  normalizeGazetteerQuery,
+  queryGazetteer,
+  warmGazetteer as warmGazetteerIndex
+} from './saGazetteer';
 import { fold } from './saHome';
 
-const BEXAR_EXTENT = '-98.81,29.11,-98.12,29.76';
-const SA_CENTER = '-98.4936,29.4241';
+const GAZETTEER_COLLECTION_URL =
+  homeConfig.gazetteerCollectionUrl
+  || `${String(homeConfig.catalogBaseUrl || 'https://data.source.coop/isaaccorley/210maps').replace(/\/+$/, '')}/boundaries/bexar-gazetteer/collection.json`;
 
 const KIND_LABELS = {
+  city: 'Municipality',
   district: 'Council District',
   neighborhood: 'Neighborhood',
-  school: 'School District',
+  subdivision: 'Subdivision',
+  school: 'School',
+  school_district: 'School District',
   zip: 'ZIP Code',
   historic: 'Historic District',
   park: 'City Park',
+  civic: 'Civic Facility',
+  street: 'Street',
   address: 'Address'
 };
 
@@ -24,6 +37,14 @@ let placesPromise = null;
 
 export function placeKindLabel(kind) {
   return KIND_LABELS[kind] || 'Place';
+}
+
+export function warmGazetteer() {
+  return warmGazetteerIndex(GAZETTEER_COLLECTION_URL);
+}
+
+export function hasCachedAddressLookup(query) {
+  return hasCachedRowGroup(GAZETTEER_COLLECTION_URL, query);
 }
 
 export function loadLocalPlaces(baseUrl = import.meta.env.BASE_URL || '/') {
@@ -76,7 +97,6 @@ export function searchLocalPlaces(places, query, limit = 5) {
     else {
       score = 25;
     }
-    // Slight preference for districts, neighborhoods, and ZIPs over parks on ties.
     if (place.k === 'zip' || place.k === 'district' || place.k === 'neighborhood') {
       score += 5;
     }
@@ -102,7 +122,7 @@ export function searchLocalPlaces(places, query, limit = 5) {
     .map(s => s.item);
 }
 
-// Heuristic: should we also ask the external geocoder for street addresses / POIs?
+// Heuristic: should we prioritize street/address results from the cloud-native gazetteer?
 export function looksLikeAddressQuery(query) {
   if (typeof query !== 'string') {
     return false;
@@ -126,146 +146,25 @@ export function looksLikeAddressQuery(query) {
   return q.includes(' ') && q.length >= 6;
 }
 
-export function formatPhotonLabel(props = {}) {
-  const street = [props.housenumber, props.street].filter(Boolean).join(' ').trim();
-  const main = props.name && props.name !== street ? String(props.name).trim() : street;
-  const rawParts = [main, street && main !== street ? street : '', props.city || 'San Antonio', props.postcode];
-  const seen = new Set();
-  const parts = [];
-  for (const part of rawParts) {
-    const clean = String(part || '').trim();
-    if (!clean) continue;
-    const key = clean.toLowerCase();
-    if (seen.has(key)) continue;
-    seen.add(key);
-    parts.push(clean);
-  }
-  return parts.join(', ');
-}
-
-function isGenericCityFallback(props, queryFolded) {
-  const type = String(props?.type || '').toLowerCase();
-  const osmValue = String(props?.osm_value || '').toLowerCase();
-  if (type !== 'city' && osmValue !== 'city' && type !== 'county' && osmValue !== 'county') {
-    return false;
-  }
-  const nameFolded = fold(props?.name || '').trim();
-  return Boolean(nameFolded) && !queryFolded.includes(nameFolded);
-}
-
 export async function suggestAddresses(query, signal) {
-  const params = new URLSearchParams({
-    f: 'json',
-    text: query,
-    searchExtent: BEXAR_EXTENT,
-    location: SA_CENTER,
-    countryCode: 'USA',
-    maxSuggestions: '4'
+  return queryGazetteer(query, {
+    collectionUrl: GAZETTEER_COLLECTION_URL,
+    limit: 5,
+    signal,
+    boundsCheck: isInBexar,
+    kindLabelFn: placeKindLabel
   });
-  const res = await fetch(
-    `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/suggest?${params}`,
-    { signal }
-  );
-  if (!res.ok) {
-    throw new Error(`ArcGIS suggest HTTP ${res.status}`);
-  }
-  const data = await res.json();
-  return (data.suggestions || [])
-    .filter(s => !s.isCollection && typeof s.text === 'string')
-    .map(s => ({
-      kind: 'address',
-      kindLabel: 'Address',
-      label: s.text.replace(/, USA$/i, ''),
-      subtitle: '',
-      magicKey: s.magicKey,
-      source: 'arcgis'
-    }));
 }
 
-export async function geocodeAddress(query, magicKey = null, signal = undefined) {
-  const params = new URLSearchParams({
-    f: 'json',
-    SingleLine: query,
-    searchExtent: BEXAR_EXTENT,
-    location: SA_CENTER,
-    countryCode: 'USA',
-    maxLocations: '4',
-    outFields: 'Match_addr,Addr_type,Postal,City,Nbrhd',
-    forStorage: 'false'
+export async function geocodeAddress(query, _unusedKey = null, signal = undefined) {
+  const hits = await queryGazetteer(query, {
+    collectionUrl: GAZETTEER_COLLECTION_URL,
+    limit: 4,
+    signal,
+    boundsCheck: isInBexar,
+    kindLabelFn: placeKindLabel
   });
-  if (magicKey) {
-    params.set('magicKey', magicKey);
-  }
-  try {
-    const res = await fetch(
-      `https://geocode.arcgis.com/arcgis/rest/services/World/GeocodeServer/findAddressCandidates?${params}`,
-      { signal }
-    );
-    if (res.ok) {
-      const data = await res.json();
-      const qFolded = fold(query).trim();
-      const hits = (data.candidates || [])
-        .filter(c => {
-          if (!c.location || !isInBexar(c.location.x, c.location.y)) {
-            return false;
-          }
-          // Reject low-confidence locality/city centroid fallbacks when the query did not ask for that city.
-          const addrType = String(c.attributes?.Addr_type || '').toLowerCase();
-          if (addrType === 'locality' || addrType === 'subadmin') {
-            const addrFolded = fold((c.attributes?.Match_addr || c.address || '').split(',')[0] || '').trim();
-            if (addrFolded && !qFolded.includes(addrFolded)) {
-              return false;
-            }
-          }
-          return true;
-        })
-        .map(c => ({
-          kind: 'address',
-          kindLabel: 'Address',
-          label: (c.attributes?.Match_addr || c.address || query).replace(/, USA$/i, ''),
-          lon: c.location.x,
-          lat: c.location.y,
-          postal: c.attributes?.Postal || null,
-          source: 'arcgis'
-        }));
-      if (hits.length > 0) {
-        return hits;
-      }
-    }
-  }
-  catch (err) {
-    if (err?.name === 'AbortError') {
-      throw err;
-    }
-  }
-
-  // Tier 2 fallback: Photon (CORS *, zero API key)
-  const pParams = new URLSearchParams({
-    q: query.toLowerCase().includes('san antonio') ? query : `${query} San Antonio TX`,
-    lat: '29.4241',
-    lon: '-98.4936',
-    bbox: BEXAR_EXTENT,
-    limit: '4'
-  });
-  const pRes = await fetch(`https://photon.komoot.io/api/?${pParams}`, { signal });
-  if (!pRes.ok) {
-    return [];
-  }
-  const pData = await pRes.json();
-  const qFolded = fold(query).trim();
-  return (pData.features || [])
-    .filter(f => (
-      f.geometry?.coordinates
-      && isInBexar(f.geometry.coordinates[0], f.geometry.coordinates[1])
-      && !isGenericCityFallback(f.properties, qFolded)
-    ))
-    .map(f => ({
-      kind: 'address',
-      kindLabel: 'Address',
-      label: formatPhotonLabel(f.properties),
-      lon: f.geometry.coordinates[0],
-      lat: f.geometry.coordinates[1],
-      postal: f.properties?.postcode || null,
-      source: 'photon'
-    }));
+  return hits;
 }
+
+export { normalizeGazetteerQuery };

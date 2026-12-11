@@ -136,14 +136,16 @@ import BIconTable from '~icons/bi/table';
 import { isInBexar } from '../utils/saConstants';
 import {
   geocodeAddress,
+  hasCachedAddressLookup,
   loadLocalPlaces,
   looksLikeAddressQuery,
   searchLocalPlaces,
-  suggestAddresses
+  suggestAddresses,
+  warmGazetteer
 } from '../utils/saGeocoder';
 import { filterEntries } from '../utils/saHome';
 
-const REMOTE_DEBOUNCE_MS = 220;
+const REMOTE_DEBOUNCE_MS = 85;
 
 export default defineComponent({
   name: 'SaSearchBox',
@@ -257,6 +259,9 @@ export default defineComponent({
     loadLocalPlaces().then(places => {
       this.localPlaces = places;
     });
+    this._warmTimer = setTimeout(() => {
+      warmGazetteer();
+    }, 600);
     this._onDocPointerDown = event => {
       if (this.$refs.root && !this.$refs.root.contains(event.target)) {
         this.focused = false;
@@ -278,6 +283,7 @@ export default defineComponent({
   },
   beforeUnmount() {
     clearTimeout(this._suggestTimer);
+    clearTimeout(this._warmTimer);
     this._suggestController?.abort();
     this._geocodeController?.abort();
     document.removeEventListener('pointerdown', this._onDocPointerDown);
@@ -287,6 +293,7 @@ export default defineComponent({
     onFocus() {
       this.focused = true;
       this.$emit('focusSearch');
+      warmGazetteer();
       if (this.trimmedQuery.length >= 3 && this.remoteSuggestions.length === 0) {
         this.scheduleRemoteSuggest(this.trimmedQuery);
       }
@@ -307,15 +314,16 @@ export default defineComponent({
       this._suggestController?.abort();
       this.searchingRemote = false;
 
-      if (!query || query.length < 3 || (!looksLikeAddressQuery(query) && this.localMatches.length >= 3)) {
+      if (!query || query.length < 3 || (!looksLikeAddressQuery(query) && this.localMatches.length >= 4)) {
         this.remoteSuggestions = [];
         return;
       }
 
+      const delay = hasCachedAddressLookup(query) ? 0 : REMOTE_DEBOUNCE_MS;
       this._suggestTimer = setTimeout(async () => {
         const controller = new AbortController();
         this._suggestController = controller;
-        this.searchingRemote = true;
+        this.searchingRemote = delay > 0;
         try {
           const hits = await suggestAddresses(query, controller.signal);
           if (!controller.signal.aborted) {
@@ -332,7 +340,7 @@ export default defineComponent({
             this.searchingRemote = false;
           }
         }
-      }, REMOTE_DEBOUNCE_MS);
+      }, delay);
     },
     onKeydown(event) {
       if (event.key === 'Escape') {

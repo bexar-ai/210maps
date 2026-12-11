@@ -153,6 +153,7 @@ export default {
   siteUrl: 'https://210maps.com',
   llmsUrl: 'https://210maps.com/llms.txt',
   catalogBaseUrl: 'https://data.source.coop/isaaccorley/210maps',
+  gazetteerCollectionUrl: 'https://data.source.coop/isaaccorley/210maps/boundaries/bexar-gazetteer/collection.json',
   qgisPluginUrl: 'https://plugins.qgis.org/plugins/portolan_registry_qgis/',
 
   officialSiteUrl: 'https://data.sanantonio.gov/',
