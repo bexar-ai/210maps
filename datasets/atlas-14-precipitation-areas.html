@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NOAA Atlas 14 Precipitation Areas — San Antonio Open Data | 210maps</title>
+  <meta name="description" content="Atlas14PrecipitationAreas. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas…">
+  <link rel="canonical" href="https://210maps.com/datasets/atlas-14-precipitation-areas.html">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms-full.txt" title="Complete 210maps LLM catalog">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://210maps.com/datasets/atlas-14-precipitation-areas.html">
+  <meta property="og:title" content="NOAA Atlas 14 Precipitation Areas · 210maps">
+  <meta property="og:description" content="Atlas14PrecipitationAreas. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NOAA Atlas 14 Precipitation Areas · 210maps">
+  <meta name="twitter:description" content="Atlas14PrecipitationAreas. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Dataset",
+  "name": "NOAA Atlas 14 Precipitation Areas",
+  "identifier": "atlas-14-precipitation-areas",
+  "description": "Atlas14PrecipitationAreas. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas 14 rainfall zones, detention, and Low Impact Development (LID) areas.",
+  "url": "https://210maps.com/datasets/atlas-14-precipitation-areas.html",
+  "sameAs": "https://210maps.com/#/infrastructure-utilities/atlas-14-precipitation-areas/collection.json",
+  "keywords": [
+    "Bexar County",
+    "San Antonio",
+    "Storm Water",
+    "atlas 14",
+    "infrastructure-utilities",
+    "rainfall areas"
+  ],
+  "isAccessibleForFree": true,
+  "inLanguage": "en-US",
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "San Antonio, Bexar County, Texas, USA",
+    "geo": {
+      "@type": "GeoShape",
+      "box": "29.11 -98.81 29.76 -98.12"
+    }
+  },
+  "dateModified": "2026-12-06",
+  "creator": {
+    "@type": "Organization",
+    "name": "City of San Antonio GIS",
+    "url": "https://data.sanantonio.gov/"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "includedInDataCatalog": {
+    "@type": "DataCatalog",
+    "name": "210maps — San Antonio Open Data",
+    "url": "https://210maps.com/"
+  },
+  "isPartOf": {
+    "@type": "DataCatalog",
+    "name": "210maps",
+    "url": "https://210maps.com/"
+  },
+  "distribution": [
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "application/vnd.apache.parquet",
+      "contentUrl": "https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/atlas-14-precipitation-areas/atlas-14-precipitation-areas.parquet",
+      "contentSize": "272.7 KB"
+    },
+    {
+      "@type": "DataDownload",
+      "encodingFormat": "text/html",
+      "contentUrl": "https://210maps.com/#/infrastructure-utilities/atlas-14-precipitation-areas/collection.json"
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="https://210maps.com/">210maps</a> &rsaquo;
+    <a href="https://210maps.com/datasets/">Datasets</a> &rsaquo;
+    <a href="https://210maps.com/datasets/#infrastructure-utilities">Infrastructure, Parks &amp; Sensors</a> &rsaquo;
+    <span>NOAA Atlas 14 Precipitation Areas</span>
+  </nav>
+
+  <article class="card">
+    <div class="pills">
+      <span class="pill pill-map">Interactive map</span>
+      <span class="pill pill-topic">Infrastructure, Parks &amp; Sensors</span>
+    </div>
+    <h1>NOAA Atlas 14 Precipitation Areas</h1>
+    <p class="lead">Atlas14PrecipitationAreas. Published by the City of San Antonio Public Works Department (PWD) Storm Water Division covering drainage infrastructure, NOAA Atlas 14 rainfall zones, detention, and Low Impact Development (LID) areas.</p>
+
+    <div class="actions">
+      <a class="btn-primary" href="https://210maps.com/#/infrastructure-utilities/atlas-14-precipitation-areas/collection.json">Explore Interactive Map on 210maps &rarr;</a>
+      <a class="btn-secondary" href="https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/atlas-14-precipitation-areas/atlas-14-precipitation-areas.parquet">Download Parquet (272.7 KB)</a>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="meta-k">Records</div>
+        <div class="meta-v">5</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">File Size</div>
+        <div class="meta-v">272.7 KB</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Format</div>
+        <div class="meta-v">GeoParquet + PMTiles</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Coordinate System</div>
+        <div class="meta-v">EPSG:2278</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Published By</div>
+        <div class="meta-v">GIS Data</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Last Updated</div>
+        <div class="meta-v">2026-12-06</div>
+      </div>
+    </div>
+
+    <h2>Query Directly with DuckDB</h2>
+    <pre><code>INSTALL spatial; LOAD spatial;
+-- Geometry coordinates are stored in EPSG:2278.
+SELECT * FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/atlas-14-precipitation-areas/atlas-14-precipitation-areas.parquet&#39;) LIMIT 10;</code></pre>
+  </article>
+
+  <section class="card" aria-labelledby="related-heading">
+  <h2 id="related-heading" style="margin-top:0;">More in Infrastructure, Parks &amp; Sensors</h2>
+  <ul class="list">
+    <li><a href="https://210maps.com/datasets/bexar-county-capital-projects.html">
+      <span class="item-title">Bexar County Public Works Capital Improvement Projects (Flood &amp; Road CIPs)</span>
+      <span class="item-meta">91 records &middot; Interactive map</span>
+    </a></li>
+    <li><a href="https://210maps.com/datasets/bond-project-line.html">
+      <span class="item-title">Bond Projects (Current Lines)</span>
+      <span class="item-meta">134 records &middot; Interactive map</span>
+    </a></li>
+    <li><a href="https://210maps.com/datasets/bond-project-lines.html">
+      <span class="item-title">Bond Project Lines</span>
+      <span class="item-meta">138 records &middot; Interactive map</span>
+    </a></li>
+    <li><a href="https://210maps.com/datasets/bond-project-lines-2012.html">
+      <span class="item-title">2012 Bond Project Lines</span>
+      <span class="item-meta">60 records &middot; Interactive map</span>
+    </a></li>
+    <li><a href="https://210maps.com/datasets/bond-project-points.html">
+      <span class="item-title">Bond Project Points</span>
+      <span class="item-meta">308 records &middot; Interactive map</span>
+    </a></li>
+    <li><a href="https://210maps.com/datasets/bond-project-points-2012.html">
+      <span class="item-title">2012 Bond Project Points</span>
+      <span class="item-meta">92 records &middot; Interactive map</span>
+    </a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+</body>
+</html>

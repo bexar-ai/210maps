@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" role="img" aria-labelledby="title desc">
+  <title id="title">210maps — Alamo Civic Map Mark</title>
+  <desc id="desc">Civic cobalt map-grid badge featuring the Alamo facade silhouette, arched River Walk portal with gold emblem, and deep teal river wave.</desc>
+  <defs>
+    <clipPath id="alamo-clip">
+      <rect x="16" y="16" width="480" height="480" rx="80" ry="80"/>
+    </clipPath>
+  </defs>
+  <rect x="16" y="16" width="480" height="480" rx="80" ry="80" fill="#005ea2"/>
+  <g clip-path="url(#alamo-clip)" stroke="#ffffff" stroke-opacity="0.18" stroke-width="4" fill="none">
+    <line x1="136" y1="16" x2="136" y2="496"/>
+    <line x1="256" y1="16" x2="256" y2="496"/>
+    <line x1="376" y1="16" x2="376" y2="496"/>
+    <line x1="16" y1="136" x2="496" y2="136"/>
+    <line x1="16" y1="256" x2="496" y2="256"/>
+    <line x1="16" y1="376" x2="496" y2="376"/>
+  </g>
+  <rect x="24" y="24" width="464" height="464" rx="72" ry="72" fill="none" stroke="#ffffff" stroke-opacity="0.26" stroke-width="5"/>
+  <!-- Alamo facade silhouette -->
+  <path d="M 92 368 L 92 222 L 158 222 L 158 182 C 158 118 202 88 256 88 C 310 88 354 118 354 182 L 354 222 L 420 222 L 420 368 Z" fill="#ffffff"/>
+  <!-- Upper parapet slit window -->
+  <rect x="242" y="132" width="28" height="44" rx="14" fill="#005ea2"/>
+  <!-- Arched entry portal -->
+  <path d="M 186 368 L 186 274 A 70 70 0 0 1 326 274 L 326 368 Z" fill="#0d6e6e"/>
+  <!-- Civic gold medallion inside arch -->
+  <circle cx="256" cy="274" r="30" fill="#ffffff"/>
+  <circle cx="256" cy="274" r="16" fill="#d97706"/>
+  <!-- River Walk wave base -->
+  <path d="M 92 348 Q 146 328 200 348 T 312 348 T 420 344 L 420 404 L 92 404 Z" fill="#0d6e6e"/>
+</svg>

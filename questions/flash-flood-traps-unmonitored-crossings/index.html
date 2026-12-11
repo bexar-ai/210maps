@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All 156 City crossings and 49 flood deaths sit outside HALT sensor coverage — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Every one of San Antonio&#39;s 156 mapped low-water crossings lies more than 500 meters from Bexar County&#39;s 93 HALT flood sensors (closest is 1,336 m; median 6.4 k…">
+  <link rel="canonical" href="https://210maps.com/questions/flash-flood-traps-unmonitored-crossings/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/flash-flood-traps-unmonitored-crossings/">
+  <meta property="og:title" content="All 156 City crossings and 49 flood deaths sit outside HALT sensor coverage — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Every one of San Antonio&#39;s 156 mapped low-water crossings lies more than 500 meters from Bexar County&#39;s 93 HALT flood sensors (closest is 1,336 m; median 6.4 k…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="All 156 City crossings and 49 flood deaths sit outside HALT sensor coverage — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Every one of San Antonio&#39;s 156 mapped low-water crossings lies more than 500 meters from Bexar County&#39;s 93 HALT flood sensors (closest is 1,336 m; median 6.4 k…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "All 156 City crossings and 49 flood deaths sit outside HALT sensor coverage",
+  "description": "Every one of San Antonio's 156 mapped low-water crossings lies more than 500 meters from Bexar County's 93 HALT flood sensors (closest is 1,336 m; median 6.4 km), reflecting a jurisdictional split between County HALT sensors on suburban roads and City crossings inside the urban core. Of 53 documented flood fatalities across 33 sites (1993-2026), 49 deaths at 30 sites occurred more than 500 meters from a HALT sensor, and 48 deaths (29 sites) lack an active County flood CIP project within 500 meters, including the June 2025 Perrin Beitel flash flood site (11 deaths, 10.9 km from the nearest HALT sensor).",
+  "url": "https://210maps.com/questions/flash-flood-traps-unmonitored-crossings/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Water, Flood &amp; Climate</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Water, Flood &amp; Climate</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">After the deadly June 2025 Beitel Creek flash flood, which historic flood-fatality sites and low-water crossings still sit more than 500 meters from a Bexar County HALT flood sensor and lack a county flood project?</p>
+    <h1>All 156 City crossings and 49 flood deaths sit outside HALT sensor coverage</h1>
+    <p class="lead">Every one of San Antonio&#39;s 156 mapped low-water crossings lies more than 500 meters from Bexar County&#39;s 93 HALT flood sensors (closest is 1,336 m; median 6.4 km), reflecting a jurisdictional split between County HALT sensors on suburban roads and City crossings inside the urban core. Of 53 documented flood fatalities across 33 sites (1993-2026), 49 deaths at 30 sites occurred more than 500 meters from a HALT sensor, and 48 deaths (29 sites) lack an active County flood CIP project within 500 meters, including the June 2025 Perrin Beitel flash flood site (11 deaths, 10.9 km from the nearest HALT sensor).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/flash-flood-traps-unmonitored-crossings/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for flood-fatalities-bexar, low-water-crossings, bexar-halt-flood-sensors, and bexar-county-capital-projects. Reproject all layers to EPSG:2278 in DuckDB, compute nearest-sensor distances from every flood-fatality site and low-water crossing to the 93 HALT sensors, flag locations &gt;500 meters away (1,640 ft), and cross-check which unmonitored sites overlap active Bexar County flood CIP projects." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Unmonitored City Crossings</div>
+      <div class="kpi-val">156 / 156</div>
+      <div class="kpi-detail">100% &gt;500 m from HALT; 155 lack active County CIP</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Unmonitored Flood Deaths</div>
+      <div class="kpi-val">49 / 53</div>
+      <div class="kpi-detail">30 of 33 fatality sites &gt;500 m from HALT</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Beitel Creek (Jun 2025)</div>
+      <div class="kpi-val">10.9 km</div>
+      <div class="kpi-detail">11 fatalities; nearest HALT at E. Castle Ln, no active CIP</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Median Distance to HALT</div>
+      <div class="kpi-val">7.9 km</div>
+      <div class="kpi-detail">Fatality sites (6.4 km for City crossings)</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Flood-Fatality Sites, City Low-Water Crossings &amp; Bexar County HALT Sensors">
+    <div id="sa-q-map-root" data-question-id="flash-flood-traps-unmonitored-crossings" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Flood-Fatality Sites, City Low-Water Crossings &amp; Bexar County HALT Sensors</h2>
+          <p class="sa-q-map-sub">Compare outer-ring County HALT sensors against unmonitored urban crossings and fatality sites.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Top Unmonitored Historical Flood-Fatality Sites (&gt;500 m from HALT Sensors)</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Fatality Location</th><th class="r">Year(s)</th><th class="r">Deaths</th><th class="r">Nearest HALT</th><th class="l">Closest HALT Sensor</th><th class="l">County Flood CIP (&lt;500 m)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">8016-8116 Perrin Beitel</td><td class="r">2025</td><td class="r">11</td><td class="r">10.9 km</td><td class="l">E. Castle Ln</td><td class="l">Completed CIP only</td>
+          </tr>
+          <tr>
+            <td class="l">Salado Creek near Rigsby Ave</td><td class="r">1998</td><td class="r">4</td><td class="r">11.2 km</td><td class="l">Burshard Road West of Gardner</td><td class="l">None within 500 m</td>
+          </tr>
+          <tr>
+            <td class="l">Lockhill-Selma Rd near Wurzbach Rd into Elm Creek</td><td class="r">1993-1998</td><td class="r">4</td><td class="r">3.6 km</td><td class="l">E. Castle Ln</td><td class="l">None within 500 m</td>
+          </tr>
+          <tr>
+            <td class="l">Salado Creek, near Jones Maltsberger Road, west of McAllister Park</td><td class="r">2025</td><td class="r">2</td><td class="r">5.1 km</td><td class="l">E. Castle Ln</td><td class="l">None within 500 m</td>
+          </tr>
+          <tr>
+            <td class="l">Olmos Creek near McCullough Ave and Basse Rd</td><td class="r">2002</td><td class="r">2</td><td class="r">5.0 km</td><td class="l">E. Castle Ln</td><td class="l">None within 500 m</td>
+          </tr>
+          <tr>
+            <td class="l">Graytown Street and FM 1518</td><td class="r">2021</td><td class="r">2</td><td class="r">1.6 km</td><td class="l">Abbott @ Martinez Creek</td><td class="l">None within 500 m</td>
+          </tr>
+          <tr>
+            <td class="l">S San Marcos / Furnish Ave</td><td class="r">2026</td><td class="r">1</td><td class="r">13.2 km</td><td class="l">Krameria Dr</td><td class="l">None within 500 m</td>
+          </tr>
+          <tr>
+            <td class="l">3500 J St</td><td class="r">2006</td><td class="r">1</td><td class="r">12.2 km</td><td class="l">Burshard Road West of Gardner</td><td class="l">None within 500 m</td>
+          </tr>
+          <tr>
+            <td class="l">Six Mile Creek near S Flores St</td><td class="r">2007</td><td class="r">1</td><td class="r">11.7 km</td><td class="l">Martinez Losoya Rd. @ Losoya Creek</td><td class="l">Active CIP (&lt;500 m)</td>
+          </tr>
+          <tr>
+            <td class="l">Apache Creek near Guadalupe St</td><td class="r">2002</td><td class="r">1</td><td class="r">11.6 km</td><td class="l">Krameria Dr</td><td class="l">None within 500 m</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> HALT sensors are operated by Bexar County primarily on county-maintained roads; the City of San Antonio operates separate municipal barricades and flood-warning devices not listed in the County HALT feed. Fatality records are aggregated by incident location without personal identifiers, and County CIP checks cover only Bexar County drainage projects.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/environment-agriculture/flood-fatalities-bexar/collection.json">Bexar Flood Fatalities</a> <a class="ds-chip" href="/#/transportation/low-water-crossings/collection.json">Low Water Crossings</a> <a class="ds-chip" href="/#/environment-agriculture/bexar-halt-flood-sensors/collection.json">HALT Flood Sensors</a> <a class="ds-chip" href="/#/infrastructure-utilities/bexar-county-capital-projects/collection.json">Bexar County Capital Projects</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH halt AS (
+  SELECT name, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/bexar-halt-flood-sensors/bexar-halt-flood-sensors.parquet&#39;)
+),
+active_cip AS (
+  SELECT Project_Name, Project_Status, geometry AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/bexar-county-capital-projects/bexar-county-capital-projects.parquet&#39;)
+  WHERE project_category = &#39;Flood Control &amp; Drainage&#39; AND Project_Status != &#39;Completed&#39;
+),
+fat AS (
+  SELECT Location, count(*) AS fatalities,
+         ST_Centroid(ST_Collect(list(ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true)))) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/flood-fatalities-bexar/flood-fatalities-bexar.parquet&#39;)
+  GROUP BY Location
+)
+SELECT f.Location, f.fatalities,
+       round((SELECT min(ST_Distance(f.g2278, h.g2278)) FROM halt h) / 3.28084, 0) AS dist_halt_m,
+       round((SELECT min(ST_Distance(f.g2278, c.g2278)) FROM active_cip c) / 3.28084, 0) AS dist_active_cip_m
+FROM fat f
+WHERE (SELECT min(ST_Distance(f.g2278, h.g2278)) FROM halt h) &gt; 1640.42
+ORDER BY f.fatalities DESC, dist_halt_m DESC;
+-- City Low-Water Crossings audited against the same HALT/CIP layers from https://data.source.coop/isaaccorley/210maps/transportation/low-water-crossings/low-water-crossings.parquet">Copy SQL</button>
+      </div>
+      <pre><code>WITH halt AS (
+  SELECT name, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/bexar-halt-flood-sensors/bexar-halt-flood-sensors.parquet&#39;)
+),
+active_cip AS (
+  SELECT Project_Name, Project_Status, geometry AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/bexar-county-capital-projects/bexar-county-capital-projects.parquet&#39;)
+  WHERE project_category = &#39;Flood Control &amp; Drainage&#39; AND Project_Status != &#39;Completed&#39;
+),
+fat AS (
+  SELECT Location, count(*) AS fatalities,
+         ST_Centroid(ST_Collect(list(ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true)))) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/flood-fatalities-bexar/flood-fatalities-bexar.parquet&#39;)
+  GROUP BY Location
+)
+SELECT f.Location, f.fatalities,
+       round((SELECT min(ST_Distance(f.g2278, h.g2278)) FROM halt h) / 3.28084, 0) AS dist_halt_m,
+       round((SELECT min(ST_Distance(f.g2278, c.g2278)) FROM active_cip c) / 3.28084, 0) AS dist_active_cip_m
+FROM fat f
+WHERE (SELECT min(ST_Distance(f.g2278, h.g2278)) FROM halt h) &gt; 1640.42
+ORDER BY f.fatalities DESC, dist_halt_m DESC;
+-- City Low-Water Crossings audited against the same HALT/CIP layers from https://data.source.coop/isaaccorley/210maps/transportation/low-water-crossings/low-water-crossings.parquet</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Water, Flood &amp; Climate Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/edwards-aquifer-sprawl-vs-karst/">
+        <span class="item-title">Suburban sprawl over the Edwards Recharge Zone</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">With San Antonio cycling through drought stages and data-center water debates, how many recent subdivision plats sit directly over the Edwards Aquifer Recharge Zone and karst faults near monitoring wells?</span>
+      </a></li>
+      <li><a href="/questions/lomr-floodplain-loopholes-new-homes/">
+        <span class="item-title">Where flood map revisions unlocked subdivisions</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where have FEMA Letters of Map Revision redrawn Bexar County floodplains since 2010 to allow new subdivision plats and building permits right beside SARA&#39;s prioritized Flood Damage Centers?</span>
+      </a></li>
+      <li><a href="/questions/high-hazard-dams-downstream-exposure/">
+        <span class="item-title">Homes sitting below Bexar&#39;s high-hazard dams</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How many mapped floodplain structures sit downstream of Bexar County&#39;s 41 High Hazard Potential dams like Olmos, Calaveras, and Braunig, and what does 5-meter LiDAR elevation show about their drop?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

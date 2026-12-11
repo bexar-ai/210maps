@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>115 Bexar Schools and 123 Childcare Sites Sit Within 500 Meters of Oil Wells or Pipelines — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Across Bexar County, 115 public and charter schools serving 68,761 students and 123 HHSC-regulated childcare facilities (7,184 seats, including 66 licensed cen…">
+  <link rel="canonical" href="https://210maps.com/questions/old-oil-wells-pipelines-near-kids/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/old-oil-wells-pipelines-near-kids/">
+  <meta property="og:title" content="115 Bexar Schools and 123 Childcare Sites Sit Within 500 Meters of Oil Wells or Pipelines — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Across Bexar County, 115 public and charter schools serving 68,761 students and 123 HHSC-regulated childcare facilities (7,184 seats, including 66 licensed cen…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="115 Bexar Schools and 123 Childcare Sites Sit Within 500 Meters of Oil Wells or Pipelines — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Across Bexar County, 115 public and charter schools serving 68,761 students and 123 HHSC-regulated childcare facilities (7,184 seats, including 66 licensed cen…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "115 Bexar Schools and 123 Childcare Sites Sit Within 500 Meters of Oil Wells or Pipelines",
+  "description": "Across Bexar County, 115 public and charter schools serving 68,761 students and 123 HHSC-regulated childcare facilities (7,184 seats, including 66 licensed centers) sit within 500 meters (1,640 ft) of a Railroad Commission well or regulated pipeline. Exposure clusters along the South and Southwest Side Somerset oilfield and East/Northeast refined-product pipeline corridors, with 24 campuses overlapping both wells and pipelines. Zero schools or childcare sites sit within 500 meters of an RRC orphan well (nearest school is 2,583 ft) or an injection/disposal well (5,383 ft).",
+  "url": "https://210maps.com/questions/old-oil-wells-pipelines-near-kids/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Schools, Health &amp; Food Access</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Schools, Health &amp; Food Access</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">How many Bexar County public schools and licensed childcare centers sit within 500 meters of a legacy Texas oil and gas well, orphan well, or regulated petroleum pipeline?</p>
+    <h1>115 Bexar Schools and 123 Childcare Sites Sit Within 500 Meters of Oil Wells or Pipelines</h1>
+    <p class="lead">Across Bexar County, 115 public and charter schools serving 68,761 students and 123 HHSC-regulated childcare facilities (7,184 seats, including 66 licensed centers) sit within 500 meters (1,640 ft) of a Railroad Commission well or regulated pipeline. Exposure clusters along the South and Southwest Side Somerset oilfield and East/Northeast refined-product pipeline corridors, with 24 campuses overlapping both wells and pipelines. Zero schools or childcare sites sit within 500 meters of an RRC orphan well (nearest school is 2,583 ft) or an injection/disposal well (5,383 ft).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/old-oil-wells-pipelines-near-kids/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for rrc-bexar-oil-gas-wells, rrc-bexar-pipelines, hhsc-bexar-childcare, and tea-public-schools. Reproject all four layers to EPSG:2278 in DuckDB, count how many schools and licensed childcare facilities (and total childcare seat capacity) sit within 500 meters (1,640 ft) of any RRC well, orphan well, injection well, or regulated pipeline, and list the closest campuses." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Schools Within 500 m</div>
+      <div class="kpi-val">115 / 550</div>
+      <div class="kpi-detail">20.9% of campuses (68,761 enrolled students)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Childcare Within 500 m</div>
+      <div class="kpi-val">123 sites</div>
+      <div class="kpi-detail">7,184 total seats (66 commercial centers)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Near Wells / Active Wells</div>
+      <div class="kpi-val">64 / 17</div>
+      <div class="kpi-detail">Somerset ISD Savannah Heights has 78 wells within 500 m</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Near Pipelines / In-Service</div>
+      <div class="kpi-val">75 / 41</div>
+      <div class="kpi-detail">24 schools overlap both wells and pipelines</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Orphan or Injection Wells</div>
+      <div class="kpi-val">0 within 500 m</div>
+      <div class="kpi-detail">Nearest orphan well is 2,583 ft from any school</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Bexar Schools &amp; Licensed Childcare Centers Within 500 m of RRC Oil Infrastructure">
+    <div id="sa-q-map-root" data-question-id="old-oil-wells-pipelines-near-kids" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Bexar Schools &amp; Licensed Childcare Centers Within 500 m of RRC Oil Infrastructure</h2>
+          <p class="sa-q-map-sub">Click any school, licensed center, or pipeline segment to inspect distances and counts.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Closest Bexar County Public &amp; Charter Schools to RRC Wells or Pipelines (500 m Buffer)</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">School Campus</th><th class="l">District</th><th class="r">Nearest Distance</th><th class="l">Mapped RRC Features Within 500 m</th><th class="r">Enrollment</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Ricardo Salinas El</td><td class="l">Judson ISD</td><td class="r">5 ft</td><td class="l">1 pipeline (0 in service)</td><td class="r">694</td>
+          </tr>
+          <tr>
+            <td class="l">Savannah Heights Int</td><td class="l">Somerset ISD</td><td class="r">21 ft</td><td class="l">78 wells, 1 pipelines</td><td class="r">605</td>
+          </tr>
+          <tr>
+            <td class="l">Legacy Traditional School - Cibolo</td><td class="l">Legacy Traditional Schools - Texas</td><td class="r">49 ft</td><td class="l">1 pipeline (0 in service)</td><td class="r">736</td>
+          </tr>
+          <tr>
+            <td class="l">Somerset H S</td><td class="l">Somerset ISD</td><td class="r">54 ft</td><td class="l">42 wells (22 active)</td><td class="r">1,150</td>
+          </tr>
+          <tr>
+            <td class="l">S/Sgt Michael P Barrera Veterans El</td><td class="l">Somerset ISD</td><td class="r">70 ft</td><td class="l">39 wells (8 active)</td><td class="r">649</td>
+          </tr>
+          <tr>
+            <td class="l">Shirleen Zacharias Early Clge Leadership Academy</td><td class="l">Somerset ISD</td><td class="r">86 ft</td><td class="l">42 wells (21 active)</td><td class="r">N/A</td>
+          </tr>
+          <tr>
+            <td class="l">Essence Preparatory Charter School</td><td class="l">Essence Preparatory Charter School</td><td class="r">100 ft</td><td class="l">2 wells, 13 pipelines</td><td class="r">180</td>
+          </tr>
+          <tr>
+            <td class="l">Valley Hi El</td><td class="l">Northside ISD</td><td class="r">127 ft</td><td class="l">2 legacy/plugged wells</td><td class="r">303</td>
+          </tr>
+          <tr>
+            <td class="l">Restorative And Transition Center</td><td class="l">East Central ISD</td><td class="r">176 ft</td><td class="l">2 wells, 1 pipelines</td><td class="r">34</td>
+          </tr>
+          <tr>
+            <td class="l">East Central Choice Progam</td><td class="l">East Central ISD</td><td class="r">176 ft</td><td class="l">2 wells, 1 pipelines</td><td class="r">N/A</td>
+          </tr>
+          <tr>
+            <td class="l">Freedom El</td><td class="l">Southside ISD</td><td class="r">186 ft</td><td class="l">3 wells, 4 pipelines</td><td class="r">570</td>
+          </tr>
+          <tr>
+            <td class="l">Sun Valley El</td><td class="l">Southwest ISD</td><td class="r">199 ft</td><td class="l">12 wells (1 active)</td><td class="r">617</td>
+          </tr>
+          <tr>
+            <td class="l">Indian Creek El</td><td class="l">Southwest ISD</td><td class="r">209 ft</td><td class="l">1 wells, 1 pipelines</td><td class="r">528</td>
+          </tr>
+          <tr>
+            <td class="l">Southside Alter Ctr</td><td class="l">Southside ISD</td><td class="r">226 ft</td><td class="l">22 wells (15 active)</td><td class="r">N/A</td>
+          </tr>
+          <tr>
+            <td class="l">Neil Armstrong El</td><td class="l">South San Antonio ISD</td><td class="r">232 ft</td><td class="l">29 wells (15 active)</td><td class="r">325</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Distances are measured in EPSG:2278 (US survey feet) from TEA campus geocodes and HHSC facility points to RRC well surface points and pipeline centerlines; campus parcel footprints may lie closer than the geocoded point. RRC well records include plugged, dry-hole, and permitted/canceled locations alongside active wells; for privacy, residential home daycares are included in aggregate counts and seat totals but omitted from the public point map.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/environment-agriculture/rrc-bexar-oil-gas-wells/collection.json">RRC Oil &amp; Gas Wells</a> <a class="ds-chip" href="/#/environment-agriculture/rrc-bexar-pipelines/collection.json">RRC Regulated Pipelines</a> <a class="ds-chip" href="/#/city-services-permits/hhsc-bexar-childcare/collection.json">HHSC Licensed Childcare</a> <a class="ds-chip" href="/#/city-services-permits/tea-public-schools/collection.json">TEA Public &amp; Charter Schools</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH wells AS (
+  SELECT UNIQID, well_status_category, is_orphan, is_injection_disposal,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/rrc-bexar-oil-gas-wells/rrc-bexar-oil-gas-wells.parquet&#39;)
+),
+pipes AS (
+  SELECT OBJECTID, COMMODITY_DESCRIPTION, STATUS,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/rrc-bexar-pipelines/rrc-bexar-pipelines.parquet&#39;)
+),
+schools AS (
+  SELECT USER_School_Name AS campus, USER_District_Name AS district,
+         CASE WHEN USER_School_Enrollment_as_of_Oc &gt; 0 THEN USER_School_Enrollment_as_of_Oc ELSE 0 END AS enrollment,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/city-services-permits/tea-public-schools/tea-public-schools.parquet&#39;)
+)
+SELECT
+  s.campus, s.district, s.enrollment,
+  (SELECT count(*) FROM wells w WHERE ST_DWithin(s.g2278, w.g2278, 1640.42)) AS wells_500m,
+  (SELECT round(min(ST_Distance(s.g2278, w.g2278))) FROM wells w WHERE ST_DWithin(s.g2278, w.g2278, 1640.42)) AS min_well_ft,
+  (SELECT count(*) FROM pipes p WHERE ST_DWithin(s.g2278, p.g2278, 1640.42)) AS pipes_500m,
+  (SELECT round(min(ST_Distance(s.g2278, p.g2278))) FROM pipes p WHERE ST_DWithin(s.g2278, p.g2278, 1640.42)) AS min_pipe_ft
+FROM schools s
+WHERE EXISTS (SELECT 1 FROM wells w WHERE ST_DWithin(s.g2278, w.g2278, 1640.42))
+   OR EXISTS (SELECT 1 FROM pipes p WHERE ST_DWithin(s.g2278, p.g2278, 1640.42))
+ORDER BY least(coalesce(min_well_ft, 99999), coalesce(min_pipe_ft, 99999));">Copy SQL</button>
+      </div>
+      <pre><code>WITH wells AS (
+  SELECT UNIQID, well_status_category, is_orphan, is_injection_disposal,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/rrc-bexar-oil-gas-wells/rrc-bexar-oil-gas-wells.parquet&#39;)
+),
+pipes AS (
+  SELECT OBJECTID, COMMODITY_DESCRIPTION, STATUS,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/rrc-bexar-pipelines/rrc-bexar-pipelines.parquet&#39;)
+),
+schools AS (
+  SELECT USER_School_Name AS campus, USER_District_Name AS district,
+         CASE WHEN USER_School_Enrollment_as_of_Oc &gt; 0 THEN USER_School_Enrollment_as_of_Oc ELSE 0 END AS enrollment,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/city-services-permits/tea-public-schools/tea-public-schools.parquet&#39;)
+)
+SELECT
+  s.campus, s.district, s.enrollment,
+  (SELECT count(*) FROM wells w WHERE ST_DWithin(s.g2278, w.g2278, 1640.42)) AS wells_500m,
+  (SELECT round(min(ST_Distance(s.g2278, w.g2278))) FROM wells w WHERE ST_DWithin(s.g2278, w.g2278, 1640.42)) AS min_well_ft,
+  (SELECT count(*) FROM pipes p WHERE ST_DWithin(s.g2278, p.g2278, 1640.42)) AS pipes_500m,
+  (SELECT round(min(ST_Distance(s.g2278, p.g2278))) FROM pipes p WHERE ST_DWithin(s.g2278, p.g2278, 1640.42)) AS min_pipe_ft
+FROM schools s
+WHERE EXISTS (SELECT 1 FROM wells w WHERE ST_DWithin(s.g2278, w.g2278, 1640.42))
+   OR EXISTS (SELECT 1 FROM pipes p WHERE ST_DWithin(s.g2278, p.g2278, 1640.42))
+ORDER BY least(coalesce(min_well_ft, 99999), coalesce(min_pipe_ft, 99999));</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Schools, Health &amp; Food Access Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/school-ratings-vs-property-values-district-borders/">
+        <span class="item-title">How school district borders swing home values</span>
+        <span class="item-meta">3 datasets &rarr;</span>
+        <span class="item-desc">Along shared Bexar County school district lines like Alamo Heights ISD, NEISD, Northside ISD, and SAISD, how much do 2026 residential home values jump across the border alongside 2024-2025 TEA A-F campus ratings?</span>
+      </a></li>
+      <li><a href="/questions/snap-grocery-deserts-vs-bus-routes/">
+        <span class="item-title">SNAP grocery deserts without bus service</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which low-income Bexar County census tracts have zero full SNAP supermarkets or grocery stores, rely mainly on convenience stores, and lack frequent VIA bus service to reach fresh food?</span>
+      </a></li>
+      <li><a href="/questions/chronic-disease-asthma-diabetes-vs-pollution/">
+        <span class="item-title">Asthma, diabetes, pollution, and leaking tanks</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which Bexar County neighborhoods combine the highest 2025 CDC asthma and diabetes prevalence with peak EPA diesel pollution, low food access, and clusters of TCEQ leaking petroleum storage tanks?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

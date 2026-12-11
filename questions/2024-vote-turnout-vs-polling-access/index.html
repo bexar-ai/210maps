@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Neighborhood Equity, Not Polling Distance, Drove 2024 Early Voting and Turnout Gaps — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Across Bexar County&#39;s 721 active November 2024 voter precincts (754,976 ballots cast, 75.6% early voting), raw distance to the 58 Early Voting centers and VIA…">
+  <link rel="canonical" href="https://210maps.com/questions/2024-vote-turnout-vs-polling-access/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/2024-vote-turnout-vs-polling-access/">
+  <meta property="og:title" content="Neighborhood Equity, Not Polling Distance, Drove 2024 Early Voting and Turnout Gaps — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Across Bexar County&#39;s 721 active November 2024 voter precincts (754,976 ballots cast, 75.6% early voting), raw distance to the 58 Early Voting centers and VIA…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Neighborhood Equity, Not Polling Distance, Drove 2024 Early Voting and Turnout Gaps — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Across Bexar County&#39;s 721 active November 2024 voter precincts (754,976 ballots cast, 75.6% early voting), raw distance to the 58 Early Voting centers and VIA…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Neighborhood Equity, Not Polling Distance, Drove 2024 Early Voting and Turnout Gaps",
+  "description": "Across Bexar County's 721 active November 2024 voter precincts (754,976 ballots cast, 75.6% early voting), raw distance to the 58 Early Voting centers and VIA bus access did not hold back early voting: outer precincts 3+ miles away (averaging 1.1 VIA stops) cast 77.2% of ballots early at 68.1% turnout, outpacing precincts within 1 mile (76.0% early, 62.0% turnout, 10.8 VIA stops). Instead, socioeconomic equity dominated: highest-need precincts (equity 9–10) trailed low-need precincts by 24.9 points in turnout (48.7% vs 73.6%) and 9.3 points in early-vote share despite closer vote centers (1.05 vs 1.69 mi).",
+  "url": "https://210maps.com/questions/2024-vote-turnout-vs-polling-access/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; History, Redlining &amp; Civic Equity</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">History, Redlining &amp; Civic Equity</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">In the November 2024 election, did Bexar County voter precincts farther from Early Voting centers and VIA bus stops post lower early-voting shares than better-connected precincts?</p>
+    <h1>Neighborhood Equity, Not Polling Distance, Drove 2024 Early Voting and Turnout Gaps</h1>
+    <p class="lead">Across Bexar County&#39;s 721 active November 2024 voter precincts (754,976 ballots cast, 75.6% early voting), raw distance to the 58 Early Voting centers and VIA bus access did not hold back early voting: outer precincts 3+ miles away (averaging 1.1 VIA stops) cast 77.2% of ballots early at 68.1% turnout, outpacing precincts within 1 mile (76.0% early, 62.0% turnout, 10.8 VIA stops). Instead, socioeconomic equity dominated: highest-need precincts (equity 9–10) trailed low-need precincts by 24.9 points in turnout (48.7% vs 73.6%) and 9.3 points in early-vote share despite closer vote centers (1.05 vs 1.69 mi).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/2024-vote-turnout-vs-polling-access/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for bexar-elections-2024, bexar-polling-locations, via-transit-stops, and census-tracts-equity-variables. Calculate each precinct&#39;s distance to the nearest Early Voting location and its count of VIA bus stops, then correlate those access metrics with early-voting share and total ballots cast across equity quartiles." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Early-Vote Share (3+ mi)</div>
+      <div class="kpi-val">77.2%</div>
+      <div class="kpi-detail">vs 76.0% within 1 mi of a site</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Turnout Gap (Low vs High Need)</div>
+      <div class="kpi-val">24.9 pts</div>
+      <div class="kpi-detail">73.6% (Eq 2–4) vs 48.7% (Eq 9–10)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Early-Vote Gap by Equity</div>
+      <div class="kpi-val">9.3 pts</div>
+      <div class="kpi-detail">78.3% vs 69.0% in highest-need tracts</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">VIA Stops (High vs Low Need)</div>
+      <div class="kpi-val">17.3 vs 3.2</div>
+      <div class="kpi-detail">5.4x more stops in highest-need precincts</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="November 2024 Early-Voting Share by Precinct and 58 Early Voting Centers">
+    <div id="sa-q-map-root" data-question-id="2024-vote-turnout-vs-polling-access" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">November 2024 Early-Voting Share by Precinct and 58 Early Voting Centers</h2>
+          <p class="sa-q-map-sub">Click any precinct to inspect early-voting share, turnout, polling distance, VIA stops, and equity score</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">November 2024 Bexar Precinct Turnout and Early-Vote Share by Access &amp; Equity</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Precinct Group</th><th class="r">Precincts</th><th class="r">Ballots Cast</th><th class="r">Early Vote %</th><th class="r">Turnout %</th><th class="r">Avg VIA Stops</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Early Vote Dist: &lt; 1 mi</td><td class="r">214</td><td class="r">179,288</td><td class="r">76.0%</td><td class="r">62.0%</td><td class="r">10.8</td>
+          </tr>
+          <tr>
+            <td class="l">Early Vote Dist: 1 – 2 mi</td><td class="r">319</td><td class="r">330,813</td><td class="r">75.2%</td><td class="r">65.2%</td><td class="r">9.6</td>
+          </tr>
+          <tr>
+            <td class="l">Early Vote Dist: 2 – 3 mi</td><td class="r">117</td><td class="r">147,315</td><td class="r">75.0%</td><td class="r">67.4%</td><td class="r">5.5</td>
+          </tr>
+          <tr>
+            <td class="l">Early Vote Dist: 3+ mi</td><td class="r">71</td><td class="r">97,560</td><td class="r">77.2%</td><td class="r">68.1%</td><td class="r">1.1</td>
+          </tr>
+          <tr>
+            <td class="l">Equity Tier: Low Need (2–4)</td><td class="r">285</td><td class="r">396,027</td><td class="r">78.3%</td><td class="r">73.6%</td><td class="r">3.2</td>
+          </tr>
+          <tr>
+            <td class="l">Equity Tier: Moderate (5–6)</td><td class="r">169</td><td class="r">155,080</td><td class="r">74.9%</td><td class="r">65.4%</td><td class="r">7.2</td>
+          </tr>
+          <tr>
+            <td class="l">Equity Tier: High Need (7–8)</td><td class="r">132</td><td class="r">109,736</td><td class="r">72.4%</td><td class="r">57.8%</td><td class="r">12.3</td>
+          </tr>
+          <tr>
+            <td class="l">Equity Tier: Highest Need (9–10)</td><td class="r">131</td><td class="r">92,731</td><td class="r">69.0%</td><td class="r">48.7%</td><td class="r">17.3</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Analysis covers 721 active precincts with registered voters and recorded ballots (excluding 55 zero-vote/zero-voter administrative or uninhabited precincts out of 776 total). Distance is measured straight-line from precinct centroid to the nearest of 58 countywide Early Voting Vote Centers; voters may use any county Vote Center regardless of home precinct.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/boundaries/bexar-elections-2024/collection.json">2024 Election Results</a> <a class="ds-chip" href="/#/boundaries/bexar-polling-locations/collection.json">Early &amp; Election Day Polls</a> <a class="ds-chip" href="/#/transportation/via-transit-stops/collection.json">VIA Transit Stops</a> <a class="ds-chip" href="/#/economy-demographics/census-tracts-equity-variables/collection.json">Census Tract Equity Atlas</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="-- Compare Nov 2024 Bexar precinct early-voting share and turnout by distance to 58 Early Voting centers, VIA stops, and Equity tiers
+WITH ev AS (SELECT geometry::GEOMETRY AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/boundaries/bexar-polling-locations/bexar-polling-locations.parquet&#39;) WHERE voting_type = &#39;Early Voting&#39;),
+via AS (SELECT ST_Transform(geometry::GEOMETRY, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/via-transit-stops/via-transit-stops.parquet&#39;)),
+eq AS (SELECT OVERALL_EQUITY_SCORE, geometry::GEOMETRY AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/census-tracts-equity-variables/census-tracts-equity-variables.parquet&#39;) WHERE OVERALL_EQUITY_SCORE IS NOT NULL),
+prec AS (
+  SELECT Precinct, Total_Votes, Total_Registered_Voters,
+         (Rep_EarlyVoting + Dem_EarlyVoting + Lib_EarlyVoting + Green_EarlyVoting) AS ev_votes,
+         geometry::GEOMETRY AS g2278, ST_Centroid(geometry::GEOMETRY) AS c2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/boundaries/bexar-elections-2024/bexar-elections-2024.parquet&#39;) WHERE Total_Votes &gt; 0 AND Total_Registered_Voters &gt; 0
+),
+m AS (
+  SELECT p.*,
+         (SELECT MIN(ST_Distance(p.c2278, e.g2278))/5280.0 FROM ev e) AS ev_dist_mi,
+         (SELECT COUNT(*) FROM via v WHERE ST_Intersects(v.g2278, p.g2278)) AS via_stops,
+         (SELECT q.OVERALL_EQUITY_SCORE FROM eq q WHERE ST_Intersects(p.c2278, q.g2278) LIMIT 1) AS eq_score
+  FROM prec p
+)
+SELECT CASE WHEN ev_dist_mi &lt; 1 THEN &#39;&lt;1 mi&#39; WHEN ev_dist_mi &lt; 2 THEN &#39;1-2 mi&#39; WHEN ev_dist_mi &lt; 3 THEN &#39;2-3 mi&#39; ELSE &#39;3+ mi&#39; END AS dist_bin,
+       COUNT(*) AS precincts, ROUND(100.0*SUM(ev_votes)/SUM(Total_Votes), 1) AS ev_share_pct,
+       ROUND(100.0*SUM(Total_Votes)/SUM(Total_Registered_Voters), 1) AS turnout_pct, ROUND(AVG(via_stops), 1) AS avg_via
+FROM m GROUP BY 1 ORDER BY 1;">Copy SQL</button>
+      </div>
+      <pre><code>-- Compare Nov 2024 Bexar precinct early-voting share and turnout by distance to 58 Early Voting centers, VIA stops, and Equity tiers
+WITH ev AS (SELECT geometry::GEOMETRY AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/boundaries/bexar-polling-locations/bexar-polling-locations.parquet&#39;) WHERE voting_type = &#39;Early Voting&#39;),
+via AS (SELECT ST_Transform(geometry::GEOMETRY, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/via-transit-stops/via-transit-stops.parquet&#39;)),
+eq AS (SELECT OVERALL_EQUITY_SCORE, geometry::GEOMETRY AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/census-tracts-equity-variables/census-tracts-equity-variables.parquet&#39;) WHERE OVERALL_EQUITY_SCORE IS NOT NULL),
+prec AS (
+  SELECT Precinct, Total_Votes, Total_Registered_Voters,
+         (Rep_EarlyVoting + Dem_EarlyVoting + Lib_EarlyVoting + Green_EarlyVoting) AS ev_votes,
+         geometry::GEOMETRY AS g2278, ST_Centroid(geometry::GEOMETRY) AS c2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/boundaries/bexar-elections-2024/bexar-elections-2024.parquet&#39;) WHERE Total_Votes &gt; 0 AND Total_Registered_Voters &gt; 0
+),
+m AS (
+  SELECT p.*,
+         (SELECT MIN(ST_Distance(p.c2278, e.g2278))/5280.0 FROM ev e) AS ev_dist_mi,
+         (SELECT COUNT(*) FROM via v WHERE ST_Intersects(v.g2278, p.g2278)) AS via_stops,
+         (SELECT q.OVERALL_EQUITY_SCORE FROM eq q WHERE ST_Intersects(p.c2278, q.g2278) LIMIT 1) AS eq_score
+  FROM prec p
+)
+SELECT CASE WHEN ev_dist_mi &lt; 1 THEN &#39;&lt;1 mi&#39; WHEN ev_dist_mi &lt; 2 THEN &#39;1-2 mi&#39; WHEN ev_dist_mi &lt; 3 THEN &#39;2-3 mi&#39; ELSE &#39;3+ mi&#39; END AS dist_bin,
+       COUNT(*) AS precincts, ROUND(100.0*SUM(ev_votes)/SUM(Total_Votes), 1) AS ev_share_pct,
+       ROUND(100.0*SUM(Total_Votes)/SUM(Total_Registered_Voters), 1) AS turnout_pct, ROUND(AVG(via_stops), 1) AS avg_via
+FROM m GROUP BY 1 ORDER BY 1;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related History, Redlining &amp; Civic Equity Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/1935-redlining-ghost-map-today/">
+        <span class="item-title">The 90-year shadow of 1935 redlining</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Ninety years after the 1935 HOLC redlining map was drawn across San Antonio&#39;s East and West Sides, how sharply do those exact boundaries still predict 2025 diabetes rates, pollution, and 2026 home values?</span>
+      </a></li>
+      <li><a href="/questions/green-book-sites-gentrification-wave/">
+        <span class="item-title">What stands on San Antonio&#39;s Green Book sites?</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Across San Antonio&#39;s 287 historic Negro Motorist Green Book listings from 1938 to 1966, which sites have seen modern building permits, rezoned land, and surging 2026 property values?</span>
+      </a></li>
+      <li><a href="/questions/1896-sanborn-survivors-vs-demolitions/">
+        <span class="item-title">Unprotected 1896 buildings still standing today</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which of the 15,349 San Antonio buildings mapped in 1896 still overlap a modern 2025 building footprint yet sit completely outside any City historic district or landmark designation?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

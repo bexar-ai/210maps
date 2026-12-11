@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Slow Felony Dispositions and Rising Arrests Drive Bexar Court Bottlenecks — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Bexar County&#39;s criminal backlog is now squarely a felony District Court problem: pending felony cases rose from 7,499 in 2018 to 11,427 by July 2026 (up 92% fr…">
+  <link rel="canonical" href="https://210maps.com/questions/arrests-vs-court-backlog-bottleneck/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/arrests-vs-court-backlog-bottleneck/">
+  <meta property="og:title" content="Slow Felony Dispositions and Rising Arrests Drive Bexar Court Bottlenecks — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Bexar County&#39;s criminal backlog is now squarely a felony District Court problem: pending felony cases rose from 7,499 in 2018 to 11,427 by July 2026 (up 92% fr…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Slow Felony Dispositions and Rising Arrests Drive Bexar Court Bottlenecks — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Bexar County&#39;s criminal backlog is now squarely a felony District Court problem: pending felony cases rose from 7,499 in 2018 to 11,427 by July 2026 (up 92% fr…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Slow Felony Dispositions and Rising Arrests Drive Bexar Court Bottlenecks",
+  "description": "Bexar County's criminal backlog is now squarely a felony District Court problem: pending felony cases rose from 7,499 in 2018 to 11,427 by July 2026 (up 92% from a 5,943 low in Dec 2023) as District Court clearance lagged at 87.5% across reported 2025 months. By contrast, misdemeanor County Courts cut pending cases from a 21,701 pandemic peak down to 14,873 by Dec 2025. Meanwhile, Texas DPS arrest volume climbed 19.2% from 2023 to 2025 (137,540 total arrests vs. 32,748 convictions), led by family-violence assault (12,315 arrests, 9.5% conviction ratio) and DWI (8,974 arrests).",
+  "url": "https://210maps.com/questions/arrests-vs-court-backlog-bottleneck/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Policing, Courts &amp; Safety</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Policing, Courts &amp; Safety</span>
+      <span class="pill pill-table">3 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">Is Bexar County&#39;s felony and misdemeanor criminal court backlog being driven by more police arrests, specific Texas Penal Code charges, or slower court dispositions since 2018?</p>
+    <h1>Slow Felony Dispositions and Rising Arrests Drive Bexar Court Bottlenecks</h1>
+    <p class="lead">Bexar County&#39;s criminal backlog is now squarely a felony District Court problem: pending felony cases rose from 7,499 in 2018 to 11,427 by July 2026 (up 92% from a 5,943 low in Dec 2023) as District Court clearance lagged at 87.5% across reported 2025 months. By contrast, misdemeanor County Courts cut pending cases from a 21,701 pandemic peak down to 14,873 by Dec 2025. Meanwhile, Texas DPS arrest volume climbed 19.2% from 2023 to 2025 (137,540 total arrests vs. 32,748 convictions), led by family-violence assault (12,315 arrests, 9.5% conviction ratio) and DWI (8,974 arrests).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/arrests-vs-court-backlog-bottleneck/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for tx-oca-bexar-criminal-caseloads, tx-dps-bexar-cch-statutes, and fbi-nibrs-bexar-arrests. Compare annual felony and misdemeanor filings, dispositions, and pending dockets from 2018-2026 against total Bexar arrests, and identify which Penal Code statutes in 2023-2025 have the largest gap between arrests and convictions." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Pending Felony Cases (Jul 2026)</div>
+      <div class="kpi-val">11,427</div>
+      <div class="kpi-detail">Up +92% from 5,943 in Dec 2023 (87.5% 2025 clearance)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Misdemeanor Backlog (Dec 2025)</div>
+      <div class="kpi-val">14,873</div>
+      <div class="kpi-detail">Down -31% from 21,701 pandemic peak in 2021</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">DPS Arrest Growth (2023-2025)</div>
+      <div class="kpi-val">+19.2%</div>
+      <div class="kpi-detail">41,840 arrests in 2023 to 49,869 in 2025 (137,540 total)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Largest Statute Gap</div>
+      <div class="kpi-val">11,150</div>
+      <div class="kpi-detail">Family-violence assault PC 22.01(a)(1): 12,315 arrests vs. 1,165 convictions</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Municipal Arrest Inflow Feeding Bexar County Courts (2023-2025 NIBRS)">
+    <div id="sa-q-map-root" data-question-id="arrests-vs-court-backlog-bottleneck" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Municipal Arrest Inflow Feeding Bexar County Courts (2023-2025 NIBRS)</h2>
+          <p class="sa-q-map-sub">Click any jurisdiction to inspect 3-year NIBRS arrests per 1,000 residents and offense breakdown</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Top Bexar County Arrest-to-Conviction Gaps by Texas Statute (2023-2025 DPS CCH)</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Statute</th><th class="l">Offense Description</th><th class="r">Arrests</th><th class="r">Convictions</th><th class="r">Unconvicted Gap</th><th class="r">Conv. Ratio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">PC 22.01(a)(1)</td><td class="l">Assault Causes Bodily Injury Family Member</td><td class="r">12,315</td><td class="r">1,165</td><td class="r">11,150</td><td class="r">9.5%</td>
+          </tr>
+          <tr>
+            <td class="l">PC 49.04</td><td class="l">Driving While Intoxicated</td><td class="r">8,974</td><td class="r">3,580</td><td class="r">5,394</td><td class="r">39.9%</td>
+          </tr>
+          <tr>
+            <td class="l">HSC 481.115(b)</td><td class="l">Poss Cs Pg 1/1-B &lt;1G</td><td class="r">4,019</td><td class="r">630</td><td class="r">3,389</td><td class="r">15.7%</td>
+          </tr>
+          <tr>
+            <td class="l">PC 22.02(a)(2)</td><td class="l">Agg Asslt W/Deadly Weapon</td><td class="r">3,695</td><td class="r">566</td><td class="r">3,129</td><td class="r">15.3%</td>
+          </tr>
+          <tr>
+            <td class="l">PC 22.01(a)(1)</td><td class="l">Assault Causes Bodily Inj</td><td class="r">3,322</td><td class="r">731</td><td class="r">2,591</td><td class="r">22.0%</td>
+          </tr>
+          <tr>
+            <td class="l">HSC 481.115(c)</td><td class="l">Poss Cs Pg 1/1-B &gt;=1G&lt;4G</td><td class="r">2,786</td><td class="r">269</td><td class="r">2,517</td><td class="r">9.7%</td>
+          </tr>
+          <tr>
+            <td class="l">PC 38.04(b)</td><td class="l">Evading Arrest Detention</td><td class="r">3,613</td><td class="r">1,144</td><td class="r">2,469</td><td class="r">31.7%</td>
+          </tr>
+          <tr>
+            <td class="l">PC 46.02(b)</td><td class="l">Unl Carrying Weapon</td><td class="r">2,777</td><td class="r">451</td><td class="r">2,326</td><td class="r">16.2%</td>
+          </tr>
+          <tr>
+            <td class="l">PC 30.05(d)(1)</td><td class="l">Criminal Trespass</td><td class="r">3,670</td><td class="r">1,453</td><td class="r">2,217</td><td class="r">39.6%</td>
+          </tr>
+          <tr>
+            <td class="l">PC 31.03(e)(2)(A)</td><td class="l">Theft Prop &gt;=$100&lt;$750</td><td class="r">3,179</td><td class="r">1,093</td><td class="r">2,086</td><td class="r">34.4%</td>
+          </tr>
+          <tr>
+            <td class="l">PC 22.01(b)(2)(A)</td><td class="l">Assault Family/Household Member Prev Conv Iat</td><td class="r">2,280</td><td class="r">246</td><td class="r">2,034</td><td class="r">10.8%</td>
+          </tr>
+          <tr>
+            <td class="l">HSC 481.116(c)</td><td class="l">Poss Cs Pg 2 &gt;= 1G &lt; 4G</td><td class="r">1,967</td><td class="r">54</td><td class="r">1,913</td><td class="r">2.7%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Texas OCA monthly docket filings contain reporting gaps in June-December 2024 and scattered months in 2025-2026; annual clearance rates sum only non-zero reported months. DPS CCH conviction ratios reflect both dismissals/deferred adjudications and multi-year disposition lag for 2024-2025 arrests. The map visualizes 2023-2025 NIBRS municipal arrest inflow feeding Bexar County courts.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/public-safety/tx-oca-bexar-criminal-caseloads/collection.json">Texas OCA Court Caseloads</a> <a class="ds-chip" href="/#/public-safety/tx-dps-bexar-cch-statutes/collection.json">Texas DPS Arrests by Statute</a> <a class="ds-chip" href="/#/public-safety/fbi-nibrs-bexar-arrests/collection.json">FBI NIBRS Arrests</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="-- 1. Felony (District) vs. Misdemeanor (County) backlog &amp; clearance rates
+SELECT court, year,
+       SUM(cases_added) FILTER (WHERE cases_added &gt; 0) AS added,
+       SUM(cases_disposed) FILTER (WHERE cases_added &gt; 0) AS disposed,
+       ROUND(100.0 * SUM(cases_disposed) FILTER (WHERE cases_added &gt; 0)
+             / NULLIF(SUM(cases_added) FILTER (WHERE cases_added &gt; 0), 0), 1) AS clearance_pct,
+       arg_max(pending_end, COALESCE(month, 12)) FILTER (WHERE pending_end &gt; 0) AS pending_end
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/tx-oca-bexar-criminal-caseloads/tx-oca-bexar-criminal-caseloads.parquet&#39;)
+GROUP BY 1, 2 ORDER BY 1, 2;
+
+-- 2. Largest 2023-2025 arrest-vs-conviction gaps by Texas statute
+WITH a AS (
+  SELECT statute, citation, offense_code, offense_description, SUM(total_3yr) AS arrests_3yr
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/tx-dps-bexar-cch-statutes/tx-dps-bexar-cch-statutes.parquet&#39;) WHERE record_type = &#39;arrest&#39; GROUP BY 1,2,3,4
+),
+c AS (
+  SELECT statute, offense_code, SUM(total_3yr) AS conv_3yr
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/tx-dps-bexar-cch-statutes/tx-dps-bexar-cch-statutes.parquet&#39;) WHERE record_type = &#39;conviction&#39; GROUP BY 1,2
+)
+SELECT a.statute || &#39; &#39; || a.citation AS code, a.offense_description,
+       a.arrests_3yr, COALESCE(c.conv_3yr, 0) AS conv_3yr,
+       a.arrests_3yr - COALESCE(c.conv_3yr, 0) AS gap
+FROM a LEFT JOIN c ON a.statute = c.statute AND a.offense_code = c.offense_code
+ORDER BY gap DESC LIMIT 12;
+
+-- 3. Municipal arrest inflow feeding Bexar County dockets (2023-2025)
+SELECT m.municipality, COUNT(a.arrestee_id) AS nibrs_arrests_23_25,
+       ROUND(1000.0 * COUNT(a.arrestee_id) / NULLIF(m.population, 0), 1) AS arrests_per_1k
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/bexar-municipal-crime-rates-2025/bexar-municipal-crime-rates-2025.parquet&#39;) m
+LEFT JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/fbi-nibrs-bexar-arrests/fbi-nibrs-bexar-arrests.parquet&#39;) a ON m.ori = a.ori AND a.year BETWEEN 2023 AND 2025
+GROUP BY 1, m.population ORDER BY nibrs_arrests_23_25 DESC;">Copy SQL</button>
+      </div>
+      <pre><code>-- 1. Felony (District) vs. Misdemeanor (County) backlog &amp; clearance rates
+SELECT court, year,
+       SUM(cases_added) FILTER (WHERE cases_added &gt; 0) AS added,
+       SUM(cases_disposed) FILTER (WHERE cases_added &gt; 0) AS disposed,
+       ROUND(100.0 * SUM(cases_disposed) FILTER (WHERE cases_added &gt; 0)
+             / NULLIF(SUM(cases_added) FILTER (WHERE cases_added &gt; 0), 0), 1) AS clearance_pct,
+       arg_max(pending_end, COALESCE(month, 12)) FILTER (WHERE pending_end &gt; 0) AS pending_end
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/tx-oca-bexar-criminal-caseloads/tx-oca-bexar-criminal-caseloads.parquet&#39;)
+GROUP BY 1, 2 ORDER BY 1, 2;
+
+-- 2. Largest 2023-2025 arrest-vs-conviction gaps by Texas statute
+WITH a AS (
+  SELECT statute, citation, offense_code, offense_description, SUM(total_3yr) AS arrests_3yr
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/tx-dps-bexar-cch-statutes/tx-dps-bexar-cch-statutes.parquet&#39;) WHERE record_type = &#39;arrest&#39; GROUP BY 1,2,3,4
+),
+c AS (
+  SELECT statute, offense_code, SUM(total_3yr) AS conv_3yr
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/tx-dps-bexar-cch-statutes/tx-dps-bexar-cch-statutes.parquet&#39;) WHERE record_type = &#39;conviction&#39; GROUP BY 1,2
+)
+SELECT a.statute || &#39; &#39; || a.citation AS code, a.offense_description,
+       a.arrests_3yr, COALESCE(c.conv_3yr, 0) AS conv_3yr,
+       a.arrests_3yr - COALESCE(c.conv_3yr, 0) AS gap
+FROM a LEFT JOIN c ON a.statute = c.statute AND a.offense_code = c.offense_code
+ORDER BY gap DESC LIMIT 12;
+
+-- 3. Municipal arrest inflow feeding Bexar County dockets (2023-2025)
+SELECT m.municipality, COUNT(a.arrestee_id) AS nibrs_arrests_23_25,
+       ROUND(1000.0 * COUNT(a.arrestee_id) / NULLIF(m.population, 0), 1) AS arrests_per_1k
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/bexar-municipal-crime-rates-2025/bexar-municipal-crime-rates-2025.parquet&#39;) m
+LEFT JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/fbi-nibrs-bexar-arrests/fbi-nibrs-bexar-arrests.parquet&#39;) a ON m.ori = a.ori AND a.year BETWEEN 2023 AND 2025
+GROUP BY 1, m.population ORDER BY nibrs_arrests_23_25 DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Policing, Courts &amp; Safety Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/suburban-speed-traps-vs-actual-crime/">
+        <span class="item-title">Bexar suburban speed traps vs real crime</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which Bexar County suburban enclave police departments write the most traffic stops per resident and per reported Index crime compared to San Antonio PD?</span>
+      </a></li>
+      <li><a href="/questions/nibrs-clearance-gap-across-42-agencies/">
+        <span class="item-title">Which Bexar police agencies solve crimes?</span>
+        <span class="item-meta">3 datasets &rarr;</span>
+        <span class="item-desc">Across all 42 Bexar County law enforcement agencies from 2018 to 2025, do departments with more sworn officers per 1,000 residents actually arrest more suspects for violent and property offenses?</span>
+      </a></li>
+      <li><a href="/questions/officer-shootings-custodial-deaths-map/">
+        <span class="item-title">Officer shootings and custodial deaths by district</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where do Bexar County&#39;s 218 geocoded officer-involved shootings cluster across SAPD substations and equity tracts, and how do those agencies compare in Texas OAG custodial death reports?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

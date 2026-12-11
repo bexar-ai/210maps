@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>229 Unprotected High-Stress Road Crossings Break Up San Antonio Greenways — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Overlaying AAMPO&#39;s bike stress network with San Antonio&#39;s park and greenway trails identifies 260 intersections where high-stress arterials (LTS 3 Confident or…">
+  <link rel="canonical" href="https://210maps.com/questions/bike-greenways-high-stress-barriers/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/bike-greenways-high-stress-barriers/">
+  <meta property="og:title" content="229 Unprotected High-Stress Road Crossings Break Up San Antonio Greenways — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Overlaying AAMPO&#39;s bike stress network with San Antonio&#39;s park and greenway trails identifies 260 intersections where high-stress arterials (LTS 3 Confident or…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="229 Unprotected High-Stress Road Crossings Break Up San Antonio Greenways — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Overlaying AAMPO&#39;s bike stress network with San Antonio&#39;s park and greenway trails identifies 260 intersections where high-stress arterials (LTS 3 Confident or…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "229 Unprotected High-Stress Road Crossings Break Up San Antonio Greenways",
+  "description": "Overlaying AAMPO's bike stress network with San Antonio's park and greenway trails identifies 260 intersections where high-stress arterials (LTS 3 Confident or LTS 4 Strong) cross or pass within 150 feet of an off-road trail. Of those, 229 crossings (88%) lack a protected bike facility (cycletrack, buffered lane, or multi-use path) and 193 have no active bike facility at all. Six of San Antonio's 14 Severe Bicyclist Injury Areas (6 of 14) lie within 500 feet of a park trail, led by Fredericksburg Rd (Loop 345) at Martinez Creek Trail (40 mph, 4 severe injuries) and Broadway (Loop 368) / Hildebrand at Brackenridge Park trails.",
+  "url": "https://210maps.com/questions/bike-greenways-high-stress-barriers/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Streets, Crashes &amp; Transit</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Streets, Crashes &amp; Transit</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">Where do high-stress AAMPO roadways and severe bicyclist injury zones cut directly across the Howard W. Peak Greenway trail network without protected bike facilities?</p>
+    <h1>229 Unprotected High-Stress Road Crossings Break Up San Antonio Greenways</h1>
+    <p class="lead">Overlaying AAMPO&#39;s bike stress network with San Antonio&#39;s park and greenway trails identifies 260 intersections where high-stress arterials (LTS 3 Confident or LTS 4 Strong) cross or pass within 150 feet of an off-road trail. Of those, 229 crossings (88%) lack a protected bike facility (cycletrack, buffered lane, or multi-use path) and 193 have no active bike facility at all. Six of San Antonio&#39;s 14 Severe Bicyclist Injury Areas (6 of 14) lie within 500 feet of a park trail, led by Fredericksburg Rd (Loop 345) at Martinez Creek Trail (40 mph, 4 severe injuries) and Broadway (Loop 368) / Hildebrand at Brackenridge Park trails.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/bike-greenways-high-stress-barriers/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for aampo-bike-stress, park-trails, bike-facilities, and severe-bicyclist-injury-areas. Find where Level of Traffic Stress (LTS) 3 and 4 arterials intersect or pass within 150 feet of off-road park trails without a connecting bike facility, and highlight intersections overlapping severe bicyclist injury areas." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Unprotected Trail Crossings</div>
+      <div class="kpi-val">229 / 260</div>
+      <div class="kpi-detail">193 have zero active bike facilities within 150 ft</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">LTS 4 High-Speed Barriers</div>
+      <div class="kpi-val">134</div>
+      <div class="kpi-detail">Unprotected &quot;Strong&quot; (highest-stress) arterial-trail crossings</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Cyclist Injury Zones on Trails</div>
+      <div class="kpi-val">6 / 14</div>
+      <div class="kpi-detail">Severe Bicyclist Injury Areas within 500 ft of a park trail</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Crossings Near Injury Zones</div>
+      <div class="kpi-val">20</div>
+      <div class="kpi-detail">12 directly within 500 ft of an SBIA</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Greenway Trails vs. Unprotected High-Stress Crossings &amp; Severe Cyclist Injury Areas">
+    <div id="sa-q-map-root" data-question-id="bike-greenways-high-stress-barriers" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Greenway Trails vs. Unprotected High-Stress Crossings &amp; Severe Cyclist Injury Areas</h2>
+          <p class="sa-q-map-sub">Click any barrier crossing dot, red injury corridor, or teal greenway trail to inspect speed and bike protection.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Top 15 Unprotected High-Stress Arterial-Greenway Barriers (Prioritized by Severe Cyclist Injury Proximity)</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Arterial at Greenway / Park Trail</th><th class="r">Stress</th><th class="r">Speed</th><th class="r">Lanes</th><th class="l">Bike Fac.</th><th class="r">Nearby SBIA</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Loop 345 at Old Spanish Walking Trail</td><td class="r">LTS 4</td><td class="r">40 mph</td><td class="r">4</td><td class="l">None</td><td class="r">4 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Loop 345 at Martinez Creek Trail</td><td class="r">LTS 4</td><td class="r">40 mph</td><td class="r">4</td><td class="l">None</td><td class="r">4 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Woodlawn Ave at Martinez Creek Trail</td><td class="r">LTS 4</td><td class="r">35 mph</td><td class="r">2</td><td class="l">None</td><td class="r">4 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Hildebrand at Brackenridge Park Connector</td><td class="r">LTS 4</td><td class="r">35 mph</td><td class="r">4</td><td class="l">None</td><td class="r">3 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Loop 368 at Brackenridge Ave B Connector</td><td class="r">LTS 3</td><td class="r">35 mph</td><td class="r">3</td><td class="l">None</td><td class="r">3 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Loop 368 at Mahncke Park Trail</td><td class="r">LTS 3</td><td class="r">35 mph</td><td class="r">3</td><td class="l">None</td><td class="r">3 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Loop 368 at Lions Field Trail</td><td class="r">LTS 3</td><td class="r">35 mph</td><td class="r">3</td><td class="l">None</td><td class="r">3 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Loop 368 at Brackenridge Park Connector</td><td class="r">LTS 3</td><td class="r">35 mph</td><td class="r">3</td><td class="l">None</td><td class="r">3 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Newell at N River Walk</td><td class="r">LTS 3</td><td class="r">25 mph</td><td class="r">4</td><td class="l">Painted/Route</td><td class="r">3 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Timber Path at Culebra Creek Greenway</td><td class="r">LTS 4</td><td class="r">45 mph</td><td class="r">2</td><td class="l">None</td><td class="r">2 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Old Castroville Rd at Las Palmas Park Trail</td><td class="r">LTS 4</td><td class="r">35 mph</td><td class="r">4</td><td class="l">Painted/Route</td><td class="r">2 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">26th St at Las Palmas Park Trail</td><td class="r">LTS 4</td><td class="r">35 mph</td><td class="r">4</td><td class="l">None</td><td class="r">2 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">26th St at Las Palmas Park Connector</td><td class="r">LTS 4</td><td class="r">35 mph</td><td class="r">4</td><td class="l">None</td><td class="r">2 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Cupples Rd at Las Palmas Park Trail</td><td class="r">LTS 4</td><td class="r">35 mph</td><td class="r">2</td><td class="l">Painted/Route</td><td class="r">2 inj.</td>
+          </tr>
+          <tr>
+            <td class="l">Guadalupe St at Apache Creek Loop</td><td class="r">LTS 3</td><td class="r">30 mph</td><td class="r">4</td><td class="l">Painted/Route</td><td class="r">2 inj.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> AAMPO classifies its two highest bike stress tiers as Confident (LTS 3, score 5) and Strong (LTS 4, scores 6-9). Because the City Severe Bicyclist Injury Areas layer stores StreetName as TBD, street names were resolved via spatial overlay against AAMPO roadways and City pavements.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/transportation/aampo-bike-stress/collection.json">AAMPO Bike Traffic Stress</a> <a class="ds-chip" href="/#/infrastructure-utilities/park-trails/collection.json">Park &amp; Greenway Trails</a> <a class="ds-chip" href="/#/transportation/bike-facilities/collection.json">City Bike Facilities</a> <a class="ds-chip" href="/#/transportation/severe-bicyclist-injury-areas/collection.json">Severe Bicyclist Injury Areas</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH lts_hi AS (
+  SELECT STREET_NAM, POSTED_SPE, LANES, LTS_Score,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/aampo-bike-stress/aampo-bike-stress.parquet&#39;)
+  WHERE LTS_Cat IN (&#39;Strong&#39;, &#39;Confident&#39;) AND STREET_NAM IS NOT NULL
+),
+tr AS (
+  SELECT TrailName, geometry AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/park-trails/park-trails.parquet&#39;)
+  WHERE TrailType IN (&#39;Trail&#39;, &#39;Connector&#39;, &#39;Bridge&#39;) AND TrailName IS NOT NULL
+),
+bf_prot AS (
+  SELECT geometry AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/bike-facilities/bike-facilities.parquet&#39;)
+  WHERE Status = &#39;Active&#39; AND BikeFacilityType IN (&#39;Multi Use Path&#39;, &#39;Cycletrack&#39;, &#39;Buffered Lane&#39;)
+),
+sbia AS (SELECT Total_Injuries, geometry AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/severe-bicyclist-injury-areas/severe-bicyclist-injury-areas.parquet&#39;)),
+pairs AS (
+  SELECT l.STREET_NAM, t.TrailName, max(l.LTS_Score) AS max_lts, max(l.POSTED_SPE) AS max_speed,
+         ST_Centroid(ST_Union_Agg(ST_Intersection(ST_Buffer(l.g2278, 75), ST_Buffer(t.g2278, 75)))) AS pt2278
+  FROM lts_hi l JOIN tr t ON ST_DWithin(l.g2278, t.g2278, 150)
+  GROUP BY l.STREET_NAM, t.TrailName
+)
+SELECT p.STREET_NAM, p.TrailName, p.max_lts, p.max_speed,
+       (SELECT COALESCE(sum(s.Total_Injuries), 0) FROM sbia s WHERE ST_DWithin(p.pt2278, s.g2278, 1320)) AS sbia_inj_qmi
+FROM pairs p
+WHERE NOT EXISTS (SELECT 1 FROM bf_prot b WHERE ST_DWithin(p.pt2278, b.g2278, 150))
+ORDER BY sbia_inj_qmi DESC, p.max_lts DESC, p.max_speed DESC
+LIMIT 15;">Copy SQL</button>
+      </div>
+      <pre><code>WITH lts_hi AS (
+  SELECT STREET_NAM, POSTED_SPE, LANES, LTS_Score,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/aampo-bike-stress/aampo-bike-stress.parquet&#39;)
+  WHERE LTS_Cat IN (&#39;Strong&#39;, &#39;Confident&#39;) AND STREET_NAM IS NOT NULL
+),
+tr AS (
+  SELECT TrailName, geometry AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/park-trails/park-trails.parquet&#39;)
+  WHERE TrailType IN (&#39;Trail&#39;, &#39;Connector&#39;, &#39;Bridge&#39;) AND TrailName IS NOT NULL
+),
+bf_prot AS (
+  SELECT geometry AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/bike-facilities/bike-facilities.parquet&#39;)
+  WHERE Status = &#39;Active&#39; AND BikeFacilityType IN (&#39;Multi Use Path&#39;, &#39;Cycletrack&#39;, &#39;Buffered Lane&#39;)
+),
+sbia AS (SELECT Total_Injuries, geometry AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/severe-bicyclist-injury-areas/severe-bicyclist-injury-areas.parquet&#39;)),
+pairs AS (
+  SELECT l.STREET_NAM, t.TrailName, max(l.LTS_Score) AS max_lts, max(l.POSTED_SPE) AS max_speed,
+         ST_Centroid(ST_Union_Agg(ST_Intersection(ST_Buffer(l.g2278, 75), ST_Buffer(t.g2278, 75)))) AS pt2278
+  FROM lts_hi l JOIN tr t ON ST_DWithin(l.g2278, t.g2278, 150)
+  GROUP BY l.STREET_NAM, t.TrailName
+)
+SELECT p.STREET_NAM, p.TrailName, p.max_lts, p.max_speed,
+       (SELECT COALESCE(sum(s.Total_Injuries), 0) FROM sbia s WHERE ST_DWithin(p.pt2278, s.g2278, 1320)) AS sbia_inj_qmi
+FROM pairs p
+WHERE NOT EXISTS (SELECT 1 FROM bf_prot b WHERE ST_DWithin(p.pt2278, b.g2278, 150))
+ORDER BY sbia_inj_qmi DESC, p.max_lts DESC, p.max_speed DESC
+LIMIT 15;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Streets, Crashes &amp; Transit Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/vision-zero-projects-vs-deadly-corridors/">
+        <span class="item-title">Deadliest pedestrian corridors still waiting on fixes</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How many of San Antonio&#39;s Severe Pedestrian Injury corridors and fatal crash clusters still have zero City Vision Zero projects or funded 2027-2030 AAMPO TIP upgrades within 500 feet?</span>
+      </a></li>
+      <li><a href="/questions/loop-1604-i35-congestion-vs-crashes/">
+        <span class="item-title">Worst highway bottlenecks mixing traffic and crashes</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Along Loop 1604, I-35, I-10, and US-281, which AAMPO congestion corridors combine surging daily traffic volumes, peak fatal-and-serious crash density, and aging TxDOT bridges?</span>
+      </a></li>
+      <li><a href="/questions/via-green-line-transit-equity-gaps/">
+        <span class="item-title">Transit-dependent tracts missing high-frequency buses</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Beyond the planned VIA Green Line corridor, which high-need San Antonio census tracts have the lowest daily scheduled bus departures per resident despite severe housing cost burden?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

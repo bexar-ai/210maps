@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="210maps">
+  <rect x="2" y="2" width="60" height="60" rx="10" ry="10" fill="#005ea2"/>
+  <path d="M 11 46 L 11 28 L 20 28 L 20 23 C 20 15 25.5 11 32 11 C 38.5 11 44 15 44 23 L 44 28 L 53 28 L 53 46 Z" fill="#ffffff"/>
+  <rect x="30" y="16.5" width="4" height="6" rx="2" fill="#005ea2"/>
+  <path d="M 23 46 L 23 34 A 9 9 0 0 1 41 34 L 41 46 Z" fill="#0d6e6e"/>
+  <circle cx="32" cy="34.5" r="4" fill="#ffffff"/>
+  <circle cx="32" cy="34.5" r="2.2" fill="#d97706"/>
+  <path d="M 11 43.5 Q 18 40.5 25 43.5 T 39 43.5 T 53 43 L 53 51 L 11 51 Z" fill="#0d6e6e"/>
+</svg>

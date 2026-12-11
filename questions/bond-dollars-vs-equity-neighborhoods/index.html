@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2022 Bond Dollars Shifted +5.0 Points Toward High-Need Equity Tracts — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Comparing 92 mapped 2012 bond projects ($359.9M) against the 2017 ($844.0M, 182 projects) and 2022 ($1206.0M, 188 projects) bond programs shows that equity bud…">
+  <link rel="canonical" href="https://210maps.com/questions/bond-dollars-vs-equity-neighborhoods/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/bond-dollars-vs-equity-neighborhoods/">
+  <meta property="og:title" content="2022 Bond Dollars Shifted +5.0 Points Toward High-Need Equity Tracts — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Comparing 92 mapped 2012 bond projects ($359.9M) against the 2017 ($844.0M, 182 projects) and 2022 ($1206.0M, 188 projects) bond programs shows that equity bud…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="2022 Bond Dollars Shifted +5.0 Points Toward High-Need Equity Tracts — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Comparing 92 mapped 2012 bond projects ($359.9M) against the 2017 ($844.0M, 182 projects) and 2022 ($1206.0M, 188 projects) bond programs shows that equity bud…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "2022 Bond Dollars Shifted +5.0 Points Toward High-Need Equity Tracts",
+  "description": "Comparing 92 mapped 2012 bond projects ($359.9M) against the 2017 ($844.0M, 182 projects) and 2022 ($1206.0M, 188 projects) bond programs shows that equity budgeting moved capital dollars more sharply than project counts. The share of projects landing in high-need tracts (Equity Atlas scores 8–10, representing 34.2% of Bexar tracts) held nearly flat from 44.6% in 2012 to 45.2% in 2022 (+0.6 pts), but their share of bond dollars rose +5.0 points from 35.4% ($127.4M) to 40.4% ($487.1M), paced by major 2022 allocations in Districts 4 ($223.4M) and 5 ($131.7M).",
+  "url": "https://210maps.com/questions/bond-dollars-vs-equity-neighborhoods/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; History, Redlining &amp; Civic Equity</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">History, Redlining &amp; Civic Equity</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">Between the 2012 bond program and current voter-approved bond projects, did San Antonio&#39;s capital projects shift more heavily toward high-need equity tracts across the 10 council districts?</p>
+    <h1>2022 Bond Dollars Shifted +5.0 Points Toward High-Need Equity Tracts</h1>
+    <p class="lead">Comparing 92 mapped 2012 bond projects ($359.9M) against the 2017 ($844.0M, 182 projects) and 2022 ($1206.0M, 188 projects) bond programs shows that equity budgeting moved capital dollars more sharply than project counts. The share of projects landing in high-need tracts (Equity Atlas scores 8–10, representing 34.2% of Bexar tracts) held nearly flat from 44.6% in 2012 to 45.2% in 2022 (+0.6 pts), but their share of bond dollars rose +5.0 points from 35.4% ($127.4M) to 40.4% ($487.1M), paced by major 2022 allocations in Districts 4 ($223.4M) and 5 ($131.7M).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/bond-dollars-vs-equity-neighborhoods/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for bond-projects, bond-project-points-2012, redistricted-council-districts-2022, and census-tracts-equity-variables. Spatially join 2012 and current bond project points to both Council Districts and Equity Atlas census tracts, and compare the share of projects landing in the highest-need equity quartile then vs now." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">2022 Dollars in High-Need Tracts</div>
+      <div class="kpi-val">40.4%</div>
+      <div class="kpi-detail">$487.1M of $1206M (+5.0 pts vs 2012)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">2012 Dollars in High-Need Tracts</div>
+      <div class="kpi-val">35.4%</div>
+      <div class="kpi-detail">$127.4M of $359.9M (2017: 34.0%)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">High-Need Project Share</div>
+      <div class="kpi-val">45.2%</div>
+      <div class="kpi-detail">2022 vs 44.6% in 2012 (2017: 42.3%)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Highest-Need 2022 District</div>
+      <div class="kpi-val">District 5</div>
+      <div class="kpi-detail">Avg equity 9.4 ($131.7M across 20 projects)</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="2012 vs. 2022 San Antonio Bond Projects Over Equity Atlas Tracts">
+    <div id="sa-q-map-root" data-question-id="bond-dollars-vs-equity-neighborhoods" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">2012 vs. 2022 San Antonio Bond Projects Over Equity Atlas Tracts</h2>
+          <p class="sa-q-map-sub">Terracotta circles show 2022 bond projects and teal circles show 2012 projects over tract equity need (2–10)</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">2012 vs. 2022 Bond Projects and Dollars Across 2022 Council Districts</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Council District</th><th class="r">2012 Proj.</th><th class="r">2012 Budget</th><th class="r">2022 Proj.</th><th class="r">2022 Budget</th><th class="r">2022 in Eq 8–10</th><th class="r">2022 Avg Eq.</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">District 1</td><td class="r">15</td><td class="r">$84.7M</td><td class="r">31</td><td class="r">$279.2M</td><td class="r">29%</td><td class="r">6.8</td>
+          </tr>
+          <tr>
+            <td class="l">District 2</td><td class="r">18</td><td class="r">$72.9M</td><td class="r">17</td><td class="r">$99.1M</td><td class="r">41%</td><td class="r">7.4</td>
+          </tr>
+          <tr>
+            <td class="l">District 3</td><td class="r">10</td><td class="r">$37.1M</td><td class="r">21</td><td class="r">$114.3M</td><td class="r">67%</td><td class="r">8.0</td>
+          </tr>
+          <tr>
+            <td class="l">District 4</td><td class="r">4</td><td class="r">$33.0M</td><td class="r">21</td><td class="r">$223.4M</td><td class="r">67%</td><td class="r">7.6</td>
+          </tr>
+          <tr>
+            <td class="l">District 5</td><td class="r">12</td><td class="r">$37.1M</td><td class="r">20</td><td class="r">$131.7M</td><td class="r">95%</td><td class="r">9.4</td>
+          </tr>
+          <tr>
+            <td class="l">District 6</td><td class="r">10</td><td class="r">$35.7M</td><td class="r">15</td><td class="r">$64.4M</td><td class="r">47%</td><td class="r">7.5</td>
+          </tr>
+          <tr>
+            <td class="l">District 7</td><td class="r">9</td><td class="r">$3.3M</td><td class="r">17</td><td class="r">$74.4M</td><td class="r">59%</td><td class="r">7.1</td>
+          </tr>
+          <tr>
+            <td class="l">District 8</td><td class="r">0</td><td class="r">$0.0M</td><td class="r">16</td><td class="r">$80.0M</td><td class="r">31%</td><td class="r">5.8</td>
+          </tr>
+          <tr>
+            <td class="l">District 9</td><td class="r">5</td><td class="r">$15.3M</td><td class="r">14</td><td class="r">$68.2M</td><td class="r">0%</td><td class="r">3.3</td>
+          </tr>
+          <tr>
+            <td class="l">District 10</td><td class="r">8</td><td class="r">$40.4M</td><td class="r">16</td><td class="r">$71.2M</td><td class="r">0%</td><td class="r">3.8</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> The 2012 bond dataset maps 92 point-based capital projects ($359.9M; mostly parks, streets, and facilities, with zero mapped points inside current District 8 boundaries), while current bond-projects covers 2017 (182 projects, $844M) and 2022 (188 projects, $1.206B). All projects are spatially joined to 2022 redistricted Council Districts and Equity Atlas tracts (scores 8–10 represent the top 34.2% highest-need tracts).</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/infrastructure-utilities/bond-projects/collection.json">Current Bond Projects</a> <a class="ds-chip" href="/#/infrastructure-utilities/bond-project-points-2012/collection.json">2012 Bond Projects</a> <a class="ds-chip" href="/#/boundaries/redistricted-council-districts-2022/collection.json">Council Districts (2022)</a> <a class="ds-chip" href="/#/economy-demographics/census-tracts-equity-variables/collection.json">Census Tract Equity Atlas</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="-- Compare 2012 vs 2017/2022 San Antonio bond projects and dollars across Equity Atlas tracts and 2022 Council Districts
+WITH eq AS (SELECT OVERALL_EQUITY_SCORE, geometry::GEOMETRY AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/census-tracts-equity-variables/census-tracts-equity-variables.parquet&#39;) WHERE OVERALL_EQUITY_SCORE IS NOT NULL),
+all_bonds AS (
+  SELECT 2012 AS bond_year, TRY_CAST(REPLACE(REPLACE(ProjectBudget, &#39;$&#39;, &#39;&#39;), &#39;,&#39;, &#39;&#39;) AS DOUBLE) AS budget, geometry::GEOMETRY AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/bond-project-points-2012/bond-project-points-2012.parquet&#39;)
+  UNION ALL
+  SELECT Bond_Year AS bond_year, COALESCE(CAST(Bond_Budget AS DOUBLE), CAST(Total_Budget AS DOUBLE)) AS budget, geometry::GEOMETRY AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/bond-projects/bond-projects.parquet&#39;)
+)
+SELECT a.bond_year, COUNT(*) AS projects,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE e.OVERALL_EQUITY_SCORE &gt;= 8) / COUNT(*), 1) AS pct_proj_high_need,
+       ROUND(SUM(a.budget)/1e6, 1) AS total_millions,
+       ROUND(100.0 * SUM(a.budget) FILTER (WHERE e.OVERALL_EQUITY_SCORE &gt;= 8) / SUM(a.budget), 1) AS pct_dollars_high_need
+FROM all_bonds a LEFT JOIN eq e ON ST_Intersects(a.g2278, e.g2278)
+GROUP BY 1 ORDER BY 1;">Copy SQL</button>
+      </div>
+      <pre><code>-- Compare 2012 vs 2017/2022 San Antonio bond projects and dollars across Equity Atlas tracts and 2022 Council Districts
+WITH eq AS (SELECT OVERALL_EQUITY_SCORE, geometry::GEOMETRY AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/census-tracts-equity-variables/census-tracts-equity-variables.parquet&#39;) WHERE OVERALL_EQUITY_SCORE IS NOT NULL),
+all_bonds AS (
+  SELECT 2012 AS bond_year, TRY_CAST(REPLACE(REPLACE(ProjectBudget, &#39;$&#39;, &#39;&#39;), &#39;,&#39;, &#39;&#39;) AS DOUBLE) AS budget, geometry::GEOMETRY AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/bond-project-points-2012/bond-project-points-2012.parquet&#39;)
+  UNION ALL
+  SELECT Bond_Year AS bond_year, COALESCE(CAST(Bond_Budget AS DOUBLE), CAST(Total_Budget AS DOUBLE)) AS budget, geometry::GEOMETRY AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/infrastructure-utilities/bond-projects/bond-projects.parquet&#39;)
+)
+SELECT a.bond_year, COUNT(*) AS projects,
+       ROUND(100.0 * COUNT(*) FILTER (WHERE e.OVERALL_EQUITY_SCORE &gt;= 8) / COUNT(*), 1) AS pct_proj_high_need,
+       ROUND(SUM(a.budget)/1e6, 1) AS total_millions,
+       ROUND(100.0 * SUM(a.budget) FILTER (WHERE e.OVERALL_EQUITY_SCORE &gt;= 8) / SUM(a.budget), 1) AS pct_dollars_high_need
+FROM all_bonds a LEFT JOIN eq e ON ST_Intersects(a.g2278, e.g2278)
+GROUP BY 1 ORDER BY 1;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related History, Redlining &amp; Civic Equity Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/1935-redlining-ghost-map-today/">
+        <span class="item-title">The 90-year shadow of 1935 redlining</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Ninety years after the 1935 HOLC redlining map was drawn across San Antonio&#39;s East and West Sides, how sharply do those exact boundaries still predict 2025 diabetes rates, pollution, and 2026 home values?</span>
+      </a></li>
+      <li><a href="/questions/green-book-sites-gentrification-wave/">
+        <span class="item-title">What stands on San Antonio&#39;s Green Book sites?</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Across San Antonio&#39;s 287 historic Negro Motorist Green Book listings from 1938 to 1966, which sites have seen modern building permits, rezoned land, and surging 2026 property values?</span>
+      </a></li>
+      <li><a href="/questions/1896-sanborn-survivors-vs-demolitions/">
+        <span class="item-title">Unprotected 1896 buildings still standing today</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which of the 15,349 San Antonio buildings mapped in 1896 still overlap a modern 2025 building footprint yet sit completely outside any City historic district or landmark designation?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

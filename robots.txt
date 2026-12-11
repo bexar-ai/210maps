@@ -1,0 +1,29 @@
+# 210maps — San Antonio & Bexar County Open Data
+# LLM-friendly catalog guide: https://210maps.com/llms.txt
+# Complete single-file dataset catalog for LLMs: https://210maps.com/llms-full.txt
+
+User-agent: *
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://210maps.com/sitemap.xml

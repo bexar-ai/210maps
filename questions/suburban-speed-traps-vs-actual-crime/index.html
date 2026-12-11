@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bexar Enclaves Write Up to 90x More Traffic Stops per Crime Than SAPD — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="In 2025, San Antonio PD logged 183,493 traffic stops against 69,878 Index crimes (2.6 stops per crime and 0.12 per resident). Among full-year reporting Bexar s…">
+  <link rel="canonical" href="https://210maps.com/questions/suburban-speed-traps-vs-actual-crime/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/suburban-speed-traps-vs-actual-crime/">
+  <meta property="og:title" content="Bexar Enclaves Write Up to 90x More Traffic Stops per Crime Than SAPD — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="In 2025, San Antonio PD logged 183,493 traffic stops against 69,878 Index crimes (2.6 stops per crime and 0.12 per resident). Among full-year reporting Bexar s…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Bexar Enclaves Write Up to 90x More Traffic Stops per Crime Than SAPD — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="In 2025, San Antonio PD logged 183,493 traffic stops against 69,878 Index crimes (2.6 stops per crime and 0.12 per resident). Among full-year reporting Bexar s…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Bexar Enclaves Write Up to 90x More Traffic Stops per Crime Than SAPD",
+  "description": "In 2025, San Antonio PD logged 183,493 traffic stops against 69,878 Index crimes (2.6 stops per crime and 0.12 per resident). Among full-year reporting Bexar suburbs over 1,000 residents, Olmos Park (235.7 stops/crime), Shavano Park (152.6), Helotes (105.0), and China Grove (102.9) write 40x to 90x more stops per reported crime. Castle Hills stands out for sheer commuter volume: 10,550 stops across 3,920 residents (2.69 stops per resident and 528 per officer).",
+  "url": "https://210maps.com/questions/suburban-speed-traps-vs-actual-crime/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Policing, Courts &amp; Safety</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Policing, Courts &amp; Safety</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">Which Bexar County suburban enclave police departments write the most traffic stops per resident and per reported Index crime compared to San Antonio PD?</p>
+    <h1>Bexar Enclaves Write Up to 90x More Traffic Stops per Crime Than SAPD</h1>
+    <p class="lead">In 2025, San Antonio PD logged 183,493 traffic stops against 69,878 Index crimes (2.6 stops per crime and 0.12 per resident). Among full-year reporting Bexar suburbs over 1,000 residents, Olmos Park (235.7 stops/crime), Shavano Park (152.6), Helotes (105.0), and China Grove (102.9) write 40x to 90x more stops per reported crime. Castle Hills stands out for sheer commuter volume: 10,550 stops across 3,920 residents (2.69 stops per resident and 528 per officer).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/suburban-speed-traps-vs-actual-crime/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for tcole-bexar-traffic-stops, bexar-municipal-crime-rates-2025, fbi-bexar-police-staffing, and other-cities-towns. Match 2025 TCOLE traffic stop totals (normalizing agency names like &#39;CASTLE HILLS POLICE DEPT.&#39;) to 2025 municipal Index crime totals, populations, and latest sworn officer counts. Rank all Bexar municipalities over 1,000 residents by stops per Index crime and stops per resident, alongside racial-stop breakdowns." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Highest Stops / Crime (Full Year)</div>
+      <div class="kpi-val">235.7</div>
+      <div class="kpi-detail">Olmos Park (1,414 stops / 6 Index crimes)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Highest Stops / Resident (&gt;1k Pop)</div>
+      <div class="kpi-val">2.69</div>
+      <div class="kpi-detail">Castle Hills (10,550 stops for 3,920 residents)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">San Antonio PD Benchmark</div>
+      <div class="kpi-val">2.6</div>
+      <div class="kpi-detail">183,493 stops / 69,878 crimes (0.12/res)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Peak Stops per Sworn Officer</div>
+      <div class="kpi-val">619</div>
+      <div class="kpi-detail">Elmendorf PD (4,336 stops across 7 officers)</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="2025 Traffic Stops per Reported Index Crime by Bexar Municipality">
+    <div id="sa-q-map-root" data-question-id="suburban-speed-traps-vs-actual-crime" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">2025 Traffic Stops per Reported Index Crime by Bexar Municipality</h2>
+          <p class="sa-q-map-sub">Click any city or enclave to compare 2025 TCOLE traffic stops, Index crimes, and staffing</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">2025 Traffic Stops vs. Index Crimes (Full-Year Reporting Cities &gt;1,000 Residents)</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Municipality</th><th class="r">Pop.</th><th class="r">2025 Stops</th><th class="r">Index Crimes</th><th class="r">Stops/Crime</th><th class="r">Stops/Res.</th><th class="r">Officers</th><th class="r">Hisp / White / Black</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Olmos Park</td><td class="r">2,152</td><td class="r">1,414</td><td class="r">6</td><td class="r">235.7</td><td class="r">0.66</td><td class="r">16</td><td class="r">52% / 38% / 8%</td>
+          </tr>
+          <tr>
+            <td class="l">Shavano Park</td><td class="r">3,878</td><td class="r">6,562</td><td class="r">43</td><td class="r">152.6</td><td class="r">1.69</td><td class="r">18</td><td class="r">21% / 62% / 11%</td>
+          </tr>
+          <tr>
+            <td class="l">Helotes</td><td class="r">10,521</td><td class="r">7,663</td><td class="r">73</td><td class="r">105.0</td><td class="r">0.73</td><td class="r">29</td><td class="r">54% / 34% / 9%</td>
+          </tr>
+          <tr>
+            <td class="l">China Grove</td><td class="r">1,138</td><td class="r">1,338</td><td class="r">13</td><td class="r">102.9</td><td class="r">1.18</td><td class="r">9</td><td class="r">53% / 30% / 17%</td>
+          </tr>
+          <tr>
+            <td class="l">Elmendorf</td><td class="r">2,936</td><td class="r">4,336</td><td class="r">48</td><td class="r">90.3</td><td class="r">1.48</td><td class="r">7</td><td class="r">45% / 48% / 6%</td>
+          </tr>
+          <tr>
+            <td class="l">Hollywood Park</td><td class="r">3,119</td><td class="r">4,884</td><td class="r">63</td><td class="r">77.5</td><td class="r">1.57</td><td class="r">11</td><td class="r">36% / 51% / 9%</td>
+          </tr>
+          <tr>
+            <td class="l">Lytle</td><td class="r">3,437</td><td class="r">3,961</td><td class="r">70</td><td class="r">56.6</td><td class="r">1.15</td><td class="r">12</td><td class="r">76% / 21% / 2%</td>
+          </tr>
+          <tr>
+            <td class="l">Fair Oaks Ranch</td><td class="r">12,247</td><td class="r">3,644</td><td class="r">70</td><td class="r">52.1</td><td class="r">0.30</td><td class="r">23</td><td class="r">23% / 70% / 4%</td>
+          </tr>
+          <tr>
+            <td class="l">Castle Hills</td><td class="r">3,920</td><td class="r">10,550</td><td class="r">209</td><td class="r">50.5</td><td class="r">2.69</td><td class="r">20</td><td class="r">54% / 33% / 10%</td>
+          </tr>
+          <tr>
+            <td class="l">Alamo Heights</td><td class="r">7,603</td><td class="r">6,007</td><td class="r">168</td><td class="r">35.8</td><td class="r">0.79</td><td class="r">24</td><td class="r">31% / 57% / 9%</td>
+          </tr>
+          <tr>
+            <td class="l">Universal City</td><td class="r">20,398</td><td class="r">10,789</td><td class="r">463</td><td class="r">23.3</td><td class="r">0.53</td><td class="r">28</td><td class="r">35% / 41% / 21%</td>
+          </tr>
+          <tr>
+            <td class="l">Schertz</td><td class="r">45,017</td><td class="r">7,861</td><td class="r">479</td><td class="r">16.4</td><td class="r">0.17</td><td class="r">66</td><td class="r">33% / 45% / 18%</td>
+          </tr>
+          <tr>
+            <td class="l">Unincorporated Bexar County</td><td class="r">429,159</td><td class="r">51,023</td><td class="r">6,441</td><td class="r">7.9</td><td class="r">0.12</td><td class="r">697</td><td class="r">55% / 28% / 14%</td>
+          </tr>
+          <tr>
+            <td class="l">San Antonio</td><td class="r">1,549,306</td><td class="r">183,493</td><td class="r">69,878</td><td class="r">2.6</td><td class="r">0.12</td><td class="r">2597</td><td class="r">53% / 33% / 11%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Table rankings filter to municipalities over 1,000 residents with full 12-month 2025 Texas DPS UCR reporting. Partial-year UCR reporters (Somerset 10 mo: 322.4 stops/crime; Von Ormy 11 mo: 126.1; Sandy Oaks 5 mo: 124.8), Hill Country Village (pop. 951, 2.05 stops/resident), and TCOLE-only agencies (Grey Forest, St. Hedwig) remain visible on the map.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/public-safety/tcole-bexar-traffic-stops/collection.json">TCOLE Traffic Stops (63 Agencies)</a> <a class="ds-chip" href="/#/public-safety/bexar-municipal-crime-rates-2025/collection.json">2025 Municipal Crime Rates</a> <a class="ds-chip" href="/#/public-safety/fbi-bexar-police-staffing/collection.json">FBI Police Staffing</a> <a class="ds-chip" href="/#/boundaries/other-cities-towns/collection.json">Bexar Suburban Cities</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH tcole_2025 AS (
+  SELECT
+    TRIM(UPPER(REGEXP_REPLACE(
+      REGEXP_REPLACE(agency_name, &#39;(POLICE DEPT\.?|SHERIFF&#39;&#39;S OFFICE|MARSHAL&#39;&#39;S OFFICE)&#39;, &#39;&#39;),
+      &#39;[^A-Za-z0-9 ]&#39;, &#39;&#39;, &#39;g&#39;
+    ))) AS clean_name,
+    total_stops, race_hispanic_latino, race_white, race_black, result_citation
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/tcole-bexar-traffic-stops/tcole-bexar-traffic-stops.parquet&#39;)
+  WHERE year = 2025
+),
+staffing AS (
+  SELECT ori, arg_max(officer_ct, data_year) AS officers,
+         arg_max(officers_per_1k, data_year) AS officers_per_1k
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/fbi-bexar-police-staffing/fbi-bexar-police-staffing.parquet&#39;)
+  GROUP BY ori
+)
+SELECT
+  m.municipality, m.population, m.offenses, m.reporting_status,
+  COALESCE(t.total_stops, m.tcole_2025_stops) AS stops_2025,
+  s.officers,
+  ROUND(COALESCE(t.total_stops, m.tcole_2025_stops)::DOUBLE / NULLIF(m.offenses, 0), 1) AS stops_per_crime,
+  ROUND(COALESCE(t.total_stops, m.tcole_2025_stops)::DOUBLE / NULLIF(m.population, 0), 2) AS stops_per_resident,
+  ROUND(100.0 * t.race_hispanic_latino / NULLIF(t.total_stops, 0), 1) AS hispanic_stop_pct
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/bexar-municipal-crime-rates-2025/bexar-municipal-crime-rates-2025.parquet&#39;) m
+LEFT JOIN tcole_2025 t
+  ON t.clean_name = UPPER(REPLACE(REPLACE(m.municipality, &#39;.&#39;, &#39;&#39;), &#39;Unincorporated Bexar County&#39;, &#39;BEXAR CO&#39;))
+LEFT JOIN staffing s ON m.ori = s.ori
+WHERE m.population &gt;= 1000 AND m.reporting_status = &#39;Full 12-Month DPS UCR&#39;
+ORDER BY stops_per_crime DESC;">Copy SQL</button>
+      </div>
+      <pre><code>WITH tcole_2025 AS (
+  SELECT
+    TRIM(UPPER(REGEXP_REPLACE(
+      REGEXP_REPLACE(agency_name, &#39;(POLICE DEPT\.?|SHERIFF&#39;&#39;S OFFICE|MARSHAL&#39;&#39;S OFFICE)&#39;, &#39;&#39;),
+      &#39;[^A-Za-z0-9 ]&#39;, &#39;&#39;, &#39;g&#39;
+    ))) AS clean_name,
+    total_stops, race_hispanic_latino, race_white, race_black, result_citation
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/tcole-bexar-traffic-stops/tcole-bexar-traffic-stops.parquet&#39;)
+  WHERE year = 2025
+),
+staffing AS (
+  SELECT ori, arg_max(officer_ct, data_year) AS officers,
+         arg_max(officers_per_1k, data_year) AS officers_per_1k
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/fbi-bexar-police-staffing/fbi-bexar-police-staffing.parquet&#39;)
+  GROUP BY ori
+)
+SELECT
+  m.municipality, m.population, m.offenses, m.reporting_status,
+  COALESCE(t.total_stops, m.tcole_2025_stops) AS stops_2025,
+  s.officers,
+  ROUND(COALESCE(t.total_stops, m.tcole_2025_stops)::DOUBLE / NULLIF(m.offenses, 0), 1) AS stops_per_crime,
+  ROUND(COALESCE(t.total_stops, m.tcole_2025_stops)::DOUBLE / NULLIF(m.population, 0), 2) AS stops_per_resident,
+  ROUND(100.0 * t.race_hispanic_latino / NULLIF(t.total_stops, 0), 1) AS hispanic_stop_pct
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/bexar-municipal-crime-rates-2025/bexar-municipal-crime-rates-2025.parquet&#39;) m
+LEFT JOIN tcole_2025 t
+  ON t.clean_name = UPPER(REPLACE(REPLACE(m.municipality, &#39;.&#39;, &#39;&#39;), &#39;Unincorporated Bexar County&#39;, &#39;BEXAR CO&#39;))
+LEFT JOIN staffing s ON m.ori = s.ori
+WHERE m.population &gt;= 1000 AND m.reporting_status = &#39;Full 12-Month DPS UCR&#39;
+ORDER BY stops_per_crime DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Policing, Courts &amp; Safety Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/nibrs-clearance-gap-across-42-agencies/">
+        <span class="item-title">Which Bexar police agencies solve crimes?</span>
+        <span class="item-meta">3 datasets &rarr;</span>
+        <span class="item-desc">Across all 42 Bexar County law enforcement agencies from 2018 to 2025, do departments with more sworn officers per 1,000 residents actually arrest more suspects for violent and property offenses?</span>
+      </a></li>
+      <li><a href="/questions/arrests-vs-court-backlog-bottleneck/">
+        <span class="item-title">Where Bexar&#39;s criminal court backlog builds</span>
+        <span class="item-meta">3 datasets &rarr;</span>
+        <span class="item-desc">Is Bexar County&#39;s felony and misdemeanor criminal court backlog being driven by more police arrests, specific Texas Penal Code charges, or slower court dispositions since 2018?</span>
+      </a></li>
+      <li><a href="/questions/officer-shootings-custodial-deaths-map/">
+        <span class="item-title">Officer shootings and custodial deaths by district</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where do Bexar County&#39;s 218 geocoded officer-involved shootings cluster across SAPD substations and equity tracts, and how do those agencies compare in Texas OAG custodial death reports?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

@@ -1,0 +1,2104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>San Antonio &amp; Bexar County Subdivisions &amp; Parcel Summaries (376 Places) | 210maps</title>
+  <meta name="description" content="Verified parcel counts, median 2026 appraised market values, recorded plats, and DuckDB SQL queries for 376 San Antonio and Bexar County subdivisions on 210maps.">
+  <link rel="canonical" href="https://210maps.com/places/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://210maps.com/places/">
+  <meta property="og:title" content="San Antonio &amp; Bexar County Subdivisions (376 Places) | 210maps">
+  <meta property="og:description" content="Verified parcel counts, median 2026 appraised market values, recorded plats, and DuckDB SQL queries for 376 San Antonio and Bexar County subdivisions on 210maps.">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": "San Antonio & Bexar County Subdivisions & Neighborhoods (376 Places)",
+  "url": "https://210maps.com/places/",
+  "description": "Verified parcel counts, median 2026 appraised market values, recorded plats, and DuckDB SQL queries for 376 San Antonio and Bexar County subdivisions on 210maps.",
+  "dateModified": "2026-12-11",
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h1>San Antonio &amp; Bexar County Subdivisions</h1>
+    <p class="lead">Verified parcel counts, 2026 Bexar Appraisal District median market values, recorded plat numbers, and reproducible DuckDB SQL queries for 376 named subdivisions across Bexar County.</p>
+    <div class="actions" style="margin-top:0.75rem;">
+      <a class="btn-primary" href="https://210maps.com/">Open Interactive Map &amp; Address Lookup &rarr;</a>
+      <a class="btn-secondary" href="https://210maps.com/datasets/txgio-bexar-parcels.html">Parcels Dataset</a>
+      <a class="btn-secondary" href="https://210maps.com/datasets/recorded-plats.html">Recorded Plats</a>
+      <a class="btn-secondary" href="https://210maps.com/llms.txt">Query Guide (llms.txt)</a>
+    </div>
+  </div>
+
+  <section class="card" aria-labelledby="all-places-heading">
+    <h2 id="all-places-heading" style="margin-top:0;">All 376 Subdivisions (A–Z)</h2>
+    <ul class="list">
+      <li><a href="https://210maps.com/places/abbott-place/">
+        <span class="item-title">Abbott Place</span>
+        <span class="item-meta">331 parcels &middot; $267,590 median · ZIP 78152, 78124</span>
+        <span class="item-desc">315 single-family residential &middot; 16 vacant &middot; 47.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/ackerman-gardens/">
+        <span class="item-title">Ackerman Gardens</span>
+        <span class="item-meta">275 parcels &middot; $245,050 median · ZIP 78109, 78244</span>
+        <span class="item-desc">249 single-family residential &middot; 10 vacant &middot; 71.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/agave/">
+        <span class="item-title">Agave</span>
+        <span class="item-meta">372 parcels &middot; $276,885 median · ZIP 78223, 78222, 78205</span>
+        <span class="item-desc">122 single-family residential &middot; 13 vacant &middot; 91.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/alamo-heights/">
+        <span class="item-title">Alamo Heights</span>
+        <span class="item-meta">69 parcels &middot; $1,246,500 median · ZIP 78209, 78216, 78218</span>
+        <span class="item-desc">54 single-family residential &middot; 3 vacant &middot; 54.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/alamo-ranch/">
+        <span class="item-title">Alamo Ranch</span>
+        <span class="item-meta">6,238 parcels &middot; $360,000 median · ZIP 78253, 78252, 78251</span>
+        <span class="item-desc">5,908 single-family residential &middot; 261 vacant &middot; 2,133 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/amber-creek/">
+        <span class="item-title">Amber Creek</span>
+        <span class="item-meta">410 parcels &middot; $258,550 median · ZIP 78245</span>
+        <span class="item-desc">404 single-family residential &middot; 6 vacant &middot; 59.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/american-lotus/">
+        <span class="item-title">American Lotus</span>
+        <span class="item-meta">502 parcels &middot; $276,275 median · ZIP 78245</span>
+        <span class="item-desc">496 single-family residential &middot; 3 vacant &middot; 86.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/amorosa/">
+        <span class="item-title">Amorosa</span>
+        <span class="item-meta">145 parcels &middot; $554,995 median · ZIP 78261, 78259</span>
+        <span class="item-desc">134 single-family residential &middot; 11 vacant &middot; 71.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/anaqua-springs-ranch/">
+        <span class="item-title">Anaqua Springs Ranch</span>
+        <span class="item-meta">215 parcels &middot; $1,723,000 median · ZIP 78006</span>
+        <span class="item-desc">153 single-family residential &middot; 62 vacant &middot; 452 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/annabelle-ranch/">
+        <span class="item-title">Annabelle Ranch</span>
+        <span class="item-meta">217 parcels &middot; $520,000 median · ZIP 78263</span>
+        <span class="item-desc">169 single-family residential &middot; 15 vacant &middot; 117 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/applewhite-meadows/">
+        <span class="item-title">Applewhite Meadows</span>
+        <span class="item-meta">649 parcels &middot; $252,130 median · ZIP 78224</span>
+        <span class="item-desc">271 single-family residential &middot; 5 vacant &middot; 101 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/applewood/">
+        <span class="item-title">Applewood</span>
+        <span class="item-meta">661 parcels &middot; $307,100 median · ZIP 78252</span>
+        <span class="item-desc">407 single-family residential &middot; 27 vacant &middot; 148 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/arbors-at/">
+        <span class="item-title">Arbors at</span>
+        <span class="item-meta">199 parcels &middot; $403,210 median · ZIP 78015, 78249, 78213</span>
+        <span class="item-desc">178 single-family residential &middot; 17 vacant &middot; 99.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/arcadia-ridge/">
+        <span class="item-title">Arcadia Ridge</span>
+        <span class="item-meta">2,181 parcels &middot; $407,515 median · ZIP 78245</span>
+        <span class="item-desc">1,616 single-family residential &middot; 157 vacant &middot; 415 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/ashton-park/">
+        <span class="item-title">Ashton Park</span>
+        <span class="item-meta">586 parcels &middot; $361,505 median · ZIP 78245</span>
+        <span class="item-desc">554 single-family residential &middot; 31 vacant &middot; 134 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/aston-park/">
+        <span class="item-title">Aston Park</span>
+        <span class="item-meta">254 parcels &middot; $205,000 median · ZIP 78253</span>
+        <span class="item-desc">244 single-family residential &middot; 10 vacant &middot; 26.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/autry/">
+        <span class="item-title">Autry</span>
+        <span class="item-meta">162 parcels &middot; $485,460 median · ZIP 78247</span>
+        <span class="item-desc">154 single-family residential &middot; 7 vacant &middot; 51.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/balcones-creek/">
+        <span class="item-title">Balcones Creek</span>
+        <span class="item-meta">604 parcels &middot; $612,000 median · ZIP 78006</span>
+        <span class="item-desc">571 single-family residential &middot; 32 vacant &middot; 237 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/balcones-creek-ranch/">
+        <span class="item-title">Balcones Creek Ranch</span>
+        <span class="item-meta">479 parcels &middot; $584,790 median · ZIP 78006</span>
+        <span class="item-desc">452 single-family residential &middot; 26 vacant &middot; 145 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/bella-vista/">
+        <span class="item-title">Bella Vista</span>
+        <span class="item-meta">801 parcels &middot; $450,000 median · ZIP 78253</span>
+        <span class="item-desc">700 single-family residential &middot; 37 vacant &middot; 240 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/big-country/">
+        <span class="item-title">Big Country</span>
+        <span class="item-meta">1,442 parcels &middot; $195,510 median · ZIP 78245</span>
+        <span class="item-desc">1,377 single-family residential &middot; 52 vacant &middot; 320 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/blackbuck-ranch/">
+        <span class="item-title">Blackbuck Ranch</span>
+        <span class="item-meta">654 parcels &middot; $1,300,000 median · ZIP 78255, 78006, 78023</span>
+        <span class="item-desc">254 single-family residential &middot; 386 vacant &middot; 648 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/blanco-woods/">
+        <span class="item-title">Blanco Woods</span>
+        <span class="item-meta">153 parcels &middot; $403,645 median · ZIP 78248, 78232</span>
+        <span class="item-desc">144 single-family residential &middot; 0 vacant &middot; 48.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/bloomfield-hills/">
+        <span class="item-title">Bloomfield Hills</span>
+        <span class="item-meta">91 parcels &middot; $968,205 median · ZIP 78256, 78255</span>
+        <span class="item-desc">64 single-family residential &middot; 27 vacant &middot; 81.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/blue-ridge-ranch/">
+        <span class="item-title">Blue Ridge Ranch</span>
+        <span class="item-meta">703 parcels &middot; $263,295 median · ZIP 78222</span>
+        <span class="item-desc">538 single-family residential &middot; 17 vacant &middot; 103 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/blue-skies/">
+        <span class="item-title">Blue Skies</span>
+        <span class="item-meta">607 parcels &middot; $280,000 median · ZIP 78245</span>
+        <span class="item-desc">589 single-family residential &middot; 17 vacant &middot; 107 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/blue-wing-trails/">
+        <span class="item-title">Blue Wing Trails</span>
+        <span class="item-meta">322 parcels &middot; $265,180 median · ZIP 78223</span>
+        <span class="item-desc">48 single-family residential &middot; 8 vacant &middot; 56.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/bluffview-estates/">
+        <span class="item-title">Bluffview Estates</span>
+        <span class="item-meta">121 parcels &middot; $688,060 median · ZIP 78216</span>
+        <span class="item-desc">117 single-family residential &middot; 4 vacant &middot; 60.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/boerne-stage-road/">
+        <span class="item-title">Boerne Stage Road</span>
+        <span class="item-meta">96 parcels &middot; $815,355 median · ZIP 78006</span>
+        <span class="item-desc">14 single-family residential &middot; 9 vacant &middot; 103 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/bradbury-court/">
+        <span class="item-title">Bradbury Court</span>
+        <span class="item-meta">304 parcels &middot; $225,050 median · ZIP 78244</span>
+        <span class="item-desc">297 single-family residential &middot; 7 vacant &middot; 39.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/braun-oaks/">
+        <span class="item-title">Braun Oaks</span>
+        <span class="item-meta">466 parcels &middot; $369,490 median · ZIP 78254, 78250</span>
+        <span class="item-desc">457 single-family residential &middot; 3 vacant &middot; 108 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/bridgepoint/">
+        <span class="item-title">Bridgepoint</span>
+        <span class="item-meta">453 parcels &middot; $493,785 median · ZIP 78023</span>
+        <span class="item-desc">432 single-family residential &middot; 21 vacant &middot; 173 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/briggs-ranch/">
+        <span class="item-title">Briggs Ranch</span>
+        <span class="item-meta">446 parcels &middot; $383,505 median · ZIP 78245</span>
+        <span class="item-desc">70 single-family residential &middot; 34 vacant &middot; 261 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/brook-stone/">
+        <span class="item-title">Brook Stone</span>
+        <span class="item-meta">922 parcels &middot; $395,600 median · ZIP 78266, 78259</span>
+        <span class="item-desc">579 single-family residential &middot; 11 vacant &middot; 280 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/brook-stone-creek/">
+        <span class="item-title">Brook Stone Creek</span>
+        <span class="item-meta">922 parcels &middot; $395,600 median · ZIP 78266, 78259</span>
+        <span class="item-desc">579 single-family residential &middot; 11 vacant &middot; 280 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/brooks/">
+        <span class="item-title">Brooks</span>
+        <span class="item-meta">401 parcels &middot; $295,260 median · ZIP 78109, 78247, 78239</span>
+        <span class="item-desc">342 single-family residential &middot; 21 vacant &middot; 417 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/campanas/">
+        <span class="item-title">Campanas</span>
+        <span class="item-meta">401 parcels &middot; $683,850 median · ZIP 78261, 78248</span>
+        <span class="item-desc">364 single-family residential &middot; 26 vacant &middot; 172 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/cantera-hills/">
+        <span class="item-title">Cantera Hills</span>
+        <span class="item-meta">139 parcels &middot; $1,487,710 median · ZIP 78255</span>
+        <span class="item-desc">83 single-family residential &middot; 45 vacant &middot; 189 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/canyon-springs/">
+        <span class="item-title">Canyon Springs</span>
+        <span class="item-meta">1,674 parcels &middot; $452,160 median · ZIP 78260, 78258</span>
+        <span class="item-desc">1,560 single-family residential &middot; 109 vacant &middot; 705 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/canyon-view/">
+        <span class="item-title">Canyon View</span>
+        <span class="item-meta">112 parcels &middot; $514,655 median · ZIP 78258</span>
+        <span class="item-desc">100 single-family residential &middot; 12 vacant &middot; 28.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/canyons-at-scenic-loop/">
+        <span class="item-title">Canyons at Scenic Loop</span>
+        <span class="item-meta">379 parcels &middot; $1,285,000 median · ZIP 78255, 78023</span>
+        <span class="item-desc">211 single-family residential &middot; 167 vacant &middot; 296 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/cardinal-ridge/">
+        <span class="item-title">Cardinal Ridge</span>
+        <span class="item-meta">94 parcels &middot; $248,230 median · ZIP 78245</span>
+        <span class="item-desc">89 single-family residential &middot; 2 vacant &middot; 51.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/carmona-hills/">
+        <span class="item-title">Carmona Hills</span>
+        <span class="item-meta">369 parcels &middot; $244,240 median · ZIP 78252, 78210</span>
+        <span class="item-desc">353 single-family residential &middot; 16 vacant &middot; 67.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/carriage-hill/">
+        <span class="item-title">Carriage Hill</span>
+        <span class="item-meta">294 parcels &middot; $309,565 median · ZIP 78249</span>
+        <span class="item-desc">284 single-family residential &middot; 10 vacant &middot; 63.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/castle-hills/">
+        <span class="item-title">Castle Hills</span>
+        <span class="item-meta">433 parcels &middot; $360,110 median · ZIP 78231, 78213</span>
+        <span class="item-desc">398 single-family residential &middot; 12 vacant &middot; 184 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/catalina/">
+        <span class="item-title">Catalina</span>
+        <span class="item-meta">215 parcels &middot; $340,005 median · ZIP 78109</span>
+        <span class="item-desc">162 single-family residential &middot; 8 vacant &middot; 36.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/champions-landing/">
+        <span class="item-title">Champions Landing</span>
+        <span class="item-meta">294 parcels &middot; $296,110 median · ZIP 78245</span>
+        <span class="item-desc">290 single-family residential &middot; 4 vacant &middot; 50.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/champions-park/">
+        <span class="item-title">Champions Park</span>
+        <span class="item-meta">897 parcels &middot; $275,310 median · ZIP 78245</span>
+        <span class="item-desc">875 single-family residential &middot; 22 vacant &middot; 140 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/chavaneaux/">
+        <span class="item-title">Chavaneaux</span>
+        <span class="item-meta">288 parcels &middot; $269,065 median · ZIP 78221, 78214</span>
+        <span class="item-desc">204 single-family residential &middot; 12 vacant &middot; 49.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/churchill-estates/">
+        <span class="item-title">Churchill Estates</span>
+        <span class="item-meta">696 parcels &middot; $412,000 median · ZIP 78248, 78231, 78109</span>
+        <span class="item-desc">672 single-family residential &middot; 8 vacant &middot; 164 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/cibolo-canyon/">
+        <span class="item-title">Cibolo Canyon</span>
+        <span class="item-meta">1,032 parcels &middot; $588,765 median · ZIP 78261, 78259</span>
+        <span class="item-desc">955 single-family residential &middot; 71 vacant &middot; 392 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/cibolo-canyons/">
+        <span class="item-title">Cibolo Canyons</span>
+        <span class="item-meta">54 parcels &middot; $394,620 median · ZIP 78261</span>
+        <span class="item-desc">44 single-family residential &middot; 5 vacant &middot; 35.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/cielo-ranch/">
+        <span class="item-title">Cielo Ranch</span>
+        <span class="item-meta">551 parcels &middot; $416,090 median · ZIP 78015</span>
+        <span class="item-desc">527 single-family residential &middot; 24 vacant &middot; 106 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/ciudad-de-las-palomas/">
+        <span class="item-title">Ciudad de las Palomas</span>
+        <span class="item-meta">286 parcels &middot; $317,095 median · ZIP 78253</span>
+        <span class="item-desc">70 single-family residential &middot; 3 vacant &middot; 59.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/clearwater-creek/">
+        <span class="item-title">Clearwater Creek</span>
+        <span class="item-meta">110 parcels &middot; $27,400 median</span>
+        <span class="item-desc">0 single-family residential &middot; 6 vacant &middot; 20.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/clementson-ranch/">
+        <span class="item-title">Clementson Ranch</span>
+        <span class="item-meta">223 parcels &middot; $714,220 median · ZIP 78260</span>
+        <span class="item-desc">201 single-family residential &middot; 22 vacant &middot; 162 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/coleman-ridge/">
+        <span class="item-title">Coleman Ridge</span>
+        <span class="item-meta">186 parcels &middot; $70,000 median · ZIP 78252</span>
+        <span class="item-desc">185 single-family residential &middot; 1 vacant &middot; 26.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/comanche-ridge/">
+        <span class="item-title">Comanche Ridge</span>
+        <span class="item-meta">545 parcels &middot; $438,295 median · ZIP 78233, 78247</span>
+        <span class="item-desc">378 single-family residential &middot; 25 vacant &middot; 114 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/coronado/">
+        <span class="item-title">Coronado</span>
+        <span class="item-meta">410 parcels &middot; $533,035 median · ZIP 78258, 78148, 78214</span>
+        <span class="item-desc">386 single-family residential &middot; 14 vacant &middot; 122 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/crescent-hills/">
+        <span class="item-title">Crescent Hills</span>
+        <span class="item-meta">557 parcels &middot; $204,690 median · ZIP 78252</span>
+        <span class="item-desc">546 single-family residential &middot; 11 vacant &middot; 147 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/cresta-bella/">
+        <span class="item-title">Cresta Bella</span>
+        <span class="item-meta">382 parcels &middot; $897,000 median · ZIP 78256, 78257</span>
+        <span class="item-desc">311 single-family residential &middot; 62 vacant &middot; 268 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/crestway/">
+        <span class="item-title">Crestway</span>
+        <span class="item-meta">327 parcels &middot; $225,540 median · ZIP 78244, 78239, 78109</span>
+        <span class="item-desc">271 single-family residential &middot; 23 vacant &middot; 85.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/crestway-heights/">
+        <span class="item-title">Crestway Heights</span>
+        <span class="item-meta">198 parcels &middot; $216,610 median · ZIP 78244, 78109</span>
+        <span class="item-desc">187 single-family residential &middot; 11 vacant &middot; 31.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/cross-mountain-ranch/">
+        <span class="item-title">Cross Mountain Ranch</span>
+        <span class="item-meta">124 parcels &middot; $690,370 median · ZIP 78255</span>
+        <span class="item-desc">105 single-family residential &middot; 18 vacant &middot; 296 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/davis-ranch/">
+        <span class="item-title">Davis Ranch</span>
+        <span class="item-meta">825 parcels &middot; $425,870 median · ZIP 78254, 78023</span>
+        <span class="item-desc">785 single-family residential &middot; 38 vacant &middot; 180 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/deerfield/">
+        <span class="item-title">Deerfield</span>
+        <span class="item-meta">1,203 parcels &middot; $600,000 median · ZIP 78248, 78250, 78213</span>
+        <span class="item-desc">1,167 single-family residential &middot; 31 vacant &middot; 401 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/dominion-heights/">
+        <span class="item-title">Dominion Heights</span>
+        <span class="item-meta">116 parcels &middot; $1,102,690 median · ZIP 78257</span>
+        <span class="item-desc">11 single-family residential &middot; 18 vacant &middot; 28.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/dominion-panhandle/">
+        <span class="item-title">Dominion Panhandle</span>
+        <span class="item-meta">96 parcels &middot; $1,200,000 median · ZIP 78257</span>
+        <span class="item-desc">85 single-family residential &middot; 11 vacant &middot; 43.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/dove-creek/">
+        <span class="item-title">Dove Creek</span>
+        <span class="item-meta">503 parcels &middot; $293,085 median · ZIP 78245, 78253</span>
+        <span class="item-desc">480 single-family residential &middot; 13 vacant &middot; 187 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/echtle/">
+        <span class="item-title">Echtle</span>
+        <span class="item-meta">295 parcels &middot; $310,615 median · ZIP 78252, 78073</span>
+        <span class="item-desc">172 single-family residential &middot; 15 vacant &middot; 38.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/elizondo/">
+        <span class="item-title">Elizondo</span>
+        <span class="item-meta">489 parcels &middot; $326,820 median · ZIP 78109, 78152, 78253</span>
+        <span class="item-desc">139 single-family residential &middot; 18 vacant &middot; 109 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/ellison/">
+        <span class="item-title">Ellison</span>
+        <span class="item-meta">262 parcels &middot; $200,850 median · ZIP 78251, 78252, 78227</span>
+        <span class="item-desc">225 single-family residential &middot; 20 vacant &middot; 178 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/elm-trails/">
+        <span class="item-title">Elm Trails</span>
+        <span class="item-meta">99 parcels &middot; $134,600 median · ZIP 78244</span>
+        <span class="item-desc">94 single-family residential &middot; 5 vacant &middot; 4.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/elm-valley/">
+        <span class="item-title">Elm Valley</span>
+        <span class="item-meta">260 parcels &middot; $209,344 median · ZIP 78242, 78253</span>
+        <span class="item-desc">238 single-family residential &middot; 17 vacant &middot; 71.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/encino-park/">
+        <span class="item-title">Encino Park</span>
+        <span class="item-meta">885 parcels &middot; $422,625 median · ZIP 78259, 78258</span>
+        <span class="item-desc">858 single-family residential &middot; 14 vacant &middot; 326 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/escondido/">
+        <span class="item-title">Escondido</span>
+        <span class="item-meta">1,740 parcels &middot; $243,345 median · ZIP 78109, 78264, 78242</span>
+        <span class="item-desc">1,634 single-family residential &middot; 102 vacant &middot; 488 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/espada/">
+        <span class="item-title">Espada</span>
+        <span class="item-meta">972 parcels &middot; $205,865 median · ZIP 78214, 78221</span>
+        <span class="item-desc">102 single-family residential &middot; 68 vacant &middot; 217 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/estancia-ranch/">
+        <span class="item-title">Estancia Ranch</span>
+        <span class="item-meta">433 parcels &middot; $426,860 median · ZIP 78260</span>
+        <span class="item-desc">253 single-family residential &middot; 13 vacant &middot; 157 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/estates-of-alon/">
+        <span class="item-title">Estates of Alon</span>
+        <span class="item-meta">160 parcels &middot; $787,630 median · ZIP 78230</span>
+        <span class="item-desc">155 single-family residential &middot; 5 vacant &middot; 41.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/estonia/">
+        <span class="item-title">Estonia</span>
+        <span class="item-meta">670 parcels &middot; $331,020 median · ZIP 78251</span>
+        <span class="item-desc">643 single-family residential &middot; 27 vacant &middot; 118 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/everly-estates/">
+        <span class="item-title">Everly Estates</span>
+        <span class="item-meta">124 parcels &middot; $619,540 median · ZIP 78263, 78218</span>
+        <span class="item-desc">89 single-family residential &middot; 5 vacant &middot; 79.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/fair-oaks-ranch/">
+        <span class="item-title">Fair Oaks Ranch</span>
+        <span class="item-meta">618 parcels &middot; $665,000 median · ZIP 78015</span>
+        <span class="item-desc">569 single-family residential &middot; 38 vacant &middot; 470 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/falcon-landing/">
+        <span class="item-title">Falcon Landing</span>
+        <span class="item-meta">558 parcels &middot; $285,300 median · ZIP 78253</span>
+        <span class="item-desc">541 single-family residential &middot; 17 vacant &middot; 107 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/fallbrook/">
+        <span class="item-title">Fallbrook</span>
+        <span class="item-meta">414 parcels &middot; $555,440 median · ZIP 78015</span>
+        <span class="item-desc">400 single-family residential &middot; 14 vacant &middot; 126 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/felder-ranch/">
+        <span class="item-title">Felder Ranch</span>
+        <span class="item-meta">137 parcels &middot; $429,920 median · ZIP 78245</span>
+        <span class="item-desc">124 single-family residential &middot; 7 vacant &middot; 51.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/fischer/">
+        <span class="item-title">Fischer</span>
+        <span class="item-meta">683 parcels &middot; $414,580 median · ZIP 78261, 78109, 78247</span>
+        <span class="item-desc">515 single-family residential &middot; 30 vacant &middot; 233 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/fischer-gardens/">
+        <span class="item-title">Fischer Gardens</span>
+        <span class="item-meta">152 parcels &middot; $269,560 median · ZIP 78109</span>
+        <span class="item-desc">29 single-family residential &middot; 6 vacant &middot; 19.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/flora-meadows/">
+        <span class="item-title">Flora Meadows</span>
+        <span class="item-meta">292 parcels &middot; $158,880 median · ZIP 78109</span>
+        <span class="item-desc">160 single-family residential &middot; 9 vacant &middot; 41.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/forest-crest/">
+        <span class="item-title">Forest Crest</span>
+        <span class="item-meta">218 parcels &middot; $498,710 median · ZIP 78257</span>
+        <span class="item-desc">115 single-family residential &middot; 89 vacant &middot; 480 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/foster-meadow/">
+        <span class="item-title">Foster Meadow</span>
+        <span class="item-meta">1,336 parcels &middot; $198,385 median · ZIP 78222, 78244</span>
+        <span class="item-desc">1,262 single-family residential &middot; 27 vacant &middot; 702 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/foster-meadows/">
+        <span class="item-title">Foster Meadows</span>
+        <span class="item-meta">1,336 parcels &middot; $198,385 median · ZIP 78222, 78244</span>
+        <span class="item-desc">1,262 single-family residential &middot; 27 vacant &middot; 702 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/fox-falls/">
+        <span class="item-title">Fox Falls</span>
+        <span class="item-meta">217 parcels &middot; $496,360 median · ZIP 78006</span>
+        <span class="item-desc">111 single-family residential &middot; 9 vacant &middot; 50.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/fox-grove/">
+        <span class="item-title">Fox Grove</span>
+        <span class="item-meta">1,161 parcels &middot; $376,710 median · ZIP 78259, 78266</span>
+        <span class="item-desc">1,141 single-family residential &middot; 20 vacant &middot; 262 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/freedom-hills/">
+        <span class="item-title">Freedom Hills</span>
+        <span class="item-meta">93 parcels &middot; $230,225 median · ZIP 78242</span>
+        <span class="item-desc">90 single-family residential &middot; 2 vacant &middot; 24.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/glenloch-farms/">
+        <span class="item-title">Glenloch Farms</span>
+        <span class="item-meta">332 parcels &middot; $286,360 median · ZIP 78109</span>
+        <span class="item-desc">325 single-family residential &middot; 7 vacant &middot; 121 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/gordon-s-grove/">
+        <span class="item-title">Gordon&#39;s Grove</span>
+        <span class="item-meta">230 parcels &middot; $401,460 median · ZIP 78253</span>
+        <span class="item-desc">219 single-family residential &middot; 11 vacant &middot; 55.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/grace-gardens/">
+        <span class="item-title">Grace Gardens</span>
+        <span class="item-meta">304 parcels &middot; $257,370 median · ZIP 78223, 78222</span>
+        <span class="item-desc">1 single-family residential &middot; 5 vacant &middot; 34.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/green-lake-meadow/">
+        <span class="item-title">Green Lake Meadow</span>
+        <span class="item-meta">339 parcels &middot; $217,005 median · ZIP 78223</span>
+        <span class="item-desc">332 single-family residential &middot; 7 vacant &middot; 39.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/green-mountain/">
+        <span class="item-title">Green Mountain</span>
+        <span class="item-meta">461 parcels &middot; $296,390 median · ZIP 78247</span>
+        <span class="item-desc">441 single-family residential &middot; 6 vacant &middot; 213 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/greensfield/">
+        <span class="item-title">Greensfield</span>
+        <span class="item-meta">150 parcels &middot; $197,120 median · ZIP 78223</span>
+        <span class="item-desc">140 single-family residential &middot; 10 vacant &middot; 19.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/grosenbacher-ranch/">
+        <span class="item-title">Grosenbacher Ranch</span>
+        <span class="item-meta">522 parcels &middot; $335,270 median · ZIP 78245</span>
+        <span class="item-desc">418 single-family residential &middot; 15 vacant &middot; 96.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/harlach-farms/">
+        <span class="item-title">Harlach Farms</span>
+        <span class="item-meta">232 parcels &middot; $337,010 median · ZIP 78245</span>
+        <span class="item-desc">222 single-family residential &middot; 10 vacant &middot; 36.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/harlandale/">
+        <span class="item-title">Harlandale</span>
+        <span class="item-meta">409 parcels &middot; $263,265 median · ZIP 78214, 78221, 78211</span>
+        <span class="item-desc">254 single-family residential &middot; 21 vacant &middot; 201 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/heathers-place/">
+        <span class="item-title">Heathers Place</span>
+        <span class="item-meta">255 parcels &middot; $281,410 median · ZIP 78152</span>
+        <span class="item-desc">244 single-family residential &middot; 11 vacant &middot; 35.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/heights-at/">
+        <span class="item-title">Heights at</span>
+        <span class="item-meta">1,088 parcels &middot; $461,170 median · ZIP 78260, 78023, 78254</span>
+        <span class="item-desc">1,024 single-family residential &middot; 61 vacant &middot; 313 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/heights-at-so/">
+        <span class="item-title">Heights at So</span>
+        <span class="item-meta">238 parcels &middot; $560,000 median · ZIP 78260</span>
+        <span class="item-desc">217 single-family residential &middot; 19 vacant &middot; 76.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/heights-of-crownridge/">
+        <span class="item-title">Heights of Crownridge</span>
+        <span class="item-meta">139 parcels &middot; $548,000 median · ZIP 78256</span>
+        <span class="item-desc">130 single-family residential &middot; 9 vacant &middot; 53.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/helotes-canyon/">
+        <span class="item-title">Helotes Canyon</span>
+        <span class="item-meta">71 parcels &middot; $832,020 median · ZIP 78023</span>
+        <span class="item-desc">66 single-family residential &middot; 5 vacant &middot; 67.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/henderson-pass/">
+        <span class="item-title">Henderson Pass</span>
+        <span class="item-meta">115 parcels &middot; $319,820 median · ZIP 78232</span>
+        <span class="item-desc">103 single-family residential &middot; 8 vacant &middot; 49.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/heritage-oaks/">
+        <span class="item-title">Heritage Oaks</span>
+        <span class="item-meta">751 parcels &middot; $242,265 median · ZIP 78223, 78232, 78248</span>
+        <span class="item-desc">706 single-family residential &middot; 37 vacant &middot; 164 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hickory-hollow/">
+        <span class="item-title">Hickory Hollow</span>
+        <span class="item-meta">694 parcels &middot; $203,930 median · ZIP 78264</span>
+        <span class="item-desc">544 single-family residential &middot; 116 vacant &middot; 917 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hidden-canyon/">
+        <span class="item-title">Hidden Canyon</span>
+        <span class="item-meta">130 parcels &middot; $773,360 median · ZIP 78258</span>
+        <span class="item-desc">56 single-family residential &middot; 27 vacant &middot; 92.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hidden-oasis/">
+        <span class="item-title">Hidden Oasis</span>
+        <span class="item-meta">216 parcels &middot; $209,070 median · ZIP 78253</span>
+        <span class="item-desc">130 single-family residential &middot; 6 vacant &middot; 42.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/higdon-crossing/">
+        <span class="item-title">Higdon Crossing</span>
+        <span class="item-meta">217 parcels &middot; $187,470 median · ZIP 78223</span>
+        <span class="item-desc">105 single-family residential &middot; 8 vacant &middot; 27.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/highland-estates/">
+        <span class="item-title">Highland Estates</span>
+        <span class="item-meta">209 parcels &middot; $894,580 median · ZIP 78260, 78261</span>
+        <span class="item-desc">135 single-family residential &middot; 18 vacant &middot; 185 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/highland-farms/">
+        <span class="item-title">Highland Farms</span>
+        <span class="item-meta">1,103 parcels &middot; $219,970 median · ZIP 78244</span>
+        <span class="item-desc">1,088 single-family residential &middot; 15 vacant &middot; 181 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/highland-heights/">
+        <span class="item-title">Highland Heights</span>
+        <span class="item-meta">275 parcels &middot; $265,530 median · ZIP 78223</span>
+        <span class="item-desc">179 single-family residential &middot; 22 vacant &middot; 47.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/highpoint/">
+        <span class="item-title">Highpoint</span>
+        <span class="item-meta">1,097 parcels &middot; $322,620 median · ZIP 78245, 78253</span>
+        <span class="item-desc">729 single-family residential &middot; 27 vacant &middot; 233 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hillcrest/">
+        <span class="item-title">Hillcrest</span>
+        <span class="item-meta">743 parcels &middot; $255,140 median · ZIP 78245, 78228, 78214</span>
+        <span class="item-desc">719 single-family residential &middot; 19 vacant &middot; 146 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hollywood-park/">
+        <span class="item-title">Hollywood Park</span>
+        <span class="item-meta">115 parcels &middot; $450,010 median · ZIP 78232</span>
+        <span class="item-desc">105 single-family residential &middot; 6 vacant &middot; 55.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/holman-acres/">
+        <span class="item-title">Holman Acres</span>
+        <span class="item-meta">114 parcels &middot; $763,175 median · ZIP 78006</span>
+        <span class="item-desc">108 single-family residential &middot; 6 vacant &middot; 42.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hooten/">
+        <span class="item-title">Hooten</span>
+        <span class="item-meta">1,028 parcels &middot; $278,520 median · ZIP 78253</span>
+        <span class="item-desc">876 single-family residential &middot; 33 vacant &middot; 165 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/horizon-pointe/">
+        <span class="item-title">Horizon Pointe</span>
+        <span class="item-meta">1,524 parcels &middot; $253,790 median · ZIP 78109</span>
+        <span class="item-desc">1,327 single-family residential &middot; 78 vacant &middot; 302 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hunters-creek/">
+        <span class="item-title">Hunters Creek</span>
+        <span class="item-meta">157 parcels &middot; $513,675 median · ZIP 78230</span>
+        <span class="item-desc">156 single-family residential &middot; 0 vacant &middot; 46.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hunters-pond/">
+        <span class="item-title">Hunters Pond</span>
+        <span class="item-meta">228 parcels &middot; $206,612 median · ZIP 78224</span>
+        <span class="item-desc">224 single-family residential &middot; 2 vacant &middot; 49.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hunters-ranch/">
+        <span class="item-title">Hunters Ranch</span>
+        <span class="item-meta">199 parcels &middot; $267,440 median · ZIP 78245, 78009, 78253</span>
+        <span class="item-desc">71 single-family residential &middot; 20 vacant &middot; 28.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/hunters-ridge/">
+        <span class="item-title">Hunters Ridge</span>
+        <span class="item-meta">503 parcels &middot; $323,960 median · ZIP 78109, 78023, 78231</span>
+        <span class="item-desc">317 single-family residential &middot; 16 vacant &middot; 156 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/indian-springs/">
+        <span class="item-title">Indian Springs</span>
+        <span class="item-meta">1,545 parcels &middot; $499,620 median · ZIP 78261, 78006</span>
+        <span class="item-desc">1,481 single-family residential &middot; 60 vacant &middot; 488 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/indian-springs-estate/">
+        <span class="item-title">Indian Springs Estate</span>
+        <span class="item-meta">616 parcels &middot; $602,680 median · ZIP 78261</span>
+        <span class="item-desc">578 single-family residential &middot; 38 vacant &middot; 288 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/indian-springs-estates/">
+        <span class="item-title">Indian Springs Estates</span>
+        <span class="item-meta">616 parcels &middot; $602,680 median · ZIP 78261</span>
+        <span class="item-desc">578 single-family residential &middot; 38 vacant &middot; 288 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/inverness/">
+        <span class="item-title">Inverness</span>
+        <span class="item-meta">201 parcels &middot; $1,380,000 median · ZIP 78230, 78232, 78249</span>
+        <span class="item-desc">127 single-family residential &middot; 61 vacant &middot; 98.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/inwood/">
+        <span class="item-title">Inwood</span>
+        <span class="item-meta">1,364 parcels &middot; $577,000 median · ZIP 78248, 78239, 78231</span>
+        <span class="item-desc">1,313 single-family residential &middot; 29 vacant &middot; 496 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/jordans-ranch/">
+        <span class="item-title">Jordans Ranch</span>
+        <span class="item-meta">108 parcels &middot; $396,220 median · ZIP 78264</span>
+        <span class="item-desc">77 single-family residential &middot; 3 vacant &middot; 95.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/jungman/">
+        <span class="item-title">Jungman</span>
+        <span class="item-meta">393 parcels &middot; $335,840 median · ZIP 78252</span>
+        <span class="item-desc">181 single-family residential &middot; 13 vacant &middot; 69.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/kallison-ranch/">
+        <span class="item-title">Kallison Ranch</span>
+        <span class="item-meta">2,278 parcels &middot; $412,410 median · ZIP 78254, 78253, 78245</span>
+        <span class="item-desc">1,761 single-family residential &middot; 148 vacant &middot; 631 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/katy-way/">
+        <span class="item-title">Katy Way</span>
+        <span class="item-meta">92 parcels &middot; $289,485 median · ZIP 78220</span>
+        <span class="item-desc">88 single-family residential &middot; 4 vacant &middot; 13.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/katzer-ranch/">
+        <span class="item-title">Katzer Ranch</span>
+        <span class="item-meta">306 parcels &middot; $332,200 median · ZIP 78109</span>
+        <span class="item-desc">81 single-family residential &middot; 12 vacant &middot; 44.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/kb-culebra/">
+        <span class="item-title">Kb Culebra</span>
+        <span class="item-meta">294 parcels &middot; $345,720 median · ZIP 78253</span>
+        <span class="item-desc">286 single-family residential &middot; 8 vacant &middot; 68.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/kendall-brook/">
+        <span class="item-title">Kendall Brook</span>
+        <span class="item-meta">651 parcels &middot; $275,000 median · ZIP 78109, 78244</span>
+        <span class="item-desc">632 single-family residential &middot; 19 vacant &middot; 116 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/kendall-brooks/">
+        <span class="item-title">Kendall Brooks</span>
+        <span class="item-meta">129 parcels &middot; $281,270 median · ZIP 78109, 78244</span>
+        <span class="item-desc">123 single-family residential &middot; 6 vacant &middot; 19.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/kinder/">
+        <span class="item-title">Kinder</span>
+        <span class="item-meta">1,587 parcels &middot; $603,000 median · ZIP 78260, 78261, 78230</span>
+        <span class="item-desc">1,429 single-family residential &middot; 67 vacant &middot; 651 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/kinder-northeast/">
+        <span class="item-title">Kinder Northeast</span>
+        <span class="item-meta">613 parcels &middot; $592,590 median · ZIP 78260, 78261</span>
+        <span class="item-desc">586 single-family residential &middot; 27 vacant &middot; 192 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/kinder-ranch-agi/">
+        <span class="item-title">Kinder Ranch Agi</span>
+        <span class="item-meta">318 parcels &middot; $761,900 median · ZIP 78260</span>
+        <span class="item-desc">259 single-family residential &middot; 9 vacant &middot; 127 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/knollcreek-townhouse/">
+        <span class="item-title">Knollcreek Townhouse</span>
+        <span class="item-meta">99 parcels &middot; $293,840 median · ZIP 78247</span>
+        <span class="item-desc">93 single-family residential &middot; 6 vacant &middot; 12.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/la-cantera/">
+        <span class="item-title">La Cantera</span>
+        <span class="item-meta">79 parcels &middot; $2,972,000 median · ZIP 78256, 78255, 78249</span>
+        <span class="item-desc">11 single-family residential &middot; 31 vacant &middot; 508 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/la-ventana/">
+        <span class="item-title">La Ventana</span>
+        <span class="item-meta">236 parcels &middot; $211,270 median · ZIP 78242, 78238</span>
+        <span class="item-desc">231 single-family residential &middot; 2 vacant &middot; 72.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/lackland-city/">
+        <span class="item-title">Lackland City</span>
+        <span class="item-meta">5,311 parcels &middot; $206,820 median · ZIP 78245, 78227, 78242</span>
+        <span class="item-desc">5,263 single-family residential &middot; 12 vacant &middot; 1,081 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/ladera/">
+        <span class="item-title">Ladera</span>
+        <span class="item-meta">410 parcels &middot; $422,150 median · ZIP 78245, 78261</span>
+        <span class="item-desc">378 single-family residential &middot; 18 vacant &middot; 171 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/ladera-laurel-hollow/">
+        <span class="item-title">Ladera Laurel Hollow</span>
+        <span class="item-meta">91 parcels &middot; $535,830 median · ZIP 78245</span>
+        <span class="item-desc">89 single-family residential &middot; 2 vacant &middot; 24.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/landon-ridge/">
+        <span class="item-title">Landon Ridge</span>
+        <span class="item-meta">278 parcels &middot; $210,735 median · ZIP 78253, 78245</span>
+        <span class="item-desc">244 single-family residential &middot; 29 vacant &middot; 71.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/langdon/">
+        <span class="item-title">Langdon</span>
+        <span class="item-meta">776 parcels &middot; $361,750 median · ZIP 78259, 78261</span>
+        <span class="item-desc">657 single-family residential &middot; 22 vacant &middot; 147 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/laredo-springs/">
+        <span class="item-title">Laredo Springs</span>
+        <span class="item-meta">278 parcels &middot; $542,000 median · ZIP 78258</span>
+        <span class="item-desc">261 single-family residential &middot; 17 vacant &middot; 117 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/legacy-at-green/">
+        <span class="item-title">Legacy at Green</span>
+        <span class="item-meta">135 parcels &middot; $326,360 median</span>
+        <span class="item-desc">50 single-family residential &middot; 7 vacant &middot; 24.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/legacy-point/">
+        <span class="item-title">Legacy Point</span>
+        <span class="item-meta">200 parcels &middot; $194,230 median · ZIP 78073</span>
+        <span class="item-desc">144 single-family residential &middot; 6 vacant &middot; 26.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/lenwood-heights/">
+        <span class="item-title">Lenwood Heights</span>
+        <span class="item-meta">168 parcels &middot; $85,000 median · ZIP 78237, 78227</span>
+        <span class="item-desc">166 single-family residential &middot; 2 vacant &middot; 18.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/leon-valley/">
+        <span class="item-title">Leon Valley</span>
+        <span class="item-meta">311 parcels &middot; $287,200 median · ZIP 78238, 78251, 78240</span>
+        <span class="item-desc">268 single-family residential &middot; 14 vacant &middot; 137 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/liberte-ventura/">
+        <span class="item-title">Liberte Ventura</span>
+        <span class="item-meta">479 parcels &middot; $272,230 median · ZIP 78109, 78244</span>
+        <span class="item-desc">455 single-family residential &middot; 24 vacant &middot; 106 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/lincoln-park/">
+        <span class="item-title">Lincoln Park</span>
+        <span class="item-meta">676 parcels &middot; $289,120 median · ZIP 78240</span>
+        <span class="item-desc">672 single-family residential &middot; 4 vacant &middot; 114 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/live-oak/">
+        <span class="item-title">Live Oak</span>
+        <span class="item-meta">98 parcels &middot; $238,280 median · ZIP 78233, 78148, 78109</span>
+        <span class="item-desc">37 single-family residential &middot; 7 vacant &middot; 201 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/loma-mesa/">
+        <span class="item-title">Loma Mesa</span>
+        <span class="item-meta">144 parcels &middot; $241,910 median · ZIP 78214</span>
+        <span class="item-desc">135 single-family residential &middot; 9 vacant &middot; 21.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/lomas-verdes/">
+        <span class="item-title">Lomas Verdes</span>
+        <span class="item-meta">156 parcels &middot; $267,085 median · ZIP 78233</span>
+        <span class="item-desc">152 single-family residential &middot; 4 vacant &middot; 22.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/lonesome-dove/">
+        <span class="item-title">Lonesome Dove</span>
+        <span class="item-meta">328 parcels &middot; $180,290 median · ZIP 78264</span>
+        <span class="item-desc">242 single-family residential &middot; 16 vacant &middot; 73.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/lonesome-dove-hills/">
+        <span class="item-title">Lonesome Dove Hills</span>
+        <span class="item-meta">233 parcels &middot; $177,670 median · ZIP 78264</span>
+        <span class="item-desc">178 single-family residential &middot; 11 vacant &middot; 32.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/los-cedros/">
+        <span class="item-title">Los Cedros</span>
+        <span class="item-meta">545 parcels &middot; $482,530 median · ZIP 78023, 78230</span>
+        <span class="item-desc">538 single-family residential &middot; 5 vacant &middot; 257 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/lucero/">
+        <span class="item-title">Lucero</span>
+        <span class="item-meta">130 parcels &middot; $232,980 median · ZIP 78221</span>
+        <span class="item-desc">9 single-family residential &middot; 7 vacant &middot; 22.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/luckey-ranch/">
+        <span class="item-title">Luckey Ranch</span>
+        <span class="item-meta">2,457 parcels &middot; $255,960 median · ZIP 78252, 78245</span>
+        <span class="item-desc">2,191 single-family residential &middot; 87 vacant &middot; 510 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/luensmann/">
+        <span class="item-title">Luensmann</span>
+        <span class="item-meta">499 parcels &middot; $277,100 median · ZIP 78109, 78101, 78152</span>
+        <span class="item-desc">223 single-family residential &middot; 19 vacant &middot; 279 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/lynwood-village/">
+        <span class="item-title">Lynwood Village</span>
+        <span class="item-meta">113 parcels &middot; $436,000 median · ZIP 78245, 78244</span>
+        <span class="item-desc">0 single-family residential &middot; 6 vacant &middot; 38.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/magnolia-village/">
+        <span class="item-title">Magnolia Village</span>
+        <span class="item-meta">93 parcels &middot; $497,630 median · ZIP 78252</span>
+        <span class="item-desc">0 single-family residential &middot; 6 vacant &middot; 19.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/marbach-village/">
+        <span class="item-title">Marbach Village</span>
+        <span class="item-meta">314 parcels &middot; $237,550 median · ZIP 78245, 78253</span>
+        <span class="item-desc">305 single-family residential &middot; 9 vacant &middot; 53.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/mccrary/">
+        <span class="item-title">Mccrary</span>
+        <span class="item-meta">1,840 parcels &middot; $374,620 median · ZIP 78023, 78254</span>
+        <span class="item-desc">1,226 single-family residential &middot; 59 vacant &middot; 410 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/medina-land/">
+        <span class="item-title">Medina Land</span>
+        <span class="item-meta">203 parcels &middot; $191,399 median · ZIP 78252</span>
+        <span class="item-desc">200 single-family residential &middot; 3 vacant &middot; 20.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/medina-landing/">
+        <span class="item-title">Medina Landing</span>
+        <span class="item-meta">203 parcels &middot; $191,399 median · ZIP 78252</span>
+        <span class="item-desc">200 single-family residential &middot; 3 vacant &middot; 20.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/melissa-ranch/">
+        <span class="item-title">Melissa Ranch</span>
+        <span class="item-meta">200 parcels &middot; $267,834 median · ZIP 78245, 78249</span>
+        <span class="item-desc">154 single-family residential &middot; 3 vacant &middot; 138 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/mesquite-ridge/">
+        <span class="item-title">Mesquite Ridge</span>
+        <span class="item-meta">120 parcels &middot; $305,170 median · ZIP 78252</span>
+        <span class="item-desc">17 single-family residential &middot; 3 vacant &middot; 20.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/mi-sueno-at-monte-viejo/">
+        <span class="item-title">Mi Sueno at Monte Viejo</span>
+        <span class="item-meta">247 parcels &middot; $248,530 median · ZIP 78223</span>
+        <span class="item-desc">237 single-family residential &middot; 10 vacant &middot; 43.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/millbrook/">
+        <span class="item-title">Millbrook</span>
+        <span class="item-meta">1,089 parcels &middot; $220,990 median · ZIP 78245</span>
+        <span class="item-desc">660 single-family residential &middot; 19 vacant &middot; 241 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/miller-ranch/">
+        <span class="item-title">Miller Ranch</span>
+        <span class="item-meta">661 parcels &middot; $240,595 median · ZIP 78244</span>
+        <span class="item-desc">642 single-family residential &middot; 19 vacant &middot; 106 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/millican-grove/">
+        <span class="item-title">Millican Grove</span>
+        <span class="item-meta">400 parcels &middot; $290,000 median · ZIP 78109, 78219</span>
+        <span class="item-desc">372 single-family residential &middot; 13 vacant &middot; 92.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/mirabel/">
+        <span class="item-title">Mirabel</span>
+        <span class="item-meta">287 parcels &middot; $407,630 median · ZIP 78015, 78228</span>
+        <span class="item-desc">275 single-family residential &middot; 11 vacant &middot; 70.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/miro-meadows/">
+        <span class="item-title">Miro Meadows</span>
+        <span class="item-meta">136 parcels &middot; $204,270 median · ZIP 78263, 78227</span>
+        <span class="item-desc">30 single-family residential &middot; 5 vacant &middot; 16.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/mission-del-lago/">
+        <span class="item-title">Mission del Lago</span>
+        <span class="item-meta">2,682 parcels &middot; $222,580 median · ZIP 78221, 78211</span>
+        <span class="item-desc">2,587 single-family residential &middot; 86 vacant &middot; 551 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/mission-ridge/">
+        <span class="item-title">Mission Ridge</span>
+        <span class="item-meta">267 parcels &middot; $532,430 median · ZIP 78232, 78214</span>
+        <span class="item-desc">260 single-family residential &middot; 4 vacant &middot; 92.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/monte-viejo/">
+        <span class="item-title">Monte Viejo</span>
+        <span class="item-meta">1,273 parcels &middot; $243,710 median · ZIP 78223</span>
+        <span class="item-desc">1,243 single-family residential &middot; 30 vacant &middot; 222 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/monteverde/">
+        <span class="item-title">Monteverde</span>
+        <span class="item-meta">560 parcels &middot; $581,990 median · ZIP 78261, 78259</span>
+        <span class="item-desc">530 single-family residential &middot; 29 vacant &middot; 250 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/monticello-ranch/">
+        <span class="item-title">Monticello Ranch</span>
+        <span class="item-meta">534 parcels &middot; $256,640 median · ZIP 78253</span>
+        <span class="item-desc">520 single-family residential &middot; 13 vacant &middot; 76.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/morgan-heights/">
+        <span class="item-title">Morgan Heights</span>
+        <span class="item-meta">395 parcels &middot; $235,690 median · ZIP 78253</span>
+        <span class="item-desc">263 single-family residential &middot; 17 vacant &middot; 81.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/morgan-meadow/">
+        <span class="item-title">Morgan Meadow</span>
+        <span class="item-meta">694 parcels &middot; $306,130 median · ZIP 78253</span>
+        <span class="item-desc">291 single-family residential &middot; 34 vacant &middot; 102 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/morgan-meadows/">
+        <span class="item-title">Morgan Meadows</span>
+        <span class="item-meta">694 parcels &middot; $306,130 median · ZIP 78253</span>
+        <span class="item-desc">291 single-family residential &middot; 34 vacant &middot; 102 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/mountain-lodge/">
+        <span class="item-title">Mountain Lodge</span>
+        <span class="item-meta">831 parcels &middot; $500,000 median · ZIP 78258</span>
+        <span class="item-desc">769 single-family residential &middot; 62 vacant &middot; 237 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/napa-oaks/">
+        <span class="item-title">Napa Oaks</span>
+        <span class="item-meta">368 parcels &middot; $531,180 median · ZIP 78015, 78006</span>
+        <span class="item-desc">345 single-family residential &middot; 15 vacant &middot; 136 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/north-hills-village/">
+        <span class="item-title">North Hills Village</span>
+        <span class="item-meta">201 parcels &middot; $290,680 median · ZIP 78249</span>
+        <span class="item-desc">198 single-family residential &middot; 1 vacant &middot; 46.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/north-pointe/">
+        <span class="item-title">North Pointe</span>
+        <span class="item-meta">290 parcels &middot; $527,325 median · ZIP 78259, 78258, 78229</span>
+        <span class="item-desc">256 single-family residential &middot; 26 vacant &middot; 89.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/north-san-antonio-hills/">
+        <span class="item-title">North San Antonio Hills</span>
+        <span class="item-meta">216 parcels &middot; $402,745 median · ZIP 78253</span>
+        <span class="item-desc">196 single-family residential &middot; 18 vacant &middot; 282 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/northeast-crossing/">
+        <span class="item-title">Northeast Crossing</span>
+        <span class="item-meta">1,618 parcels &middot; $245,130 median · ZIP 78218</span>
+        <span class="item-desc">1,571 single-family residential &middot; 43 vacant &middot; 324 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/northgate/">
+        <span class="item-title">Northgate</span>
+        <span class="item-meta">200 parcels &middot; $220,000 median · ZIP 78240, 78217</span>
+        <span class="item-desc">177 single-family residential &middot; 5 vacant &middot; 118 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/northwood/">
+        <span class="item-title">Northwood</span>
+        <span class="item-meta">41 parcels &middot; $544,160 median · ZIP 78209, 78232, 78259</span>
+        <span class="item-desc">10 single-family residential &middot; 4 vacant &middot; 150 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/notting-hill/">
+        <span class="item-title">Notting Hill</span>
+        <span class="item-meta">460 parcels &middot; $335,575 median · ZIP 78109</span>
+        <span class="item-desc">388 single-family residential &middot; 12 vacant &middot; 69.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/oak-meadow/">
+        <span class="item-title">Oak Meadow</span>
+        <span class="item-meta">167 parcels &middot; $314,570 median · ZIP 78258, 78250, 78231</span>
+        <span class="item-desc">159 single-family residential &middot; 5 vacant &middot; 45.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/oakwell-farms/">
+        <span class="item-title">Oakwell Farms</span>
+        <span class="item-meta">578 parcels &middot; $561,055 median · ZIP 78218, 78209</span>
+        <span class="item-desc">490 single-family residential &middot; 71 vacant &middot; 206 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/old-talley/">
+        <span class="item-title">Old Talley</span>
+        <span class="item-meta">173 parcels &middot; $278,215 median · ZIP 78253</span>
+        <span class="item-desc">126 single-family residential &middot; 5 vacant &middot; 20.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/oliver-ranch/">
+        <span class="item-title">Oliver Ranch</span>
+        <span class="item-meta">825 parcels &middot; $344,540 median · ZIP 78260, 78258</span>
+        <span class="item-desc">783 single-family residential &middot; 40 vacant &middot; 214 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/olson/">
+        <span class="item-title">Olson</span>
+        <span class="item-meta">861 parcels &middot; $310,630 median · ZIP 78245, 78252, 78052</span>
+        <span class="item-desc">713 single-family residential &middot; 45 vacant &middot; 207 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/olson-ranch/">
+        <span class="item-title">Olson Ranch</span>
+        <span class="item-meta">103 parcels &middot; $250,240 median · ZIP 78252</span>
+        <span class="item-desc">98 single-family residential &middot; 5 vacant &middot; 35.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/overlook-at-medio-creek/">
+        <span class="item-title">Overlook at Medio Creek</span>
+        <span class="item-meta">385 parcels &middot; $286,165 median · ZIP 78245</span>
+        <span class="item-desc">368 single-family residential &middot; 17 vacant &middot; 144 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/palo-alto/">
+        <span class="item-title">Palo Alto</span>
+        <span class="item-meta">1,195 parcels &middot; $211,565 median · ZIP 78224, 78211, 78264</span>
+        <span class="item-desc">1,060 single-family residential &middot; 59 vacant &middot; 444 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/palo-alto-pointe/">
+        <span class="item-title">Palo Alto Pointe</span>
+        <span class="item-meta">97 parcels &middot; $217,390 median · ZIP 78264</span>
+        <span class="item-desc">53 single-family residential &middot; 6 vacant &middot; 11.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/palo-alto-trails/">
+        <span class="item-title">Palo Alto Trails</span>
+        <span class="item-meta">201 parcels &middot; $230,650 median · ZIP 78224</span>
+        <span class="item-desc">195 single-family residential &middot; 6 vacant &middot; 30.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/paloma/">
+        <span class="item-title">Paloma</span>
+        <span class="item-meta">1,889 parcels &middot; $259,100 median · ZIP 78109, 78253, 78221</span>
+        <span class="item-desc">1,450 single-family residential &middot; 33 vacant &middot; 327 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/paloma-park/">
+        <span class="item-title">Paloma Park</span>
+        <span class="item-meta">254 parcels &middot; $298,670 median · ZIP 78109</span>
+        <span class="item-desc">61 single-family residential &middot; 4 vacant &middot; 34.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/park-place/">
+        <span class="item-title">Park Place</span>
+        <span class="item-meta">1,269 parcels &middot; $276,895 median · ZIP 78245, 78212, 78233</span>
+        <span class="item-desc">1,238 single-family residential &middot; 28 vacant &middot; 267 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/pecan-springs/">
+        <span class="item-title">Pecan Springs</span>
+        <span class="item-meta">207 parcels &middot; $1,675,380 median · ZIP 78006</span>
+        <span class="item-desc">73 single-family residential &middot; 107 vacant &middot; 379 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/pecan-valley/">
+        <span class="item-title">Pecan Valley</span>
+        <span class="item-meta">348 parcels &middot; $211,725 median · ZIP 78222, 78223, 78220</span>
+        <span class="item-desc">318 single-family residential &middot; 17 vacant &middot; 87.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/pleasanton-farm-estates/">
+        <span class="item-title">Pleasanton Farm Estates</span>
+        <span class="item-meta">119 parcels &middot; $211,800 median · ZIP 78221</span>
+        <span class="item-desc">115 single-family residential &middot; 4 vacant &middot; 17.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/pleasanton-farms/">
+        <span class="item-title">Pleasanton Farms</span>
+        <span class="item-meta">173 parcels &middot; $241,730 median · ZIP 78221</span>
+        <span class="item-desc">167 single-family residential &middot; 6 vacant &middot; 21.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/prescott-oaks/">
+        <span class="item-title">Prescott Oaks</span>
+        <span class="item-meta">408 parcels &middot; $330,920 median · ZIP 78254</span>
+        <span class="item-desc">396 single-family residential &middot; 12 vacant &middot; 62.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/preserve-at-culebra/">
+        <span class="item-title">Preserve at Culebra</span>
+        <span class="item-meta">647 parcels &middot; $294,400 median · ZIP 78253</span>
+        <span class="item-desc">452 single-family residential &middot; 18 vacant &middot; 114 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/preserve-at-medina/">
+        <span class="item-title">Preserve at Medina</span>
+        <span class="item-meta">1,450 parcels &middot; $269,290 median · ZIP 78073</span>
+        <span class="item-desc">995 single-family residential &middot; 58 vacant &middot; 246 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/punta-verde/">
+        <span class="item-title">Punta Verde</span>
+        <span class="item-meta">121 parcels &middot; $256,990 median · ZIP 78109</span>
+        <span class="item-desc">7 single-family residential &middot; 8 vacant &middot; 25.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/rancho-carlota/">
+        <span class="item-title">Rancho Carlota</span>
+        <span class="item-meta">356 parcels &middot; $136,000 median · ZIP 78073</span>
+        <span class="item-desc">291 single-family residential &middot; 9 vacant &middot; 66.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/randolph-crossing/">
+        <span class="item-title">Randolph Crossing</span>
+        <span class="item-meta">409 parcels &middot; $208,690 median · ZIP 78263, 78109</span>
+        <span class="item-desc">239 single-family residential &middot; 19 vacant &middot; 63.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/red-hawk-landing/">
+        <span class="item-title">Red Hawk Landing</span>
+        <span class="item-meta">493 parcels &middot; $219,410 median · ZIP 78223, 78222, 78233</span>
+        <span class="item-desc">224 single-family residential &middot; 19 vacant &middot; 64.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/redbird-ranch/">
+        <span class="item-title">Redbird Ranch</span>
+        <span class="item-meta">3,060 parcels &middot; $278,780 median · ZIP 78253</span>
+        <span class="item-desc">2,780 single-family residential &middot; 87 vacant &middot; 699 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/redland-ridge/">
+        <span class="item-title">Redland Ridge</span>
+        <span class="item-meta">257 parcels &middot; $364,690 median · ZIP 78259</span>
+        <span class="item-desc">254 single-family residential &middot; 3 vacant &middot; 67.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/redland-woods/">
+        <span class="item-title">Redland Woods</span>
+        <span class="item-meta">529 parcels &middot; $361,575 median · ZIP 78259</span>
+        <span class="item-desc">522 single-family residential &middot; 5 vacant &middot; 219 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/remington-ranch/">
+        <span class="item-title">Remington Ranch</span>
+        <span class="item-meta">244 parcels &middot; $337,320 median · ZIP 78245</span>
+        <span class="item-desc">120 single-family residential &middot; 11 vacant &middot; 38.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/remuda-ranch/">
+        <span class="item-title">Remuda Ranch</span>
+        <span class="item-meta">680 parcels &middot; $355,335 median · ZIP 78254, 78232</span>
+        <span class="item-desc">649 single-family residential &middot; 30 vacant &middot; 386 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/republic-creek/">
+        <span class="item-title">Republic Creek</span>
+        <span class="item-meta">145 parcels &middot; $247,140 median · ZIP 78223, 78222</span>
+        <span class="item-desc">137 single-family residential &middot; 8 vacant &middot; 30.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/republic-meadows/">
+        <span class="item-title">Republic Meadows</span>
+        <span class="item-meta">107 parcels &middot; $219,080 median · ZIP 78222</span>
+        <span class="item-desc">104 single-family residential &middot; 3 vacant &middot; 14.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/republic-oaks/">
+        <span class="item-title">Republic Oaks</span>
+        <span class="item-meta">311 parcels &middot; $304,730 median · ZIP 78223, 78222</span>
+        <span class="item-desc">297 single-family residential &middot; 14 vacant &middot; 49.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/reserve-of-lost-creek/">
+        <span class="item-title">Reserve of Lost Creek</span>
+        <span class="item-meta">290 parcels &middot; $405,915 median · ZIP 78015</span>
+        <span class="item-desc">276 single-family residential &middot; 14 vacant &middot; 46.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/richland-hills/">
+        <span class="item-title">Richland Hills</span>
+        <span class="item-meta">628 parcels &middot; $231,905 median · ZIP 78251, 78245</span>
+        <span class="item-desc">614 single-family residential &middot; 5 vacant &middot; 176 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/ridge-creek/">
+        <span class="item-title">Ridge Creek</span>
+        <span class="item-meta">213 parcels &middot; $528,010 median · ZIP 78015, 78006, 78250</span>
+        <span class="item-desc">201 single-family residential &middot; 12 vacant &middot; 136 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/riposa-vita/">
+        <span class="item-title">Riposa Vita</span>
+        <span class="item-meta">445 parcels &middot; $235,750 median · ZIP 78222</span>
+        <span class="item-desc">428 single-family residential &middot; 17 vacant &middot; 82.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/river-rock-ranch/">
+        <span class="item-title">River Rock Ranch</span>
+        <span class="item-meta">600 parcels &middot; $663,180 median · ZIP 78255</span>
+        <span class="item-desc">571 single-family residential &middot; 29 vacant &middot; 201 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/riverstone/">
+        <span class="item-title">Riverstone</span>
+        <span class="item-meta">2,501 parcels &middot; $315,000 median · ZIP 78253</span>
+        <span class="item-desc">2,172 single-family residential &middot; 53 vacant &middot; 466 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/rogers-ranch/">
+        <span class="item-title">Rogers Ranch</span>
+        <span class="item-meta">1,670 parcels &middot; $616,060 median · ZIP 78258, 78257</span>
+        <span class="item-desc">1,583 single-family residential &middot; 77 vacant &middot; 544 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/roosevelt-landing/">
+        <span class="item-title">Roosevelt Landing</span>
+        <span class="item-meta">267 parcels &middot; $188,010 median · ZIP 78221</span>
+        <span class="item-desc">121 single-family residential &middot; 19 vacant &middot; 38.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/rose-valley/">
+        <span class="item-title">Rose Valley</span>
+        <span class="item-meta">700 parcels &middot; $198,920 median · ZIP 78152, 78109</span>
+        <span class="item-desc">361 single-family residential &middot; 23 vacant &middot; 89.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/rosemont-hill/">
+        <span class="item-title">Rosemont Hill</span>
+        <span class="item-meta">90 parcels &middot; $378,520 median · ZIP 78254</span>
+        <span class="item-desc">13 single-family residential &middot; 8 vacant &middot; 13.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/rosillo-creek/">
+        <span class="item-title">Rosillo Creek</span>
+        <span class="item-meta">742 parcels &middot; $231,870 median · ZIP 78220, 78218, 78219</span>
+        <span class="item-desc">661 single-family residential &middot; 44 vacant &middot; 883 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/rosillo-ranch/">
+        <span class="item-title">Rosillo Ranch</span>
+        <span class="item-meta">456 parcels &middot; $261,700 median · ZIP 78219, 78220</span>
+        <span class="item-desc">317 single-family residential &middot; 9 vacant &middot; 73.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/royal-crest/">
+        <span class="item-title">Royal Crest</span>
+        <span class="item-meta">158 parcels &middot; $377,600 median · ZIP 78239</span>
+        <span class="item-desc">69 single-family residential &middot; 9 vacant &middot; 26.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/royal-oak-estates/">
+        <span class="item-title">Royal Oak Estates</span>
+        <span class="item-meta">129 parcels &middot; $764,920 median · ZIP 78260</span>
+        <span class="item-desc">121 single-family residential &middot; 8 vacant &middot; 63.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/royal-ridge/">
+        <span class="item-title">Royal Ridge</span>
+        <span class="item-meta">137 parcels &middot; $251,175 median · ZIP 78239</span>
+        <span class="item-desc">130 single-family residential &middot; 0 vacant &middot; 33.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/ruby-crossing/">
+        <span class="item-title">Ruby Crossing</span>
+        <span class="item-meta">590 parcels &middot; $168,370 median · ZIP 78264</span>
+        <span class="item-desc">340 single-family residential &middot; 10 vacant &middot; 53.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sablechase/">
+        <span class="item-title">Sablechase</span>
+        <span class="item-meta">507 parcels &middot; $519,535 median · ZIP 78015</span>
+        <span class="item-desc">476 single-family residential &middot; 31 vacant &middot; 166 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sage-meadows/">
+        <span class="item-title">Sage Meadows</span>
+        <span class="item-meta">392 parcels &middot; $264,490 median · ZIP 78109, 78152</span>
+        <span class="item-desc">374 single-family residential &middot; 16 vacant &middot; 71.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sage-valley/">
+        <span class="item-title">Sage Valley</span>
+        <span class="item-meta">297 parcels &middot; $249,000 median · ZIP 78242</span>
+        <span class="item-desc">283 single-family residential &middot; 14 vacant &middot; 52.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/salado-creek/">
+        <span class="item-title">Salado Creek</span>
+        <span class="item-meta">153 parcels &middot; $282,000 median · ZIP 78223, 78217, 78257</span>
+        <span class="item-desc">123 single-family residential &middot; 15 vacant &middot; 908 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/san-pedro/">
+        <span class="item-title">San Pedro</span>
+        <span class="item-meta">736 parcels &middot; $371,865 median · ZIP 78232, 78216, 78212</span>
+        <span class="item-desc">694 single-family residential &middot; 6 vacant &middot; 263 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sapphire-grove/">
+        <span class="item-title">Sapphire Grove</span>
+        <span class="item-meta">665 parcels &middot; $197,795 median · ZIP 78263</span>
+        <span class="item-desc">306 single-family residential &middot; 12 vacant &middot; 86.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/savannah/">
+        <span class="item-title">Savannah</span>
+        <span class="item-meta">1,386 parcels &middot; $254,320 median · ZIP 78109, 78254, 78073</span>
+        <span class="item-desc">1,077 single-family residential &middot; 66 vacant &middot; 512 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/savannah-place/">
+        <span class="item-title">Savannah Place</span>
+        <span class="item-meta">856 parcels &middot; $217,499 median · ZIP 78109</span>
+        <span class="item-desc">601 single-family residential &middot; 20 vacant &middot; 149 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sawyer-meadows/">
+        <span class="item-title">Sawyer Meadows</span>
+        <span class="item-meta">626 parcels &middot; $320,970 median · ZIP 78254</span>
+        <span class="item-desc">601 single-family residential &middot; 25 vacant &middot; 124 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/scenic-crest/">
+        <span class="item-title">Scenic Crest</span>
+        <span class="item-meta">265 parcels &middot; $435,495 median · ZIP 78006, 78255</span>
+        <span class="item-desc">250 single-family residential &middot; 8 vacant &middot; 52.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/seale/">
+        <span class="item-title">Seale</span>
+        <span class="item-meta">1,382 parcels &middot; $265,860 median · ZIP 78245, 78255, 78023</span>
+        <span class="item-desc">1,350 single-family residential &middot; 19 vacant &middot; 266 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sendero-ranch/">
+        <span class="item-title">Sendero Ranch</span>
+        <span class="item-meta">164 parcels &middot; $1,122,320 median · ZIP 78261, 78258</span>
+        <span class="item-desc">142 single-family residential &middot; 20 vacant &middot; 579 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sereno-springs/">
+        <span class="item-title">Sereno Springs</span>
+        <span class="item-meta">114 parcels &middot; $290,480 median · ZIP 78109</span>
+        <span class="item-desc">18 single-family residential &middot; 7 vacant &middot; 17.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/shavano-highlands/">
+        <span class="item-title">Shavano Highlands</span>
+        <span class="item-meta">466 parcels &middot; $950,660 median · ZIP 78257</span>
+        <span class="item-desc">321 single-family residential &middot; 41 vacant &middot; 183 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/shavano-park/">
+        <span class="item-title">Shavano Park</span>
+        <span class="item-meta">969 parcels &middot; $1,125,000 median · ZIP 78231, 78249, 78230</span>
+        <span class="item-desc">829 single-family residential &middot; 87 vacant &middot; 1,049 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sienna/">
+        <span class="item-title">Sienna</span>
+        <span class="item-meta">573 parcels &middot; $475,680 median · ZIP 78259, 78263, 78207</span>
+        <span class="item-desc">511 single-family residential &middot; 21 vacant &middot; 200 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/silos/">
+        <span class="item-title">Silos</span>
+        <span class="item-meta">1,539 parcels &middot; $222,120 median · ZIP 78252, 78223, 78240</span>
+        <span class="item-desc">1,496 single-family residential &middot; 37 vacant &middot; 265 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/silver-canyon/">
+        <span class="item-title">Silver Canyon</span>
+        <span class="item-meta">591 parcels &middot; $271,550 median · ZIP 78254, 78023, 78245</span>
+        <span class="item-desc">568 single-family residential &middot; 23 vacant &middot; 103 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/silver-oaks/">
+        <span class="item-title">Silver Oaks</span>
+        <span class="item-meta">1,692 parcels &middot; $249,060 median · ZIP 78254, 78213</span>
+        <span class="item-desc">1,654 single-family residential &middot; 36 vacant &middot; 251 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/silverado-hills/">
+        <span class="item-title">Silverado Hills</span>
+        <span class="item-meta">578 parcels &middot; $295,000 median · ZIP 78260</span>
+        <span class="item-desc">551 single-family residential &middot; 27 vacant &middot; 85.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/silverhorn/">
+        <span class="item-title">Silverhorn</span>
+        <span class="item-meta">73 parcels &middot; $446,000 median · ZIP 78216</span>
+        <span class="item-desc">67 single-family residential &middot; 4 vacant &middot; 37.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/smiley/">
+        <span class="item-title">Smiley</span>
+        <span class="item-meta">301 parcels &middot; $240,560 median · ZIP 78224</span>
+        <span class="item-desc">60 single-family residential &middot; 6 vacant &middot; 60.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/solana-ridge/">
+        <span class="item-title">Solana Ridge</span>
+        <span class="item-meta">1,515 parcels &middot; $252,070 median · ZIP 78252, 78242</span>
+        <span class="item-desc">1,447 single-family residential &middot; 64 vacant &middot; 321 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/solana-ridge-lo/">
+        <span class="item-title">Solana Ridge Lo</span>
+        <span class="item-meta">149 parcels &middot; $255,000 median · ZIP 78252, 78242</span>
+        <span class="item-desc">147 single-family residential &middot; 1 vacant &middot; 37.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/somerset-grove/">
+        <span class="item-title">Somerset Grove</span>
+        <span class="item-meta">290 parcels &middot; $179,860 median · ZIP 78211</span>
+        <span class="item-desc">119 single-family residential &middot; 9 vacant &middot; 36.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/somerset-meadows/">
+        <span class="item-title">Somerset Meadows</span>
+        <span class="item-meta">281 parcels &middot; $189,630 median · ZIP 78211</span>
+        <span class="item-desc">275 single-family residential &middot; 5 vacant &middot; 41.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/somerset-trails/">
+        <span class="item-title">Somerset Trails</span>
+        <span class="item-meta">274 parcels &middot; $218,435 median · ZIP 78211</span>
+        <span class="item-desc">266 single-family residential &middot; 6 vacant &middot; 42.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sonoma-verde/">
+        <span class="item-title">Sonoma Verde</span>
+        <span class="item-meta">642 parcels &middot; $670,000 median · ZIP 78255, 78023</span>
+        <span class="item-desc">573 single-family residential &middot; 67 vacant &middot; 409 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sonora/">
+        <span class="item-title">Sonora</span>
+        <span class="item-meta">129 parcels &middot; $190,870 median · ZIP 78221, 78204</span>
+        <span class="item-desc">79 single-family residential &middot; 3 vacant &middot; 9.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sonterra/">
+        <span class="item-title">Sonterra</span>
+        <span class="item-meta">1,579 parcels &middot; $532,855 median · ZIP 78258, 78232, 78216</span>
+        <span class="item-desc">1,474 single-family residential &middot; 60 vacant &middot; 685 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/southcross-ranch/">
+        <span class="item-title">Southcross Ranch</span>
+        <span class="item-meta">389 parcels &middot; $62,950 median · ZIP 78222</span>
+        <span class="item-desc">293 single-family residential &middot; 89 vacant &middot; 97.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/southton-cove/">
+        <span class="item-title">Southton Cove</span>
+        <span class="item-meta">306 parcels &middot; $224,600 median · ZIP 78112</span>
+        <span class="item-desc">230 single-family residential &middot; 7 vacant &middot; 41.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/southton-lake/">
+        <span class="item-title">Southton Lake</span>
+        <span class="item-meta">130 parcels &middot; $266,150 median · ZIP 78223</span>
+        <span class="item-desc">125 single-family residential &middot; 5 vacant &middot; 39.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/southton-meadows/">
+        <span class="item-title">Southton Meadows</span>
+        <span class="item-meta">1,103 parcels &middot; $222,930 median · ZIP 78223</span>
+        <span class="item-desc">1,075 single-family residential &middot; 28 vacant &middot; 165 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/southton-village/">
+        <span class="item-title">Southton Village</span>
+        <span class="item-meta">406 parcels &middot; $236,010 median · ZIP 78223</span>
+        <span class="item-desc">399 single-family residential &middot; 7 vacant &middot; 80.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/spanish-trails/">
+        <span class="item-title">Spanish Trails</span>
+        <span class="item-meta">127 parcels &middot; $221,890 median · ZIP 78222</span>
+        <span class="item-desc">76 single-family residential &middot; 2 vacant &middot; 13.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/springs-at-boerne-stage/">
+        <span class="item-title">Springs at Boerne Stage</span>
+        <span class="item-meta">112 parcels &middot; $742,365 median · ZIP 78255</span>
+        <span class="item-desc">94 single-family residential &middot; 17 vacant &middot; 84.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stahl-road/">
+        <span class="item-title">Stahl Road</span>
+        <span class="item-meta">713 parcels &middot; $303,430 median · ZIP 78247, 78217</span>
+        <span class="item-desc">699 single-family residential &middot; 13 vacant &middot; 116 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sterling-ridge/">
+        <span class="item-title">Sterling Ridge</span>
+        <span class="item-meta">447 parcels &middot; $367,320 median · ZIP 78260</span>
+        <span class="item-desc">421 single-family residential &middot; 26 vacant &middot; 98.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/steubing-farm/">
+        <span class="item-title">Steubing Farm</span>
+        <span class="item-meta">406 parcels &middot; $440,000 median · ZIP 78249</span>
+        <span class="item-desc">385 single-family residential &middot; 21 vacant &middot; 94.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stevens-ranch/">
+        <span class="item-title">Stevens Ranch</span>
+        <span class="item-meta">306 parcels &middot; $524,900 median · ZIP 78253, 78264</span>
+        <span class="item-desc">277 single-family residential &middot; 19 vacant &middot; 191 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stillwater-ranch/">
+        <span class="item-title">Stillwater Ranch</span>
+        <span class="item-meta">2,534 parcels &middot; $380,830 median · ZIP 78254</span>
+        <span class="item-desc">2,280 single-family residential &middot; 100 vacant &middot; 470 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stolte-ranch/">
+        <span class="item-title">Stolte Ranch</span>
+        <span class="item-meta">582 parcels &middot; $364,080 median · ZIP 78253</span>
+        <span class="item-desc">218 single-family residential &middot; 18 vacant &middot; 77.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stone-creek/">
+        <span class="item-title">Stone Creek</span>
+        <span class="item-meta">929 parcels &middot; $395,600 median · ZIP 78266, 78259, 78258</span>
+        <span class="item-desc">579 single-family residential &middot; 12 vacant &middot; 290 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stone-garden/">
+        <span class="item-title">Stone Garden</span>
+        <span class="item-meta">896 parcels &middot; $171,700 median · ZIP 78112, 78223</span>
+        <span class="item-desc">311 single-family residential &middot; 23 vacant &middot; 149 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stone-oak/">
+        <span class="item-title">Stone Oak</span>
+        <span class="item-meta">6,163 parcels &middot; $427,590 median · ZIP 78258, 78260, 78259</span>
+        <span class="item-desc">5,786 single-family residential &middot; 228 vacant &middot; 2,994 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stonehill/">
+        <span class="item-title">Stonehill</span>
+        <span class="item-meta">618 parcels &middot; $294,380 median · ZIP 78245, 78230</span>
+        <span class="item-desc">203 single-family residential &middot; 11 vacant &middot; 114 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stonewall-estate/">
+        <span class="item-title">Stonewall Estate</span>
+        <span class="item-meta">366 parcels &middot; $690,000 median · ZIP 78256, 78255</span>
+        <span class="item-desc">340 single-family residential &middot; 26 vacant &middot; 329 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stonewall-estates/">
+        <span class="item-title">Stonewall Estates</span>
+        <span class="item-meta">366 parcels &middot; $690,000 median · ZIP 78256, 78255</span>
+        <span class="item-desc">340 single-family residential &middot; 26 vacant &middot; 329 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/stoney-creek/">
+        <span class="item-title">Stoney Creek</span>
+        <span class="item-meta">385 parcels &middot; $261,410 median · ZIP 78245</span>
+        <span class="item-desc">372 single-family residential &middot; 13 vacant &middot; 70.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/summerhill/">
+        <span class="item-title">Summerhill</span>
+        <span class="item-meta">467 parcels &middot; $274,450 median · ZIP 78109, 78264, 78213</span>
+        <span class="item-desc">438 single-family residential &middot; 20 vacant &middot; 129 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sundance-ranch/">
+        <span class="item-title">Sundance Ranch</span>
+        <span class="item-meta">161 parcels &middot; $781,390 median · ZIP 78006, 78255</span>
+        <span class="item-desc">144 single-family residential &middot; 13 vacant &middot; 114 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/sutton-farms/">
+        <span class="item-title">Sutton Farms</span>
+        <span class="item-meta">313 parcels &middot; $242,030 median · ZIP 78222</span>
+        <span class="item-desc">210 single-family residential &middot; 14 vacant &middot; 53.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/talise-de-culebra/">
+        <span class="item-title">Talise de Culebra</span>
+        <span class="item-meta">822 parcels &middot; $318,100 median · ZIP 78254, 78253</span>
+        <span class="item-desc">792 single-family residential &middot; 30 vacant &middot; 142 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/tausch-farms/">
+        <span class="item-title">Tausch Farms</span>
+        <span class="item-meta">652 parcels &middot; $299,880 median · ZIP 78254</span>
+        <span class="item-desc">632 single-family residential &middot; 18 vacant &middot; 119 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/terra-bella/">
+        <span class="item-title">Terra Bella</span>
+        <span class="item-meta">404 parcels &middot; $605,000 median · ZIP 78260</span>
+        <span class="item-desc">391 single-family residential &middot; 13 vacant &middot; 121 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/terra-buona/">
+        <span class="item-title">Terra Buona</span>
+        <span class="item-meta">291 parcels &middot; $289,420 median · ZIP 78245</span>
+        <span class="item-desc">281 single-family residential &middot; 10 vacant &middot; 40.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/terra-mont/">
+        <span class="item-title">Terra Mont</span>
+        <span class="item-meta">223 parcels &middot; $1,101,145 median · ZIP 78255, 78023</span>
+        <span class="item-desc">170 single-family residential &middot; 53 vacant &middot; 289 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/terrell-hills/">
+        <span class="item-title">Terrell Hills</span>
+        <span class="item-meta">228 parcels &middot; $1,115,000 median · ZIP 78209, 78218</span>
+        <span class="item-desc">223 single-family residential &middot; 4 vacant &middot; 96.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/texas-research-park/">
+        <span class="item-title">Texas Research Park</span>
+        <span class="item-meta">1,017 parcels &middot; $307,865 median · ZIP 78245, 78253, 78254</span>
+        <span class="item-desc">960 single-family residential &middot; 34 vacant &middot; 215 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/the-bluffs-of-lost-creek/">
+        <span class="item-title">The Bluffs of Lost Creek</span>
+        <span class="item-meta">225 parcels &middot; $317,000 median · ZIP 78015</span>
+        <span class="item-desc">213 single-family residential &middot; 11 vacant &middot; 44.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/the-canyons-at-scenic-loop/">
+        <span class="item-title">The Canyons at Scenic Loop</span>
+        <span class="item-meta">375 parcels &middot; $1,276,470 median · ZIP 78255, 78023</span>
+        <span class="item-desc">207 single-family residential &middot; 167 vacant &middot; 291 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/the-dominion/">
+        <span class="item-title">The Dominion</span>
+        <span class="item-meta">977 parcels &middot; $1,198,850 median · ZIP 78257, 78256, 78255</span>
+        <span class="item-desc">740 single-family residential &middot; 209 vacant &middot; 628 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/the-heights/">
+        <span class="item-title">The Heights</span>
+        <span class="item-meta">1,134 parcels &middot; $438,915 median · ZIP 78260, 78023, 78256</span>
+        <span class="item-desc">1,084 single-family residential &middot; 48 vacant &middot; 333 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/the-heights-at/">
+        <span class="item-title">The Heights at</span>
+        <span class="item-meta">468 parcels &middot; $399,000 median · ZIP 78260, 78023, 78254</span>
+        <span class="item-desc">449 single-family residential &middot; 19 vacant &middot; 138 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/the-meadows/">
+        <span class="item-title">The Meadows</span>
+        <span class="item-meta">900 parcels &middot; $261,950 median · ZIP 78254, 78247, 78258</span>
+        <span class="item-desc">889 single-family residential &middot; 6 vacant &middot; 157 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/the-pinnacle/">
+        <span class="item-title">The Pinnacle</span>
+        <span class="item-meta">129 parcels &middot; $1,044,750 median · ZIP 78258, 78259</span>
+        <span class="item-desc">122 single-family residential &middot; 6 vacant &middot; 114 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/the-ridge/">
+        <span class="item-title">The Ridge</span>
+        <span class="item-meta">531 parcels &middot; $404,000 median · ZIP 78260, 78238, 78258</span>
+        <span class="item-desc">507 single-family residential &middot; 17 vacant &middot; 165 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/the-rim/">
+        <span class="item-title">The Rim</span>
+        <span class="item-meta">111 parcels &middot; $1,117,020 median · ZIP 78257, 78249, 78253</span>
+        <span class="item-desc">10 single-family residential &middot; 14 vacant &middot; 332 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/thea-meadows/">
+        <span class="item-title">Thea Meadows</span>
+        <span class="item-meta">434 parcels &middot; $207,148 median · ZIP 78222</span>
+        <span class="item-desc">417 single-family residential &middot; 17 vacant &middot; 74.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/thousand-oaks/">
+        <span class="item-title">Thousand Oaks</span>
+        <span class="item-meta">108 parcels &middot; $338,100 median · ZIP 78232, 78247, 78217</span>
+        <span class="item-desc">63 single-family residential &middot; 5 vacant &middot; 117 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/tierra-linda/">
+        <span class="item-title">Tierra Linda</span>
+        <span class="item-meta">266 parcels &middot; $30,000 median · ZIP 78073</span>
+        <span class="item-desc">0 single-family residential &middot; 5 vacant &middot; 42.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/timber-ridge/">
+        <span class="item-title">Timber Ridge</span>
+        <span class="item-meta">2,411 parcels &middot; $238,400 median · ZIP 78251</span>
+        <span class="item-desc">2,379 single-family residential &middot; 13 vacant &middot; 581 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/timberwood-park/">
+        <span class="item-title">Timberwood Park</span>
+        <span class="item-meta">1,263 parcels &middot; $580,900 median · ZIP 78260, 78258</span>
+        <span class="item-desc">1,122 single-family residential &middot; 138 vacant &middot; 723 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/timms/">
+        <span class="item-title">Timms</span>
+        <span class="item-meta">264 parcels &middot; $262,620 median · ZIP 78073</span>
+        <span class="item-desc">137 single-family residential &middot; 7 vacant &middot; 54.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/tmm-somerset/">
+        <span class="item-title">Tmm Somerset</span>
+        <span class="item-meta">217 parcels &middot; $226,905 median · ZIP 78073</span>
+        <span class="item-desc">112 single-family residential &middot; 10 vacant &middot; 36.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/torian-village/">
+        <span class="item-title">Torian Village</span>
+        <span class="item-meta">455 parcels &middot; $229,930 median · ZIP 78227</span>
+        <span class="item-desc">325 single-family residential &middot; 9 vacant &middot; 60.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/trails-of-briggs-ranch/">
+        <span class="item-title">Trails of Briggs Ranch</span>
+        <span class="item-meta">90 parcels &middot; $383,505 median · ZIP 78245</span>
+        <span class="item-desc">68 single-family residential &middot; 16 vacant &middot; 73.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/tree-save/">
+        <span class="item-title">Tree Save</span>
+        <span class="item-meta">91 parcels &middot; $100 median · ZIP 78253, 78260, 78245</span>
+        <span class="item-desc">0 single-family residential &middot; 89 vacant &middot; 388 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/tres-laurels/">
+        <span class="item-title">Tres Laurels</span>
+        <span class="item-meta">475 parcels &middot; $265,450 median · ZIP 78245</span>
+        <span class="item-desc">65 single-family residential &middot; 8 vacant &middot; 59.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/tribute-ranch/">
+        <span class="item-title">Tribute Ranch</span>
+        <span class="item-meta">97 parcels &middot; $292,040 median · ZIP 78254</span>
+        <span class="item-desc">86 single-family residential &middot; 11 vacant &middot; 20.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/trinity/">
+        <span class="item-title">Trinity</span>
+        <span class="item-meta">674 parcels &middot; $396,000 median · ZIP 78261, 78212, 78207</span>
+        <span class="item-desc">629 single-family residential &middot; 27 vacant &middot; 306 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/turtle-creek/">
+        <span class="item-title">Turtle Creek</span>
+        <span class="item-meta">130 parcels &middot; $205,000 median · ZIP 78229, 78230, 78240</span>
+        <span class="item-desc">118 single-family residential &middot; 11 vacant &middot; 38.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/tuscan-oaks/">
+        <span class="item-title">Tuscan Oaks</span>
+        <span class="item-meta">159 parcels &middot; $426,875 median · ZIP 78261</span>
+        <span class="item-desc">146 single-family residential &middot; 12 vacant &middot; 86.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/tuscany-heights/">
+        <span class="item-title">Tuscany Heights</span>
+        <span class="item-meta">109 parcels &middot; $540,000 median · ZIP 78260, 78258</span>
+        <span class="item-desc">93 single-family residential &middot; 14 vacant &middot; 77.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/two-creeks/">
+        <span class="item-title">Two Creeks</span>
+        <span class="item-meta">853 parcels &middot; $488,000 median · ZIP 78255</span>
+        <span class="item-desc">803 single-family residential &middot; 46 vacant &middot; 314 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/valdez/">
+        <span class="item-title">Valdez</span>
+        <span class="item-meta">141 parcels &middot; $292,010 median · ZIP 78245, 78264, 78220</span>
+        <span class="item-desc">129 single-family residential &middot; 4 vacant &middot; 49.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/valencia-hills/">
+        <span class="item-title">Valencia Hills</span>
+        <span class="item-meta">183 parcels &middot; $544,145 median · ZIP 78259</span>
+        <span class="item-desc">168 single-family residential &middot; 13 vacant &middot; 51.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/valencia-park/">
+        <span class="item-title">Valencia Park</span>
+        <span class="item-meta">116 parcels &middot; $741,670 median · ZIP 78260</span>
+        <span class="item-desc">104 single-family residential &middot; 12 vacant &middot; 88.8 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/valencia-terrace/">
+        <span class="item-title">Valencia Terrace</span>
+        <span class="item-meta">89 parcels &middot; $724,500 median · ZIP 78260</span>
+        <span class="item-desc">80 single-family residential &middot; 9 vacant &middot; 61.4 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/valle-sol/">
+        <span class="item-title">Valle Sol</span>
+        <span class="item-meta">501 parcels &middot; $196,385 median · ZIP 78073</span>
+        <span class="item-desc">296 single-family residential &middot; 12 vacant &middot; 68.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/valley-ranch/">
+        <span class="item-title">Valley Ranch</span>
+        <span class="item-meta">2,713 parcels &middot; $311,850 median · ZIP 78254, 78238, 78069</span>
+        <span class="item-desc">2,637 single-family residential &middot; 71 vacant &middot; 541 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/valley-view/">
+        <span class="item-title">Valley View</span>
+        <span class="item-meta">656 parcels &middot; $245,315 median · ZIP 78244, 78232, 78238</span>
+        <span class="item-desc">640 single-family residential &middot; 8 vacant &middot; 118 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/verano-farms/">
+        <span class="item-title">Verano Farms</span>
+        <span class="item-meta">119 parcels &middot; $25,000 median</span>
+        <span class="item-desc">0 single-family residential &middot; 5 vacant &middot; 17.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/vida-san-antonio/">
+        <span class="item-title">Vida San Antonio</span>
+        <span class="item-meta">773 parcels &middot; $240,250 median · ZIP 78224</span>
+        <span class="item-desc">539 single-family residential &middot; 40 vacant &middot; 138 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/villages-at-bulverde/">
+        <span class="item-title">Villages at Bulverde</span>
+        <span class="item-meta">1,295 parcels &middot; $340,565 median · ZIP 78261</span>
+        <span class="item-desc">1,230 single-family residential &middot; 65 vacant &middot; 195 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/vista-bella/">
+        <span class="item-title">Vista Bella</span>
+        <span class="item-meta">142 parcels &middot; $554,340 median · ZIP 78260, 78259</span>
+        <span class="item-desc">131 single-family residential &middot; 11 vacant &middot; 47.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/vista-point/">
+        <span class="item-title">Vista Point</span>
+        <span class="item-meta">321 parcels &middot; $215,290 median · ZIP 78242, 78212, 78201</span>
+        <span class="item-desc">311 single-family residential &middot; 7 vacant &middot; 68.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/vista-point-heights/">
+        <span class="item-title">Vista Point Heights</span>
+        <span class="item-meta">136 parcels &middot; $209,858 median · ZIP 78242</span>
+        <span class="item-desc">136 single-family residential &middot; 0 vacant &middot; 20.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/vista-real/">
+        <span class="item-title">Vista Real</span>
+        <span class="item-meta">433 parcels &middot; $303,940 median · ZIP 78109</span>
+        <span class="item-desc">163 single-family residential &middot; 13 vacant &middot; 99.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/waterford-park/">
+        <span class="item-title">Waterford Park</span>
+        <span class="item-meta">584 parcels &middot; $341,040 median · ZIP 78253, 78254</span>
+        <span class="item-desc">543 single-family residential &middot; 41 vacant &middot; 107 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/waterwheel/">
+        <span class="item-title">Waterwheel</span>
+        <span class="item-meta">1,537 parcels &middot; $233,390 median · ZIP 78254</span>
+        <span class="item-desc">1,438 single-family residential &middot; 63 vacant &middot; 298 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/waterwheel-hilltop/">
+        <span class="item-title">Waterwheel Hilltop</span>
+        <span class="item-meta">96 parcels &middot; $279,220 median · ZIP 78254</span>
+        <span class="item-desc">75 single-family residential &middot; 1 vacant &middot; 52.7 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/west-creek/">
+        <span class="item-title">West Creek</span>
+        <span class="item-meta">97 parcels &middot; $220,200 median · ZIP 78253, 78251</span>
+        <span class="item-desc">91 single-family residential &middot; 3 vacant &middot; 24.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/west-pointe-gardens/">
+        <span class="item-title">West Pointe Gardens</span>
+        <span class="item-meta">376 parcels &middot; $378,890 median · ZIP 78245</span>
+        <span class="item-desc">301 single-family residential &middot; 73 vacant &middot; 126 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/west-ridge/">
+        <span class="item-title">West Ridge</span>
+        <span class="item-meta">141 parcels &middot; $318,020 median · ZIP 78253, 78256</span>
+        <span class="item-desc">18 single-family residential &middot; 11 vacant &middot; 102 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/westcreek-oaks/">
+        <span class="item-title">Westcreek Oaks</span>
+        <span class="item-meta">280 parcels &middot; $284,917 median · ZIP 78253</span>
+        <span class="item-desc">278 single-family residential &middot; 2 vacant &middot; 49.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/westlakes/">
+        <span class="item-title">Westlakes</span>
+        <span class="item-meta">1,991 parcels &middot; $289,785 median · ZIP 78252, 78245, 78227</span>
+        <span class="item-desc">1,638 single-family residential &middot; 69 vacant &middot; 554 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/weston-oaks/">
+        <span class="item-title">Weston Oaks</span>
+        <span class="item-meta">1,150 parcels &middot; $393,680 median · ZIP 78245</span>
+        <span class="item-desc">1,071 single-family residential &middot; 41 vacant &middot; 239 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/westover/">
+        <span class="item-title">Westover</span>
+        <span class="item-meta">2,420 parcels &middot; $325,680 median · ZIP 78251, 78245, 78209</span>
+        <span class="item-desc">2,239 single-family residential &middot; 45 vacant &middot; 1,667 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/westover-hills/">
+        <span class="item-title">Westover Hills</span>
+        <span class="item-meta">1,151 parcels &middot; $347,320 median · ZIP 78251, 78009, 78253</span>
+        <span class="item-desc">1,051 single-family residential &middot; 27 vacant &middot; 1,169 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/westpointe/">
+        <span class="item-title">Westpointe</span>
+        <span class="item-meta">3,368 parcels &middot; $423,390 median · ZIP 78253, 78245, 78251</span>
+        <span class="item-desc">2,929 single-family residential &middot; 127 vacant &middot; 831 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/westwinds/">
+        <span class="item-title">Westwinds</span>
+        <span class="item-meta">1,677 parcels &middot; $418,820 median · ZIP 78253</span>
+        <span class="item-desc">1,561 single-family residential &middot; 88 vacant &middot; 520 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/westwinds-lonestar/">
+        <span class="item-title">Westwinds Lonestar</span>
+        <span class="item-meta">295 parcels &middot; $467,500 median · ZIP 78253</span>
+        <span class="item-desc">285 single-family residential &middot; 10 vacant &middot; 79.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/westwood/">
+        <span class="item-title">Westwood</span>
+        <span class="item-meta">124 parcels &middot; $184,430 median · ZIP 78227, 78253, 78254</span>
+        <span class="item-desc">94 single-family residential &middot; 4 vacant &middot; 94.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/westwood-village/">
+        <span class="item-title">Westwood Village</span>
+        <span class="item-meta">97 parcels &middot; $183,860 median · ZIP 78227</span>
+        <span class="item-desc">91 single-family residential &middot; 4 vacant &middot; 22.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/whisper-falls/">
+        <span class="item-title">Whisper Falls</span>
+        <span class="item-meta">1,387 parcels &middot; $271,460 median · ZIP 78252, 78245</span>
+        <span class="item-desc">1,348 single-family residential &middot; 39 vacant &middot; 223 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/wildhorse/">
+        <span class="item-title">Wildhorse</span>
+        <span class="item-meta">2,289 parcels &middot; $292,695 median · ZIP 78254, 78023</span>
+        <span class="item-desc">2,226 single-family residential &middot; 49 vacant &middot; 467 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/willis-ranch/">
+        <span class="item-title">Willis Ranch</span>
+        <span class="item-meta">328 parcels &middot; $526,935 median · ZIP 78260</span>
+        <span class="item-desc">288 single-family residential &middot; 19 vacant &middot; 115 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/willow-view/">
+        <span class="item-title">Willow View</span>
+        <span class="item-meta">367 parcels &middot; $271,190 median · ZIP 78109</span>
+        <span class="item-desc">311 single-family residential &middot; 11 vacant &middot; 53.0 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/windcrest/">
+        <span class="item-title">Windcrest</span>
+        <span class="item-meta">345 parcels &middot; $292,015 median · ZIP 78239, 78218, 78233</span>
+        <span class="item-desc">284 single-family residential &middot; 17 vacant &middot; 198 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/windcrest-heights/">
+        <span class="item-title">Windcrest Heights</span>
+        <span class="item-meta">176 parcels &middot; $273,845 median · ZIP 78239</span>
+        <span class="item-desc">172 single-family residential &middot; 4 vacant &middot; 25.6 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/windfield/">
+        <span class="item-title">Windfield</span>
+        <span class="item-meta">410 parcels &middot; $259,950 median · ZIP 78109</span>
+        <span class="item-desc">392 single-family residential &middot; 17 vacant &middot; 66.5 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/winding-creek/">
+        <span class="item-title">Winding Creek</span>
+        <span class="item-meta">112 parcels &middot; $212,502 median · ZIP 78244, 78230</span>
+        <span class="item-desc">110 single-family residential &middot; 1 vacant &middot; 37.9 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/winterfell/">
+        <span class="item-title">Winterfell</span>
+        <span class="item-meta">91 parcels &middot; $235,180 median · ZIP 78109</span>
+        <span class="item-desc">85 single-family residential &middot; 6 vacant &middot; 34.3 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/wolf-creek/">
+        <span class="item-title">Wolf Creek</span>
+        <span class="item-meta">595 parcels &middot; $263,020 median · ZIP 78245</span>
+        <span class="item-desc">577 single-family residential &middot; 14 vacant &middot; 127 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/woodlake-meadows/">
+        <span class="item-title">Woodlake Meadows</span>
+        <span class="item-meta">367 parcels &middot; $268,660 median · ZIP 78244</span>
+        <span class="item-desc">358 single-family residential &middot; 9 vacant &middot; 69.2 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/woods-of-shavano/">
+        <span class="item-title">Woods of Shavano</span>
+        <span class="item-meta">243 parcels &middot; $365,000 median · ZIP 78249</span>
+        <span class="item-desc">234 single-family residential &middot; 2 vacant &middot; 70.1 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/wortham-oaks/">
+        <span class="item-title">Wortham Oaks</span>
+        <span class="item-meta">1,296 parcels &middot; $381,925 median · ZIP 78261</span>
+        <span class="item-desc">1,252 single-family residential &middot; 43 vacant &middot; 348 ac</span>
+      </a></li>
+      <li><a href="https://210maps.com/places/wurzbach-meadow-townhouse/">
+        <span class="item-title">Wurzbach Meadow Townhouse</span>
+        <span class="item-meta">107 parcels &middot; $210,265 median · ZIP 78238</span>
+        <span class="item-desc">102 single-family residential &middot; 5 vacant &middot; 6.8 ac</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+</body>
+</html>

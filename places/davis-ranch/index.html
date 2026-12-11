@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Davis Ranch — San Antonio &amp; Bexar County Parcel &amp; Plat Summary | 210maps</title>
+  <meta name="description" content="Davis Ranch in Bexar County, Texas contains 825 matched parcel rows (785 single-family residential, 38 vacant, 0 commercial) across 180 ac, with median single-…">
+  <link rel="canonical" href="https://210maps.com/places/davis-ranch/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://210maps.com/places/davis-ranch/">
+  <meta property="og:title" content="Davis Ranch · Bexar County Parcel &amp; Plat Summary | 210maps">
+  <meta property="og:description" content="Davis Ranch in Bexar County, Texas contains 825 matched parcel rows (785 single-family residential, 38 vacant, 0 commercial) across 180 ac, with median single-…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Davis Ranch · Bexar County Parcel &amp; Plat Summary | 210maps">
+  <meta name="twitter:description" content="Davis Ranch in Bexar County, Texas contains 825 matched parcel rows (785 single-family residential, 38 vacant, 0 commercial) across 180 ac, with median single-…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Place",
+  "name": "Davis Ranch, Bexar County, TX",
+  "url": "https://210maps.com/places/davis-ranch/",
+  "sameAs": "https://210maps.com/#/?at=29.54218,-98.73276&place=Davis+Ranch",
+  "description": "Davis Ranch in Bexar County, Texas contains 825 matched parcel rows (785 single-family residential, 38 vacant, 0 commercial) across 180 ac, with median single-family market value $425,870. Includes recorded plat Davis Ranch Subdivision Unit %c (plat 2111800056) among 8 sampled plats. ZIP 78254, 78023.",
+  "containedInPlace": {
+    "@type": "AdministrativeArea",
+    "name": "Bexar County, Texas, USA"
+  },
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 29.542178,
+    "longitude": -98.732763
+  },
+  "additionalProperty": [
+    {
+      "@type": "PropertyValue",
+      "name": "Total Parcels",
+      "value": 825
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Single-Family Residential Parcels",
+      "value": 785
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Vacant Parcels",
+      "value": 38
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Commercial Parcels",
+      "value": 0
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Median Residential Market Value (USD)",
+      "value": 425870
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Median All-Parcel Market Value (USD)",
+      "value": 420020
+    },
+    {
+      "@type": "PropertyValue",
+      "name": "Total Acres",
+      "value": 179.9
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <nav class="crumb" aria-label="Breadcrumb">
+    <a href="https://210maps.com/">210maps</a> &rsaquo;
+    <a href="https://210maps.com/places/">Places</a> &rsaquo;
+    <span>Davis Ranch</span>
+  </nav>
+
+  <article class="card">
+    <div class="pills">
+      <span class="pill pill-map">Subdivision Summary</span>
+      <span class="pill pill-topic">Bexar County, TX</span>
+      <span class="pill pill-table">ZIP 78254, 78023</span>
+    </div>
+    <h1>Davis Ranch</h1>
+    <p class="lead">Davis Ranch in Bexar County, Texas contains 825 matched parcel rows (785 single-family residential, 38 vacant, 0 commercial) across 180 ac, with median single-family market value $425,870. Includes recorded plat Davis Ranch Subdivision Unit %c (plat 2111800056) among 8 sampled plats. ZIP 78254, 78023.</p>
+
+    <div class="actions">
+      <a class="btn-primary" href="https://210maps.com/#/?at=29.54218,-98.73276&amp;place=Davis+Ranch">Explore Davis Ranch on 210maps &rarr;</a>
+      <a class="btn-secondary" href="https://210maps.com/datasets/txgio-bexar-parcels.html">Parcels Dataset</a>
+      <a class="btn-secondary" href="https://210maps.com/datasets/recorded-plats.html">Recorded Plats Dataset</a>
+      <a class="btn-secondary" href="https://210maps.com/llms.txt">Query Guide (llms.txt)</a>
+    </div>
+
+    <div class="meta-grid">
+      <div class="meta-item">
+        <div class="meta-k">Total Parcels</div>
+        <div class="meta-v">825</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Single-Family Residential</div>
+        <div class="meta-v">785</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Vacant Land</div>
+        <div class="meta-v">38</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Commercial</div>
+        <div class="meta-v">0</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Other Land Uses</div>
+        <div class="meta-v">2</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Median Home Market Value</div>
+        <div class="meta-v">$425,870</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Median All-Parcel Value</div>
+        <div class="meta-v">$420,020</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Total Area</div>
+        <div class="meta-v">180 ac</div>
+      </div>
+      <div class="meta-item">
+        <div class="meta-k">Summary Scope</div>
+        <div class="meta-v">Subdivision LEGAL_DESC match (2026-12-11)</div>
+      </div>
+    </div>
+
+    <h2>Reproduce These Numbers Directly in DuckDB</h2>
+    <p class="lead" style="font-size:0.9rem;margin-bottom:0.5rem;">Statistics above are computed directly from the 2026 Bexar Appraisal District parcels (<a href="https://210maps.com/datasets/txgio-bexar-parcels.html" style="color:var(--teal);font-weight:600;">txgio-bexar-parcels</a>) and <a href="https://210maps.com/datasets/recorded-plats.html" style="color:var(--teal);font-weight:600;">recorded-plats</a> GeoParquet files with no API key (note: <code>count(DISTINCT PROP_ID)</code> deduplicates multi-part parcel rows):</p>
+    <pre><code>INSTALL spatial; LOAD spatial;
+INSTALL httpfs; LOAD httpfs;
+
+SELECT
+  count(DISTINCT PROP_ID) AS total_parcels,
+  count(*) AS parcel_rows,
+  count(*) FILTER (WHERE land_use_group = &#39;Single-Family Residential&#39;) AS residential_parcels,
+  count(*) FILTER (WHERE land_use_group = &#39;Vacant Land&#39;) AS vacant_parcels,
+  count(*) FILTER (WHERE land_use_group = &#39;Commercial&#39;) AS commercial_parcels,
+  round(median(MKT_VALUE) FILTER (WHERE land_use_group = &#39;Single-Family Residential&#39; AND MKT_VALUE &gt; 0), 0) AS median_res_mkt_value,
+  round(median(MKT_VALUE) FILTER (WHERE MKT_VALUE &gt; 0), 0) AS median_all_mkt_value
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/zoning-land-use/txgio-bexar-parcels/txgio-bexar-parcels.parquet&#39;)
+WHERE upper(LEGAL_DESC) LIKE &#39;%DAVIS RANCH%&#39;;
+
+-- Complete list of matched recorded plats for this subdivision
+SELECT PlatName, PlatNumber
+FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/zoning-land-use/recorded-plats/recorded-plats.parquet&#39;)
+WHERE upper(PlatName) LIKE &#39;%DAVIS RANCH%&#39;
+ORDER BY PlatNumber;</code></pre>
+  </article>
+
+  <section class="card" aria-labelledby="plats-heading">
+  <h2 id="plats-heading" style="margin-top:0;">Sample Recorded Plats (8 shown)</h2>
+  <p class="lead" style="font-size:0.92rem;margin-bottom:0.75rem;">Sample matched from <a href="https://210maps.com/datasets/recorded-plats.html" style="color:var(--teal);font-weight:600;">Recorded Plats</a> (City of San Antonio &amp; Bexar County). Subdivisions often include additional unit or historical plats — run the DuckDB query above for the complete list.</p>
+  <ul class="list">
+    <li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.35rem 1rem;padding:0.65rem 0.25rem;">
+      <span class="item-title">Davis Ranch Subdivision Unit %c</span>
+      <span class="item-meta">Plat #2111800056</span>
+    </li>
+    <li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.35rem 1rem;padding:0.65rem 0.25rem;">
+      <span class="item-title">Davis Ranch Subdivision Units 3A and 3B</span>
+      <span class="item-meta">Plat #2011800553</span>
+    </li>
+    <li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.35rem 1rem;padding:0.65rem 0.25rem;">
+      <span class="item-title">Davis Ranch Subdivision Unit 5G</span>
+      <span class="item-meta">Plat #1911800272</span>
+    </li>
+    <li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.35rem 1rem;padding:0.65rem 0.25rem;">
+      <span class="item-title">Davis Ranch Subdivision Unit 4A 4B</span>
+      <span class="item-meta">Plat #1911800410</span>
+    </li>
+    <li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.35rem 1rem;padding:0.65rem 0.25rem;">
+      <span class="item-title">Davis Ranch Subdivision Unit 4C</span>
+      <span class="item-meta">Plat #1911800052</span>
+    </li>
+    <li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.35rem 1rem;padding:0.65rem 0.25rem;">
+      <span class="item-title">Davis Ranch Subdivision Unit 3D</span>
+      <span class="item-meta">Plat #2018000531</span>
+    </li>
+    <li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.35rem 1rem;padding:0.65rem 0.25rem;">
+      <span class="item-title">Davis Ranch Subdivision Unit 3A/3B</span>
+      <span class="item-meta">Plat #2010200024</span>
+    </li>
+    <li style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.35rem 1rem;padding:0.65rem 0.25rem;">
+      <span class="item-title">Davis Ranch Subdivision Unit 3F</span>
+      <span class="item-meta">Plat #2018000532</span>
+    </li>
+  </ul>
+</section>
+  <section class="card" aria-labelledby="related-places-heading">
+  <h2 id="related-places-heading" style="margin-top:0;">More Bexar County Subdivisions</h2>
+  <ul class="list">
+    <li><a href="https://210maps.com/places/valley-ranch/">
+      <span class="item-title">Valley Ranch</span>
+      <span class="item-meta">2,713 parcels &middot; $311,850</span>
+    </a></li>
+    <li><a href="https://210maps.com/places/stillwater-ranch/">
+      <span class="item-title">Stillwater Ranch</span>
+      <span class="item-meta">2,534 parcels &middot; $380,830</span>
+    </a></li>
+    <li><a href="https://210maps.com/places/wildhorse/">
+      <span class="item-title">Wildhorse</span>
+      <span class="item-meta">2,289 parcels &middot; $292,695</span>
+    </a></li>
+    <li><a href="https://210maps.com/places/kallison-ranch/">
+      <span class="item-title">Kallison Ranch</span>
+      <span class="item-meta">2,278 parcels &middot; $412,410</span>
+    </a></li>
+    <li><a href="https://210maps.com/places/mccrary/">
+      <span class="item-title">Mccrary</span>
+      <span class="item-meta">1,840 parcels &middot; $374,620</span>
+    </a></li>
+    <li><a href="https://210maps.com/places/silver-oaks/">
+      <span class="item-title">Silver Oaks</span>
+      <span class="item-meta">1,692 parcels &middot; $249,060</span>
+    </a></li>
+  </ul>
+</section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+</body>
+</html>

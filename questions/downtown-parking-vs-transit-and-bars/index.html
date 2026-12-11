@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>214 Acres of Downtown Vacant &amp; Parking Parcels Sit Steps From 53,725 Daily VIA Buses — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Inside San Antonio&#39;s 1,613-acre Central Business District, 235 parcels classified as vacant land (214 C1 parcels, 188.6 acres), explicit parking (10 parcels, 9…">
+  <link rel="canonical" href="https://210maps.com/questions/downtown-parking-vs-transit-and-bars/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/downtown-parking-vs-transit-and-bars/">
+  <meta property="og:title" content="214 Acres of Downtown Vacant &amp; Parking Parcels Sit Steps From 53,725 Daily VIA Buses — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Inside San Antonio&#39;s 1,613-acre Central Business District, 235 parcels classified as vacant land (214 C1 parcels, 188.6 acres), explicit parking (10 parcels, 9…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="214 Acres of Downtown Vacant &amp; Parking Parcels Sit Steps From 53,725 Daily VIA Buses — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Inside San Antonio&#39;s 1,613-acre Central Business District, 235 parcels classified as vacant land (214 C1 parcels, 188.6 acres), explicit parking (10 parcels, 9…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "214 Acres of Downtown Vacant & Parking Parcels Sit Steps From 53,725 Daily VIA Buses",
+  "description": "Inside San Antonio's 1,613-acre Central Business District, 235 parcels classified as vacant land (214 C1 parcels, 188.6 acres), explicit parking (10 parcels, 9.1 acres), or containing City-operated parking facilities (11 matched parcels, 16.0 acres) cover 213.7 acres (18.8% of all 1,134 net CBD parcel acres) with $274.8M in 2026 appraised value. Of that land, 194.4 acres ($239.9M) sit within a 5-minute walk of 1,000+ daily VIA bus departures, while City garages like St. Mary's (15,632 departures) and Houston St (14,417) sit atop the transit core.",
+  "url": "https://210maps.com/questions/downtown-parking-vs-transit-and-bars/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Streets, Crashes &amp; Transit</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Streets, Crashes &amp; Transit</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">Ahead of Project Marvel parking debates, how many acres and how much 2026 appraised value inside the Central Business District sit in public parking lots or low-intensity uses right beside high-frequency VIA stops?</p>
+    <h1>214 Acres of Downtown Vacant &amp; Parking Parcels Sit Steps From 53,725 Daily VIA Buses</h1>
+    <p class="lead">Inside San Antonio&#39;s 1,613-acre Central Business District, 235 parcels classified as vacant land (214 C1 parcels, 188.6 acres), explicit parking (10 parcels, 9.1 acres), or containing City-operated parking facilities (11 matched parcels, 16.0 acres) cover 213.7 acres (18.8% of all 1,134 net CBD parcel acres) with $274.8M in 2026 appraised value. Of that land, 194.4 acres ($239.9M) sit within a 5-minute walk of 1,000+ daily VIA bus departures, while City garages like St. Mary&#39;s (15,632 departures) and Houston St (14,417) sit atop the transit core.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/downtown-parking-vs-transit-and-bars/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for downtown-parking, via-transit-stops, central-business-district, and txgio-bexar-parcels. Inside the Central Business District, map all City-operated parking facilities and vacant/parking parcels, sum their acreage and 2026 market value, and calculate how many scheduled daily VIA bus departures stop within a 5-minute walk (1/4 mile)." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Vacant &amp; Parking CBD Land</div>
+      <div class="kpi-val">213.7 ac</div>
+      <div class="kpi-detail">18.8% of 1,134 net CBD parcel acres (235 parcels)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">2026 Appraised Value</div>
+      <div class="kpi-val">$274.8M</div>
+      <div class="kpi-detail">$239.9M (194.4 ac) within 5 min of 1k+ daily buses</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">CBD VIA Bus Service</div>
+      <div class="kpi-val">53,725/day</div>
+      <div class="kpi-detail">Across 163 VIA stops inside the Central Business District</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Peak Garage Transit Access</div>
+      <div class="kpi-val">15,632/day</div>
+      <div class="kpi-detail">St. Mary&#39;s St Garage (31 VIA stops within 1/4 mile)</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Central Business District: Vacant &amp; Parking Parcels vs. City Parking &amp; VIA Bus Access">
+    <div id="sa-q-map-root" data-question-id="downtown-parking-vs-transit-and-bars" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Central Business District: Vacant &amp; Parking Parcels vs. City Parking &amp; VIA Bus Access</h2>
+          <p class="sa-q-map-sub">Click any teal City parking facility or shaded vacant/parking parcel to inspect 2026 value and VIA departures.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">All 14 City-Operated Downtown Parking Facilities &amp; 5-Minute Walk (1/4-Mile) VIA Bus Frequency</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">City Parking Facility</th><th class="l">Type</th><th class="r">VIA Stops</th><th class="r">Daily Deps</th><th class="r">Parcel Area</th><th class="r">2026 Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">St. Mary&#39;s Street Garage</td><td class="l">Garage</td><td class="r">31</td><td class="r">15,632</td><td class="r">0.92 ac</td><td class="r">$0 / Exempt</td>
+          </tr>
+          <tr>
+            <td class="l">Houston Street Garage</td><td class="l">Garage</td><td class="r">29</td><td class="r">14,417</td><td class="r">0.60 ac</td><td class="r">$0 / Exempt</td>
+          </tr>
+          <tr>
+            <td class="l">Central Library Garage</td><td class="l">Garage</td><td class="r">23</td><td class="r">10,241</td><td class="r">4.27 ac</td><td class="r">$0 / Exempt</td>
+          </tr>
+          <tr>
+            <td class="l">Rossy Lot</td><td class="l">Surface Lot</td><td class="r">16</td><td class="r">7,341</td><td class="r">1.61 ac</td><td class="r">$5.9M</td>
+          </tr>
+          <tr>
+            <td class="l">San Fernando Lot</td><td class="l">Surface Lot</td><td class="r">17</td><td class="r">6,772</td><td class="r">0.96 ac</td><td class="r">$0 / Exempt</td>
+          </tr>
+          <tr>
+            <td class="l">I-35 Lots</td><td class="l">Surface Lot</td><td class="r">15</td><td class="r">6,602</td><td class="r">ROW / N/A</td><td class="r">N/A</td>
+          </tr>
+          <tr>
+            <td class="l">Finesilver Lot</td><td class="l">Surface Lot</td><td class="r">11</td><td class="r">4,599</td><td class="r">ROW / N/A</td><td class="r">N/A</td>
+          </tr>
+          <tr>
+            <td class="l">Market Square Lot</td><td class="l">Surface Lot</td><td class="r">10</td><td class="r">3,633</td><td class="r">1.68 ac</td><td class="r">$15.0M</td>
+          </tr>
+          <tr>
+            <td class="l">Dolorosa Lot</td><td class="l">Surface Lot</td><td class="r">18</td><td class="r">3,384</td><td class="r">1.89 ac</td><td class="r">$7.3M</td>
+          </tr>
+          <tr>
+            <td class="l">Houston/Nolan Lot</td><td class="l">Surface Lot</td><td class="r">13</td><td class="r">3,268</td><td class="r">0.80 ac</td><td class="r">$4.0M</td>
+          </tr>
+          <tr>
+            <td class="l">Municipal Court</td><td class="l">Surface Lot</td><td class="r">11</td><td class="r">3,175</td><td class="r">2.24 ac</td><td class="r">$16.7M</td>
+          </tr>
+          <tr>
+            <td class="l">Marina Garage</td><td class="l">Garage</td><td class="r">8</td><td class="r">2,988</td><td class="r">0.68 ac</td><td class="r">$0 / Exempt</td>
+          </tr>
+          <tr>
+            <td class="l">Continental Lot</td><td class="l">Surface Lot</td><td class="r">12</td><td class="r">2,224</td><td class="r">0.36 ac</td><td class="r">$1.9M</td>
+          </tr>
+          <tr>
+            <td class="l">Durango Lot *</td><td class="l">Surface Lot</td><td class="r">15</td><td class="r">2,062</td><td class="r">ROW / N/A</td><td class="r">N/A</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Tax-exempt City garages (St. Mary&#39;s, Houston St, Central Library, Marina) show $0 market value on the Bexar Appraisal District roll; Durango Lot (*) sits just south of the CBD boundary on E. Durango. Finesilver Lot sits inside highway right-of-way without a separate tax parcel polygon.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/transportation/downtown-parking/collection.json">Downtown Public Parking</a> <a class="ds-chip" href="/#/transportation/via-transit-stops/collection.json">VIA Transit Stops</a> <a class="ds-chip" href="/#/zoning-land-use/central-business-district/collection.json">Central Business District</a> <a class="ds-chip" href="/#/zoning-land-use/txgio-bexar-parcels/collection.json">2026 Bexar Parcels</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH cbd AS (
+  SELECT geometry AS g2278, ST_Transform(geometry, &#39;EPSG:2278&#39;, &#39;EPSG:4326&#39;, true) AS g4326
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/zoning-land-use/central-business-district/central-business-district.parquet&#39;)
+),
+dp AS (
+  SELECT Name, Address, ST_Transform(geometry, &#39;EPSG:3857&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/downtown-parking/downtown-parking.parquet&#39;)
+),
+st AS (
+  SELECT stop_id, scheduled_departures, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/via-transit-stops/via-transit-stops.parquet&#39;)
+),
+par AS (
+  SELECT PROP_ID, land_use_group, COALESCE(MKT_VALUE, 0) AS mkt_val, LEGAL_DESC,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/zoning-land-use/txgio-bexar-parcels/txgio-bexar-parcels.parquet&#39;), cbd WHERE ST_Intersects(geometry, cbd.g4326)
+)
+SELECT d.Name, d.Address,
+       (SELECT count(*) FROM st WHERE ST_DWithin(d.g2278, st.g2278, 1320)) AS via_stops_qmi,
+       (SELECT COALESCE(sum(scheduled_departures), 0) FROM st WHERE ST_DWithin(d.g2278, st.g2278, 1320)) AS daily_deps_qmi
+FROM dp d
+ORDER BY daily_deps_qmi DESC;">Copy SQL</button>
+      </div>
+      <pre><code>WITH cbd AS (
+  SELECT geometry AS g2278, ST_Transform(geometry, &#39;EPSG:2278&#39;, &#39;EPSG:4326&#39;, true) AS g4326
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/zoning-land-use/central-business-district/central-business-district.parquet&#39;)
+),
+dp AS (
+  SELECT Name, Address, ST_Transform(geometry, &#39;EPSG:3857&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/downtown-parking/downtown-parking.parquet&#39;)
+),
+st AS (
+  SELECT stop_id, scheduled_departures, ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/via-transit-stops/via-transit-stops.parquet&#39;)
+),
+par AS (
+  SELECT PROP_ID, land_use_group, COALESCE(MKT_VALUE, 0) AS mkt_val, LEGAL_DESC,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/zoning-land-use/txgio-bexar-parcels/txgio-bexar-parcels.parquet&#39;), cbd WHERE ST_Intersects(geometry, cbd.g4326)
+)
+SELECT d.Name, d.Address,
+       (SELECT count(*) FROM st WHERE ST_DWithin(d.g2278, st.g2278, 1320)) AS via_stops_qmi,
+       (SELECT COALESCE(sum(scheduled_departures), 0) FROM st WHERE ST_DWithin(d.g2278, st.g2278, 1320)) AS daily_deps_qmi
+FROM dp d
+ORDER BY daily_deps_qmi DESC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Streets, Crashes &amp; Transit Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/vision-zero-projects-vs-deadly-corridors/">
+        <span class="item-title">Deadliest pedestrian corridors still waiting on fixes</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How many of San Antonio&#39;s Severe Pedestrian Injury corridors and fatal crash clusters still have zero City Vision Zero projects or funded 2027-2030 AAMPO TIP upgrades within 500 feet?</span>
+      </a></li>
+      <li><a href="/questions/loop-1604-i35-congestion-vs-crashes/">
+        <span class="item-title">Worst highway bottlenecks mixing traffic and crashes</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Along Loop 1604, I-35, I-10, and US-281, which AAMPO congestion corridors combine surging daily traffic volumes, peak fatal-and-serious crash density, and aging TxDOT bridges?</span>
+      </a></li>
+      <li><a href="/questions/via-green-line-transit-equity-gaps/">
+        <span class="item-title">Transit-dependent tracts missing high-frequency buses</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Beyond the planned VIA Green Line corridor, which high-need San Antonio census tracts have the lowest daily scheduled bus departures per resident despite severe housing cost burden?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

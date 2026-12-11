@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1,879 floodplain structures sit downstream of Bexar County&#39;s 41 High-Hazard dams — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Joining USACE&#39;s 41 High Hazard Potential dams with CoSA&#39;s 9,508 floodplain structures and 5-meter bare-earth LiDAR elevation shows 1,879 unique floodplain stru…">
+  <link rel="canonical" href="https://210maps.com/questions/high-hazard-dams-downstream-exposure/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/high-hazard-dams-downstream-exposure/">
+  <meta property="og:title" content="1,879 floodplain structures sit downstream of Bexar County&#39;s 41 High-Hazard dams — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Joining USACE&#39;s 41 High Hazard Potential dams with CoSA&#39;s 9,508 floodplain structures and 5-meter bare-earth LiDAR elevation shows 1,879 unique floodplain stru…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="1,879 floodplain structures sit downstream of Bexar County&#39;s 41 High-Hazard dams — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Joining USACE&#39;s 41 High Hazard Potential dams with CoSA&#39;s 9,508 floodplain structures and 5-meter bare-earth LiDAR elevation shows 1,879 unique floodplain stru…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "1,879 floodplain structures sit downstream of Bexar County's 41 High-Hazard dams",
+  "description": "Joining USACE's 41 High Hazard Potential dams with CoSA's 9,508 floodplain structures and 5-meter bare-earth LiDAR elevation shows 1,879 unique floodplain structures (1,283 residential homes) sit within 2 miles and strictly downhill of a High-Hazard dam, with a median elevation drop of 15.5 feet (up to 226.0 feet below Denman Park Dam). Dense older neighborhoods sit directly below Woodlawn Lake Dam (built 1889, Fair condition, 552 downstream structures), Elmendorf Lake Dam (203), and Olmos Dam (built 1926, 21,970 acre-feet, 162 structures, 25.5 ft median drop), while 260 structures lie below 3 dams rated Poor or Unsatisfactory (Color Spot Nurseries, Red Berry Estates, and Davilas Ranch). Major southern reservoirs Victor Braunig (58 structures, 9.3 ft drop) and Calaveras Creek (16 structures, 22.3 ft drop) have lower immediate 2-mile density.",
+  "url": "https://210maps.com/questions/high-hazard-dams-downstream-exposure/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Water, Flood &amp; Climate</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Water, Flood &amp; Climate</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">How many mapped floodplain structures sit downstream of Bexar County&#39;s 41 High Hazard Potential dams like Olmos, Calaveras, and Braunig, and what does 5-meter LiDAR elevation show about their drop?</p>
+    <h1>1,879 floodplain structures sit downstream of Bexar County&#39;s 41 High-Hazard dams</h1>
+    <p class="lead">Joining USACE&#39;s 41 High Hazard Potential dams with CoSA&#39;s 9,508 floodplain structures and 5-meter bare-earth LiDAR elevation shows 1,879 unique floodplain structures (1,283 residential homes) sit within 2 miles and strictly downhill of a High-Hazard dam, with a median elevation drop of 15.5 feet (up to 226.0 feet below Denman Park Dam). Dense older neighborhoods sit directly below Woodlawn Lake Dam (built 1889, Fair condition, 552 downstream structures), Elmendorf Lake Dam (203), and Olmos Dam (built 1926, 21,970 acre-feet, 162 structures, 25.5 ft median drop), while 260 structures lie below 3 dams rated Poor or Unsatisfactory (Color Spot Nurseries, Red Berry Estates, and Davilas Ranch). Major southern reservoirs Victor Braunig (58 structures, 9.3 ft drop) and Calaveras Creek (16 structures, 22.3 ft drop) have lower immediate 2-mile density.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/high-hazard-dams-downstream-exposure/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for usace-bexar-dams, fema-floodplains, structures-in-floodplain, and txgio-bexar-lidar-dem. Filter USACE dams to High Hazard Potential, spatially summarize structures-in-floodplain within 2 miles downstream along intersecting FEMA floodplain zones, and sample the 5m LiDAR COG elevation difference between dam crests and nearby residential structures." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Downstream Structures (&lt;2 mi)</div>
+      <div class="kpi-val">1,879</div>
+      <div class="kpi-detail">1,283 residential homes below 41 High-Hazard dams</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Median LiDAR Elevation Drop</div>
+      <div class="kpi-val">15.5 ft</div>
+      <div class="kpi-detail">Bare-earth 5m DEM drop (25.5 ft below Olmos; max 226.0 ft)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Below Poor / Unsatisfactory Dams</div>
+      <div class="kpi-val">260</div>
+      <div class="kpi-detail">Downstream of 3 Poor/Unsatisfactory dams (5 Fair)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Highest Downstream Exposure</div>
+      <div class="kpi-val">552</div>
+      <div class="kpi-detail">Woodlawn Lake Dam (1889, Fair) on Alazan Creek</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Bexar County High-Hazard Dams, FEMA Floodplains &amp; Downstream Exposure Clusters">
+    <div id="sa-q-map-root" data-question-id="high-hazard-dams-downstream-exposure" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Bexar County High-Hazard Dams, FEMA Floodplains &amp; Downstream Exposure Clusters</h2>
+          <p class="sa-q-map-sub">Click any dam or 500m exposure cluster to inspect USACE condition, downstream homes, and LiDAR drop.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">High-Hazard Bexar County Dams by Downstream Floodplain Structures (&lt;2 mi) &amp; LiDAR Drop</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">High-Hazard Dam (Year)</th><th class="l">USACE Condition</th><th class="r">Storage</th><th class="r">Downstream (&lt;2 mi)</th><th class="r">Median Drop</th><th class="r">Max Drop</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Woodlawn Lake Dam (1889)</td><td class="l">Fair</td><td class="r">460 ac-ft</td><td class="r">552 (477 res)</td><td class="r">7.2 ft</td><td class="r">18.8 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Elmendorf Lake Dam (1967)</td><td class="l">Satisfactory</td><td class="r">105 ac-ft</td><td class="r">203 (148 res)</td><td class="r">7.0 ft</td><td class="r">23.2 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Olmos Dam (1926)</td><td class="l">Satisfactory</td><td class="r">21,970 ac-ft</td><td class="r">162 (82 res)</td><td class="r">25.5 ft</td><td class="r">41.0 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Color Spot Nurseries Dam (2011)</td><td class="l">Poor</td><td class="r">40 ac-ft</td><td class="r">148 (13 res)</td><td class="r">25.2 ft</td><td class="r">60.8 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Denman Park Dam (1930)</td><td class="l">Satisfactory</td><td class="r">19 ac-ft</td><td class="r">136 (106 res)</td><td class="r">198.3 ft</td><td class="r">226.0 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Red Berry Estates Dam</td><td class="l">Poor</td><td class="r">138 ac-ft</td><td class="r">104 (93 res)</td><td class="r">21.3 ft</td><td class="r">43.0 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Martinez Creek WS SCS Site 1 Dam (1964)</td><td class="l">Not Rated</td><td class="r">3,509 ac-ft</td><td class="r">91 (83 res)</td><td class="r">15.6 ft</td><td class="r">48.3 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Salado Creek WS SCS Site 10 Dam (1994)</td><td class="l">Not Rated</td><td class="r">4,063 ac-ft</td><td class="r">87 (80 res)</td><td class="r">58.7 ft</td><td class="r">97.5 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Martinez Creek WS SCS Site 4 Dam (1964)</td><td class="l">Satisfactory</td><td class="r">1,632 ac-ft</td><td class="r">60 (53 res)</td><td class="r">5.4 ft</td><td class="r">100.1 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Calaveras Creek Dam (1969)</td><td class="l">Satisfactory</td><td class="r">97,441 ac-ft</td><td class="r">16 (1 res)</td><td class="r">22.3 ft</td><td class="r">40.9 ft</td>
+          </tr>
+          <tr>
+            <td class="l">Victor Braunig Dam (1963)</td><td class="l">Satisfactory</td><td class="r">32,324 ac-ft</td><td class="r">58 (34 res)</td><td class="r">9.3 ft</td><td class="r">45.2 ft</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Downstream exposure is defined by combining 2-mile proximity (EPSG:2278) with bare-earth 5m LiDAR elevation (txgio-bexar-lidar-dem.tif) strictly below each dam&#39;s mapped point elevation; this is a topographic screening metric, not a hydrodynamic dam-breach inundation model. Ten High-Hazard dams carry &quot;Not Rated&quot; USACE condition status.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/environment-agriculture/usace-bexar-dams/collection.json">USACE National Dams</a> <a class="ds-chip" href="/#/environment-agriculture/fema-floodplains/collection.json">FEMA Floodplains</a> <a class="ds-chip" href="/#/environment-agriculture/structures-in-floodplain/collection.json">Structures in Floodplain</a> <a class="ds-chip" href="/#/environment-agriculture/txgio-bexar-lidar-dem/collection.json">5m LiDAR Elevation DEM</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH dams AS (
+  SELECT NIDID, NAME, CONDITION_ASSESSMENT, NID_STORAGE, YEAR_COMPLETED,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/usace-bexar-dams/usace-bexar-dams.parquet&#39;)
+  WHERE HAZARD_POTENTIAL = &#39;High&#39;
+),
+strs AS (
+  SELECT OBJECTID, Category,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/structures-in-floodplain/structures-in-floodplain.parquet&#39;)
+)
+SELECT d.NAME, d.CONDITION_ASSESSMENT, d.NID_STORAGE,
+       count(s.OBJECTID) AS floodplain_structures_within_2mi
+FROM dams d
+LEFT JOIN strs s ON ST_DWithin(d.g2278, s.g2278, 10560)
+GROUP BY ALL
+ORDER BY floodplain_structures_within_2mi DESC;
+-- Paired with 5m LiDAR COG (txgio-bexar-lidar-dem.tif, EPSG:26914) to filter structures strictly below dam elevation
+-- and intersected with FEMA SFHA floodplains from https://data.source.coop/isaaccorley/210maps/environment-agriculture/fema-floodplains/fema-floodplains.parquet">Copy SQL</button>
+      </div>
+      <pre><code>WITH dams AS (
+  SELECT NIDID, NAME, CONDITION_ASSESSMENT, NID_STORAGE, YEAR_COMPLETED,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/usace-bexar-dams/usace-bexar-dams.parquet&#39;)
+  WHERE HAZARD_POTENTIAL = &#39;High&#39;
+),
+strs AS (
+  SELECT OBJECTID, Category,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS g2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/environment-agriculture/structures-in-floodplain/structures-in-floodplain.parquet&#39;)
+)
+SELECT d.NAME, d.CONDITION_ASSESSMENT, d.NID_STORAGE,
+       count(s.OBJECTID) AS floodplain_structures_within_2mi
+FROM dams d
+LEFT JOIN strs s ON ST_DWithin(d.g2278, s.g2278, 10560)
+GROUP BY ALL
+ORDER BY floodplain_structures_within_2mi DESC;
+-- Paired with 5m LiDAR COG (txgio-bexar-lidar-dem.tif, EPSG:26914) to filter structures strictly below dam elevation
+-- and intersected with FEMA SFHA floodplains from https://data.source.coop/isaaccorley/210maps/environment-agriculture/fema-floodplains/fema-floodplains.parquet</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Water, Flood &amp; Climate Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/edwards-aquifer-sprawl-vs-karst/">
+        <span class="item-title">Suburban sprawl over the Edwards Recharge Zone</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">With San Antonio cycling through drought stages and data-center water debates, how many recent subdivision plats sit directly over the Edwards Aquifer Recharge Zone and karst faults near monitoring wells?</span>
+      </a></li>
+      <li><a href="/questions/flash-flood-traps-unmonitored-crossings/">
+        <span class="item-title">Deadly low-water crossings without flood sensors</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">After the deadly June 2025 Beitel Creek flash flood, which historic flood-fatality sites and low-water crossings still sit more than 500 meters from a Bexar County HALT flood sensor and lack a county flood project?</span>
+      </a></li>
+      <li><a href="/questions/lomr-floodplain-loopholes-new-homes/">
+        <span class="item-title">Where flood map revisions unlocked subdivisions</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Where have FEMA Letters of Map Revision redrawn Bexar County floodplains since 2010 to allow new subdivision plats and building permits right beside SARA&#39;s prioritized Flood Damage Centers?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Southwest, Medical Center, and Northeast High-Need Tracts Trail VIA Service Frequency — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Across Bexar County&#39;s 370 populated census tracts, VIA schedules 705,686 daily stop departures (median 0.28 departures per resident), yet 73 tracts have zero b…">
+  <link rel="canonical" href="https://210maps.com/questions/via-green-line-transit-equity-gaps/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/via-green-line-transit-equity-gaps/">
+  <meta property="og:title" content="Southwest, Medical Center, and Northeast High-Need Tracts Trail VIA Service Frequency — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Across Bexar County&#39;s 370 populated census tracts, VIA schedules 705,686 daily stop departures (median 0.28 departures per resident), yet 73 tracts have zero b…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Southwest, Medical Center, and Northeast High-Need Tracts Trail VIA Service Frequency — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Across Bexar County&#39;s 370 populated census tracts, VIA schedules 705,686 daily stop departures (median 0.28 departures per resident), yet 73 tracts have zero b…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Southwest, Medical Center, and Northeast High-Need Tracts Trail VIA Service Frequency",
+  "description": "Across Bexar County's 370 populated census tracts, VIA schedules 705,686 daily stop departures (median 0.28 departures per resident), yet 73 tracts have zero bus stops. Among 79 high-need tracts (Equity Score >= 7 and >= 15% of households spending over half their income on housing), 14 tracts housing 87,641 residents sit below the county median frequency, led by South Side Tract 1522.01 (0 stops for 9,129 residents), Southwest Tract 1612 (1 stop, 20 daily departures), and Medical Center Tract 1818.20 (36.4% severe burden, 0.16 departures/resident).",
+  "url": "https://210maps.com/questions/via-green-line-transit-equity-gaps/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Streets, Crashes &amp; Transit</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-map">Streets, Crashes &amp; Transit</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">Beyond the planned VIA Green Line corridor, which high-need San Antonio census tracts have the lowest daily scheduled bus departures per resident despite severe housing cost burden?</p>
+    <h1>Southwest, Medical Center, and Northeast High-Need Tracts Trail VIA Service Frequency</h1>
+    <p class="lead">Across Bexar County&#39;s 370 populated census tracts, VIA schedules 705,686 daily stop departures (median 0.28 departures per resident), yet 73 tracts have zero bus stops. Among 79 high-need tracts (Equity Score &gt;= 7 and &gt;= 15% of households spending over half their income on housing), 14 tracts housing 87,641 residents sit below the county median frequency, led by South Side Tract 1522.01 (0 stops for 9,129 residents), Southwest Tract 1612 (1 stop, 20 daily departures), and Medical Center Tract 1818.20 (36.4% severe burden, 0.16 departures/resident).</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/via-green-line-transit-equity-gaps/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for via-transit-stops, via-transit-routes, census-tracts-equity-variables, and hud-chas-housing-burden. Sum daily scheduled_departures across all VIA stops inside each Bexar census tract, join to equity indicators and CHAS housing burden, and rank the highest-need neighborhoods with the weakest transit frequency." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">High-Need Low-Freq Tracts</div>
+      <div class="kpi-val">14 / 79</div>
+      <div class="kpi-detail">Equity &gt;= 7 &amp; &gt;= 15% severe burden below 0.28 dep/res</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Residents in Gap Tracts</div>
+      <div class="kpi-val">87,641</div>
+      <div class="kpi-detail">Living in high-need tracts below median VIA frequency</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Worst High-Need Gap</div>
+      <div class="kpi-val">0.000 / res</div>
+      <div class="kpi-detail">Tract 1522.01 (9,129 pop, Equity 9/10, 0 VIA stops)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Zero-Stop Tracts (Bexar)</div>
+      <div class="kpi-val">73</div>
+      <div class="kpi-detail">Out of 370 tracts with 1,000+ residents</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="VIA Daily Bus Frequency per Resident vs. High-Need Housing Burden Gaps">
+    <div id="sa-q-map-root" data-question-id="via-green-line-transit-equity-gaps" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">VIA Daily Bus Frequency per Resident vs. High-Need Housing Burden Gaps</h2>
+          <p class="sa-q-map-sub">Click any census tract or red gap marker to inspect daily departures, equity score, and severe housing burden.</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Top 15 High-Need, Severely Cost-Burdened Tracts with Lowest Daily VIA Bus Frequency</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">Census Tract (Area)</th><th class="r">Pop.</th><th class="r">Equity</th><th class="r">Severe Burden</th><th class="r">Stops</th><th class="r">Daily Deps</th><th class="r">Deps/Res</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">Tract 1522.01 (County)</td><td class="r">9,129</td><td class="r">9/10</td><td class="r">20.4%</td><td class="r">0</td><td class="r">0</td><td class="r">0.000</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1612 (D4)</td><td class="r">3,744</td><td class="r">8/10</td><td class="r">25.2%</td><td class="r">1</td><td class="r">20</td><td class="r">0.005</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1818.20 (D8)</td><td class="r">8,724</td><td class="r">8/10</td><td class="r">36.4%</td><td class="r">15</td><td class="r">1,372</td><td class="r">0.157</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1810.03 (Wurzbach &amp; IH-10)</td><td class="r">8,136</td><td class="r">9/10</td><td class="r">29.2%</td><td class="r">13</td><td class="r">1,352</td><td class="r">0.166</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1910.03 (D1)</td><td class="r">8,247</td><td class="r">8/10</td><td class="r">28.2%</td><td class="r">22</td><td class="r">1,432</td><td class="r">0.174</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1613.02 (D4)</td><td class="r">5,610</td><td class="r">9/10</td><td class="r">17.1%</td><td class="r">15</td><td class="r">1,086</td><td class="r">0.194</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1205.03 (D2)</td><td class="r">3,910</td><td class="r">8/10</td><td class="r">29.4%</td><td class="r">11</td><td class="r">830</td><td class="r">0.212</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1214.03 (D2)</td><td class="r">5,177</td><td class="r">8/10</td><td class="r">19.0%</td><td class="r">15</td><td class="r">1,118</td><td class="r">0.216</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1818.13 (Huntington Place area)</td><td class="r">8,955</td><td class="r">7/10</td><td class="r">22.2%</td><td class="r">24</td><td class="r">1,976</td><td class="r">0.221</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1516 (D3)</td><td class="r">8,160</td><td class="r">8/10</td><td class="r">19.4%</td><td class="r">18</td><td class="r">1,880</td><td class="r">0.230</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1215.08 (County)</td><td class="r">4,644</td><td class="r">7/10</td><td class="r">15.7%</td><td class="r">13</td><td class="r">1,105</td><td class="r">0.238</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1805.01 (D7)</td><td class="r">4,930</td><td class="r">9/10</td><td class="r">24.5%</td><td class="r">14</td><td class="r">1,177</td><td class="r">0.239</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1810.05 (D1)</td><td class="r">4,347</td><td class="r">8/10</td><td class="r">26.9%</td><td class="r">16</td><td class="r">1,167</td><td class="r">0.268</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1714.01 (D5)</td><td class="r">3,928</td><td class="r">9/10</td><td class="r">20.2%</td><td class="r">9</td><td class="r">1,070</td><td class="r">0.272</td>
+          </tr>
+          <tr>
+            <td class="l">Tract 1520 (D3)</td><td class="r">3,120</td><td class="r">7/10</td><td class="r">20.8%</td><td class="r">7</td><td class="r">864</td><td class="r">0.277</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Daily departures sum GTFS scheduled_departures across all VIA stops falling inside each tract polygon; stops located across a boundary arterial count toward the tract containing the stop point. Tracts with fewer than 1,000 residents (such as military bases and airport tracts) are excluded.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/transportation/via-transit-stops/collection.json">VIA Transit Stops</a> <a class="ds-chip" href="/#/transportation/via-transit-routes/collection.json">VIA Bus &amp; Rapid Routes</a> <a class="ds-chip" href="/#/economy-demographics/census-tracts-equity-variables/collection.json">Census Tract Equity Atlas</a> <a class="ds-chip" href="/#/economy-demographics/hud-chas-housing-burden/collection.json">HUD Housing Cost Burden</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH eq AS (
+  SELECT GEOID, CensusTractName, total_population, OVERALL_EQUITY_SCORE, MED_HSHLD_INCOME,
+         ST_Transform(geometry, &#39;EPSG:2278&#39;, &#39;EPSG:4326&#39;, true) AS g4326
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/census-tracts-equity-variables/census-tracts-equity-variables.parquet&#39;)
+),
+chas AS (
+  SELECT GEOID, T8_CB_PCT, T8_CB50_PCT FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/hud-chas-housing-burden/hud-chas-housing-burden.parquet&#39;)
+),
+st AS (
+  SELECT stop_id, scheduled_departures, geometry AS g4326 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/via-transit-stops/via-transit-stops.parquet&#39;)
+),
+agg AS (
+  SELECT e.GEOID, count(s.stop_id) AS stops_cnt, COALESCE(sum(s.scheduled_departures), 0) AS daily_deps
+  FROM eq e LEFT JOIN st s ON ST_Contains(e.g4326, s.g4326)
+  GROUP BY e.GEOID
+)
+SELECT e.CensusTractName, e.total_population, e.OVERALL_EQUITY_SCORE,
+       round(c.T8_CB50_PCT, 1) AS severe_cost_burden_pct,
+       a.stops_cnt, a.daily_deps,
+       round(a.daily_deps * 1.0 / e.total_population, 3) AS deps_per_resident
+FROM eq e JOIN chas c ON e.GEOID = c.GEOID JOIN agg a ON e.GEOID = a.GEOID
+WHERE e.total_population &gt;= 1000 AND e.OVERALL_EQUITY_SCORE &gt;= 7 AND c.T8_CB50_PCT &gt;= 15
+ORDER BY deps_per_resident ASC, severe_cost_burden_pct DESC
+LIMIT 15;">Copy SQL</button>
+      </div>
+      <pre><code>WITH eq AS (
+  SELECT GEOID, CensusTractName, total_population, OVERALL_EQUITY_SCORE, MED_HSHLD_INCOME,
+         ST_Transform(geometry, &#39;EPSG:2278&#39;, &#39;EPSG:4326&#39;, true) AS g4326
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/census-tracts-equity-variables/census-tracts-equity-variables.parquet&#39;)
+),
+chas AS (
+  SELECT GEOID, T8_CB_PCT, T8_CB50_PCT FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/hud-chas-housing-burden/hud-chas-housing-burden.parquet&#39;)
+),
+st AS (
+  SELECT stop_id, scheduled_departures, geometry AS g4326 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/transportation/via-transit-stops/via-transit-stops.parquet&#39;)
+),
+agg AS (
+  SELECT e.GEOID, count(s.stop_id) AS stops_cnt, COALESCE(sum(s.scheduled_departures), 0) AS daily_deps
+  FROM eq e LEFT JOIN st s ON ST_Contains(e.g4326, s.g4326)
+  GROUP BY e.GEOID
+)
+SELECT e.CensusTractName, e.total_population, e.OVERALL_EQUITY_SCORE,
+       round(c.T8_CB50_PCT, 1) AS severe_cost_burden_pct,
+       a.stops_cnt, a.daily_deps,
+       round(a.daily_deps * 1.0 / e.total_population, 3) AS deps_per_resident
+FROM eq e JOIN chas c ON e.GEOID = c.GEOID JOIN agg a ON e.GEOID = a.GEOID
+WHERE e.total_population &gt;= 1000 AND e.OVERALL_EQUITY_SCORE &gt;= 7 AND c.T8_CB50_PCT &gt;= 15
+ORDER BY deps_per_resident ASC, severe_cost_burden_pct DESC
+LIMIT 15;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Streets, Crashes &amp; Transit Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/vision-zero-projects-vs-deadly-corridors/">
+        <span class="item-title">Deadliest pedestrian corridors still waiting on fixes</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How many of San Antonio&#39;s Severe Pedestrian Injury corridors and fatal crash clusters still have zero City Vision Zero projects or funded 2027-2030 AAMPO TIP upgrades within 500 feet?</span>
+      </a></li>
+      <li><a href="/questions/loop-1604-i35-congestion-vs-crashes/">
+        <span class="item-title">Worst highway bottlenecks mixing traffic and crashes</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Along Loop 1604, I-35, I-10, and US-281, which AAMPO congestion corridors combine surging daily traffic volumes, peak fatal-and-serious crash density, and aging TxDOT bridges?</span>
+      </a></li>
+      <li><a href="/questions/school-zones-missing-sidewalks-crosswalks/">
+        <span class="item-title">School zones lacking sidewalks near pedestrian crashes</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which San Antonio public and charter school zones have the thinnest sidewalk coverage and fewest marked crosswalks while sitting next to documented severe pedestrian injury areas?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

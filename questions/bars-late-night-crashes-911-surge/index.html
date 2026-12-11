@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>San Antonio Bar Districts Rarely Match Late-Night Crash and 911 Hotspots — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Across Bexar ZIP codes, 2025 Texas Comptroller mixed-beverage sales ($881.7M countywide) show almost no correlation with 10pm-3am severe crashes (r = 0.06) and…">
+  <link rel="canonical" href="https://210maps.com/questions/bars-late-night-crashes-911-surge/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/bars-late-night-crashes-911-surge/">
+  <meta property="og:title" content="San Antonio Bar Districts Rarely Match Late-Night Crash and 911 Hotspots — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Across Bexar ZIP codes, 2025 Texas Comptroller mixed-beverage sales ($881.7M countywide) show almost no correlation with 10pm-3am severe crashes (r = 0.06) and…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="San Antonio Bar Districts Rarely Match Late-Night Crash and 911 Hotspots — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Across Bexar ZIP codes, 2025 Texas Comptroller mixed-beverage sales ($881.7M countywide) show almost no correlation with 10pm-3am severe crashes (r = 0.06) and…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "San Antonio Bar Districts Rarely Match Late-Night Crash and 911 Hotspots",
+  "description": "Across Bexar ZIP codes, 2025 Texas Comptroller mixed-beverage sales ($881.7M countywide) show almost no correlation with 10pm-3am severe crashes (r = 0.06) and only a modest link to late-night 911 volume (r = 0.29). Downtown 78205 dominates alcohol sales at $166.3M across 199 venues yet logged just 18 late-night severe crashes (2019-2024), while upscale nightlife ZIPs La Cantera (78257, $35.9M) and Stone Oak (78258, $33.9M) saw 13 each. Instead, late-night risk peaks along outer highways and dense residential corridors: West/Lackland 78227 ($5.5M sales) leads crashes (52), West Side 78207 ($5.0M) leads late-night 911 calls (25,301), and UTSA/I-10 78249 ($33.3M, 48 crashes) is the one true nightlife-highway overlap.",
+  "url": "https://210maps.com/questions/bars-late-night-crashes-911-surge/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Policing, Courts &amp; Safety</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Policing, Courts &amp; Safety</span>
+      <span class="pill pill-table">4 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">Do the San Antonio ZIP codes with the highest Comptroller mixed-beverage bar sales also lead Bexar County in late-night severe crashes and SAPD and SAFD 911 call volume?</p>
+    <h1>San Antonio Bar Districts Rarely Match Late-Night Crash and 911 Hotspots</h1>
+    <p class="lead">Across Bexar ZIP codes, 2025 Texas Comptroller mixed-beverage sales ($881.7M countywide) show almost no correlation with 10pm-3am severe crashes (r = 0.06) and only a modest link to late-night 911 volume (r = 0.29). Downtown 78205 dominates alcohol sales at $166.3M across 199 venues yet logged just 18 late-night severe crashes (2019-2024), while upscale nightlife ZIPs La Cantera (78257, $35.9M) and Stone Oak (78258, $33.9M) saw 13 each. Instead, late-night risk peaks along outer highways and dense residential corridors: West/Lackland 78227 ($5.5M sales) leads crashes (52), West Side 78207 ($5.0M) leads late-night 911 calls (25,301), and UTSA/I-10 78249 ($33.3M, 48 crashes) is the one true nightlife-highway overlap.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/bars-late-night-crashes-911-surge/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for tx-bexar-mixed-beverage-sales, aampo-severe-crashes, sapd-calls-for-service, and safd-calls-for-service (plus bexar-zip-codes if needed for spatial ZIP tagging of crashes). Aggregate recent annual mixed-beverage gross receipts by ZIP code alongside late-night (10pm-3am) severe crashes and SAPD/SAFD call volumes, comparing Downtown, Pearl/St. Mary&#39;s, Stone Oak, and La Cantera." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Bar Sales vs. Late Crashes</div>
+      <div class="kpi-val">r = 0.06</div>
+      <div class="kpi-detail">Virtually zero ZIP-level correlation (r = 0.29 vs. late 911)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">#1 Alcohol Sales ZIP</div>
+      <div class="kpi-val">78205 ($166.3M)</div>
+      <div class="kpi-detail">Downtown: 199 venues, yet only 18 late-night severe crashes</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">#1 Late-Night Crash ZIP</div>
+      <div class="kpi-val">78227 (52)</div>
+      <div class="kpi-detail">West/Lackland ($5.5M bar sales); 78249 &amp; 78223 tie at 48</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">#1 Late-Night 911 ZIP</div>
+      <div class="kpi-val">78207 (25,301)</div>
+      <div class="kpi-detail">West Side 10pm-3am SAPD+SAFD calls in 2025 ($5.0M bar sales)</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="2025 Mixed-Beverage Sales by ZIP vs. Late-Night Alcohol Severe Crashes">
+    <div id="sa-q-map-root" data-question-id="bars-late-night-crashes-911-surge" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">2025 Mixed-Beverage Sales by ZIP vs. Late-Night Alcohol Severe Crashes</h2>
+          <p class="sa-q-map-sub">Click any ZIP or crash dot to compare alcohol revenue against 10pm-3am crashes and 911 volume</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">2025 Mixed-Beverage Sales vs. Late-Night (10pm-3am) Crashes &amp; 911 Calls</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="l">ZIP / Corridor</th><th class="r">2025 Bar Sales</th><th class="r">Venues</th><th class="r">Late Crashes</th><th class="r">Late Alcohol</th><th class="r">2025 Late 911</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="l">78205 (Downtown / River Walk)</td><td class="r">$166.3M</td><td class="r">199</td><td class="r">18</td><td class="r">7</td><td class="r">15,210</td>
+          </tr>
+          <tr>
+            <td class="l">78215 (Pearl / River North)</td><td class="r">$57.2M</td><td class="r">72</td><td class="r">18</td><td class="r">5</td><td class="r">6,941</td>
+          </tr>
+          <tr>
+            <td class="l">78216 (Airport / North Central)</td><td class="r">$46.7M</td><td class="r">107</td><td class="r">22</td><td class="r">8</td><td class="r">13,027</td>
+          </tr>
+          <tr>
+            <td class="l">78212 (Midtown / St. Mary&#39;s)</td><td class="r">$39.8M</td><td class="r">96</td><td class="r">26</td><td class="r">8</td><td class="r">16,833</td>
+          </tr>
+          <tr>
+            <td class="l">78257 (La Cantera / Dominion)</td><td class="r">$35.9M</td><td class="r">62</td><td class="r">13</td><td class="r">5</td><td class="r">2,838</td>
+          </tr>
+          <tr>
+            <td class="l">78258 (Stone Oak)</td><td class="r">$33.9M</td><td class="r">68</td><td class="r">13</td><td class="r">7</td><td class="r">4,931</td>
+          </tr>
+          <tr>
+            <td class="l">78249 (UTSA / I-10 NW)</td><td class="r">$33.2M</td><td class="r">58</td><td class="r">48</td><td class="r">19</td><td class="r">8,980</td>
+          </tr>
+          <tr>
+            <td class="l">78230 (Vance Jackson / I-10)</td><td class="r">$21.4M</td><td class="r">57</td><td class="r">39</td><td class="r">11</td><td class="r">9,534</td>
+          </tr>
+          <tr>
+            <td class="l">78223 (Southeast / I-37)</td><td class="r">$13.0M</td><td class="r">43</td><td class="r">48</td><td class="r">13</td><td class="r">13,470</td>
+          </tr>
+          <tr>
+            <td class="l">78227 (West / Lackland Corridor)</td><td class="r">$5.5M</td><td class="r">25</td><td class="r">52</td><td class="r">13</td><td class="r">13,727</td>
+          </tr>
+          <tr>
+            <td class="l">78207 (West Side)</td><td class="r">$5.0M</td><td class="r">20</td><td class="r">35</td><td class="r">10</td><td class="r">25,301</td>
+          </tr>
+          <tr>
+            <td class="l">78201 (Near Northwest / Woodlawn)</td><td class="r">$4.6M</td><td class="r">29</td><td class="r">40</td><td class="r">11</td><td class="r">14,205</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Mixed-beverage sales and SAPD/SAFD 911 call volumes cover full calendar year 2025, while AAMPO severe crashes span 2019-2024 (1,242 late-night Bexar severe crashes, 384 alcohol-involved). SAPD and SAFD dispatch logs cover City of San Antonio service areas, so suburban ZIPs served mainly by BCSO or municipal agencies show lower city 911 totals.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/economy-demographics/tx-bexar-mixed-beverage-sales/collection.json">Mixed Beverage Tax Sales</a> <a class="ds-chip" href="/#/public-safety/aampo-severe-crashes/collection.json">AAMPO Severe Crashes</a> <a class="ds-chip" href="/#/public-safety/sapd-calls-for-service/collection.json">SAPD 911 Calls</a> <a class="ds-chip" href="/#/public-safety/safd-calls-for-service/collection.json">SAFD Fire/EMS Calls</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH zips AS (
+  SELECT ZIP, geometry AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/boundaries/bexar-zip-codes/bexar-zip-codes.parquet&#39;)
+),
+bev AS (
+  SELECT LEFT(TRIM(location_zip), 5) AS zip, SUM(total_receipts) / 1e6 AS bev_sales_m
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/tx-bexar-mixed-beverage-sales/tx-bexar-mixed-beverage-sales.parquet&#39;)
+  WHERE LEFT(obligation_end_date_yyyymmdd, 4) = &#39;2025&#39;
+  GROUP BY 1
+),
+crashes AS (
+  SELECT z.ZIP AS zip,
+         COUNT(*) FILTER (WHERE LEFT(c.Hour, 2) IN (&#39;22&#39;,&#39;23&#39;,&#39;00&#39;,&#39;01&#39;,&#39;02&#39;)) AS late_crashes,
+         COUNT(*) FILTER (WHERE LEFT(c.Hour, 2) IN (&#39;22&#39;,&#39;23&#39;,&#39;00&#39;,&#39;01&#39;,&#39;02&#39;) AND c.Alcohol_Factor_Flag = &#39;Yes&#39;) AS late_alc
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/aampo-severe-crashes/aampo-severe-crashes.parquet&#39;) c
+  JOIN zips z ON ST_Intersects(ST_Transform(c.geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true), z.g2278)
+  WHERE c.County = &#39;Bexar&#39;
+  GROUP BY 1
+),
+sapd AS (
+  SELECT LEFT(TRIM(Postal_Code), 5) AS zip,
+         COUNT(*) FILTER (WHERE EXTRACT(HOUR FROM Response_Date) IN (22,23,0,1,2)) AS sapd_late
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/sapd-calls-for-service/sapd-calls-for-service.parquet&#39;) WHERE EXTRACT(YEAR FROM Response_Date) = 2025 GROUP BY 1
+),
+safd AS (
+  SELECT CAST(zip_code AS VARCHAR) AS zip,
+         COUNT(*) FILTER (WHERE hour IN (22,23,0,1,2)) AS safd_late
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/safd-calls-for-service/safd-calls-for-service.parquet&#39;) WHERE year = 2025 GROUP BY 1
+)
+SELECT z.ZIP, ROUND(COALESCE(b.bev_sales_m, 0), 2) AS bev_m,
+       COALESCE(c.late_crashes, 0) AS late_crashes,
+       COALESCE(c.late_alc, 0) AS late_alc,
+       COALESCE(p.sapd_late, 0) + COALESCE(f.safd_late, 0) AS late_911_calls
+FROM zips z
+LEFT JOIN bev b ON z.ZIP = b.zip
+LEFT JOIN crashes c ON z.ZIP = c.zip
+LEFT JOIN sapd p ON z.ZIP = p.zip
+LEFT JOIN safd f ON z.ZIP = f.zip
+ORDER BY bev_m DESC LIMIT 20;">Copy SQL</button>
+      </div>
+      <pre><code>WITH zips AS (
+  SELECT ZIP, geometry AS g2278 FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/boundaries/bexar-zip-codes/bexar-zip-codes.parquet&#39;)
+),
+bev AS (
+  SELECT LEFT(TRIM(location_zip), 5) AS zip, SUM(total_receipts) / 1e6 AS bev_sales_m
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/tx-bexar-mixed-beverage-sales/tx-bexar-mixed-beverage-sales.parquet&#39;)
+  WHERE LEFT(obligation_end_date_yyyymmdd, 4) = &#39;2025&#39;
+  GROUP BY 1
+),
+crashes AS (
+  SELECT z.ZIP AS zip,
+         COUNT(*) FILTER (WHERE LEFT(c.Hour, 2) IN (&#39;22&#39;,&#39;23&#39;,&#39;00&#39;,&#39;01&#39;,&#39;02&#39;)) AS late_crashes,
+         COUNT(*) FILTER (WHERE LEFT(c.Hour, 2) IN (&#39;22&#39;,&#39;23&#39;,&#39;00&#39;,&#39;01&#39;,&#39;02&#39;) AND c.Alcohol_Factor_Flag = &#39;Yes&#39;) AS late_alc
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/aampo-severe-crashes/aampo-severe-crashes.parquet&#39;) c
+  JOIN zips z ON ST_Intersects(ST_Transform(c.geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true), z.g2278)
+  WHERE c.County = &#39;Bexar&#39;
+  GROUP BY 1
+),
+sapd AS (
+  SELECT LEFT(TRIM(Postal_Code), 5) AS zip,
+         COUNT(*) FILTER (WHERE EXTRACT(HOUR FROM Response_Date) IN (22,23,0,1,2)) AS sapd_late
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/sapd-calls-for-service/sapd-calls-for-service.parquet&#39;) WHERE EXTRACT(YEAR FROM Response_Date) = 2025 GROUP BY 1
+),
+safd AS (
+  SELECT CAST(zip_code AS VARCHAR) AS zip,
+         COUNT(*) FILTER (WHERE hour IN (22,23,0,1,2)) AS safd_late
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/public-safety/safd-calls-for-service/safd-calls-for-service.parquet&#39;) WHERE year = 2025 GROUP BY 1
+)
+SELECT z.ZIP, ROUND(COALESCE(b.bev_sales_m, 0), 2) AS bev_m,
+       COALESCE(c.late_crashes, 0) AS late_crashes,
+       COALESCE(c.late_alc, 0) AS late_alc,
+       COALESCE(p.sapd_late, 0) + COALESCE(f.safd_late, 0) AS late_911_calls
+FROM zips z
+LEFT JOIN bev b ON z.ZIP = b.zip
+LEFT JOIN crashes c ON z.ZIP = c.zip
+LEFT JOIN sapd p ON z.ZIP = p.zip
+LEFT JOIN safd f ON z.ZIP = f.zip
+ORDER BY bev_m DESC LIMIT 20;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Policing, Courts &amp; Safety Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/suburban-speed-traps-vs-actual-crime/">
+        <span class="item-title">Bexar suburban speed traps vs real crime</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which Bexar County suburban enclave police departments write the most traffic stops per resident and per reported Index crime compared to San Antonio PD?</span>
+      </a></li>
+      <li><a href="/questions/nibrs-clearance-gap-across-42-agencies/">
+        <span class="item-title">Which Bexar police agencies solve crimes?</span>
+        <span class="item-meta">3 datasets &rarr;</span>
+        <span class="item-desc">Across all 42 Bexar County law enforcement agencies from 2018 to 2025, do departments with more sworn officers per 1,000 residents actually arrest more suspects for violent and property offenses?</span>
+      </a></li>
+      <li><a href="/questions/arrests-vs-court-backlog-bottleneck/">
+        <span class="item-title">Where Bexar&#39;s criminal court backlog builds</span>
+        <span class="item-meta">3 datasets &rarr;</span>
+        <span class="item-desc">Is Bexar County&#39;s felony and misdemeanor criminal court backlog being driven by more police arrests, specific Texas Penal Code charges, or slower court dispositions since 2018?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

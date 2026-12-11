@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Northwest and Northeast outer-ring ZIPs give voucher holders the best rent-to-quality balance — San Antonio Data Map | 210maps</title>
+  <meta name="description" content="Across San Antonio&#39;s 39 predominantly inside-city-limits 782xx ZIP codes, outer-ring neighborhoods like 78249 ($1,770 2BR SAFMR, $303.6K median home, 106.4 cod…">
+  <link rel="canonical" href="https://210maps.com/questions/voucher-rent-squeeze-zips/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms.txt" title="210maps LLM &amp; DuckDB query guide">
+  <meta property="og:type" content="article">
+  <meta property="og:url" content="https://210maps.com/questions/voucher-rent-squeeze-zips/">
+  <meta property="og:title" content="Northwest and Northeast outer-ring ZIPs give voucher holders the best rent-to-quality balance — San Antonio Data Map | 210maps">
+  <meta property="og:description" content="Across San Antonio&#39;s 39 predominantly inside-city-limits 782xx ZIP codes, outer-ring neighborhoods like 78249 ($1,770 2BR SAFMR, $303.6K median home, 106.4 cod…">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta property="og:site_name" content="210maps">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Northwest and Northeast outer-ring ZIPs give voucher holders the best rent-to-quality balance — San Antonio Data Map | 210maps">
+  <meta name="twitter:description" content="Across San Antonio&#39;s 39 predominantly inside-city-limits 782xx ZIP codes, outer-ring neighborhoods like 78249 ($1,770 2BR SAFMR, $303.6K median home, 106.4 cod…">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+
+button.btn-primary, button.btn-secondary { border: 0; font-family: inherit; cursor: pointer; }
+.resident-q { margin: 0 0 0.5rem; color: var(--teal-dark); font-size: 0.96rem; font-weight: 600; }
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+  gap: 0.85rem; margin-bottom: 1.25rem;
+}
+.kpi-card {
+  background: var(--paper); border-radius: 4px; padding: 1rem 1.1rem;
+  border: 1px solid var(--line);
+}
+.kpi-val {
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 1.55rem; font-weight: 700;
+  color: var(--ink); line-height: 1.15; margin-top: 0.2rem; font-variant-numeric: tabular-nums;
+}
+.kpi-detail { font-size: 0.8rem; color: var(--ink-soft); margin-top: 0.25rem; }
+.sa-q-map-section {
+  margin: 0 0 1.35rem; border-radius: 4px; background: var(--paper);
+  border: 1px solid var(--line); overflow: hidden;
+}
+.sa-q-map-stage { position: relative; width: 100%; height: 520px; background: var(--sand); }
+@media (max-width: 768px) { .sa-q-map-stage { height: 380px; } }
+.sa-q-map-loading {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: var(--muted); font-size: 0.9rem; background: var(--canvas);
+}
+.tbl-scroll { overflow-x: auto; }
+.data-tbl { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+.data-tbl thead tr { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.data-tbl th {
+  padding: 0.52rem 0.7rem; font-size: 0.75rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.03em; color: var(--ink); white-space: nowrap;
+}
+.data-tbl tbody tr { border-bottom: 1px solid rgba(30, 36, 38, 0.08); }
+.data-tbl tbody tr:last-child { border-bottom: 2px solid var(--ink); }
+.data-tbl td { padding: 0.55rem 0.7rem; color: var(--ink-soft); }
+.data-tbl .l { text-align: left; }
+.data-tbl .r { text-align: right; font-family: "JetBrains Mono", monospace; font-size: 0.82rem; white-space: nowrap; }
+.ds-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.5rem 0 0.9rem; }
+.ds-chip {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.58rem;
+  border-radius: 6px; background: var(--canvas); color: var(--teal-dark);
+  border: 1px solid rgba(30, 36, 38, 0.12); font-size: 0.78rem; font-weight: 600;
+  text-decoration: none;
+}
+.ds-chip:hover { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.4); }
+.sql-details { margin-top: 0.85rem; padding-top: 0.75rem; border-top: 1px solid rgba(30, 36, 38, 0.08); }
+.sql-details summary { color: var(--teal); font-weight: 600; font-size: 0.88rem; cursor: pointer; }
+.prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.2rem; }
+.copy-btn:not(.btn-primary):not(.btn-secondary) {
+  padding: 0.3rem 0.72rem; border-radius: 6px; border: 1px solid var(--line);
+  background: var(--canvas); color: var(--ink); font-size: 0.78rem; font-weight: 600; cursor: pointer;
+}
+.copy-btn:not(.btn-primary):not(.btn-secondary):hover { background: var(--clay-tint); border-color: var(--clay); color: var(--clay-dark); }
+.copy-btn.is-copied { background: var(--teal-tint); border-color: rgba(27, 94, 99, 0.45); color: var(--teal-dark); }
+</style>
+  <link rel="stylesheet" href="/assets/questionMap-AbApdd1J.css">
+  <link rel="stylesheet" href="/assets/maplibre-gl-DNVN2dqC.css">
+  <link rel="modulepreload" href="/assets/maplibre-gl-BYHLOZgC.js">
+  <link rel="modulepreload" href="/assets/_commonjsHelpers-CE1G-McA.js">
+  <link rel="modulepreload" href="/assets/basemaps.config-ByXpl2X2.js">
+  <link rel="modulepreload" href="/assets/saQuestionMapStyle-euZUVmvd.js">
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "Northwest and Northeast outer-ring ZIPs give voucher holders the best rent-to-quality balance",
+  "description": "Across San Antonio's 39 predominantly inside-city-limits 782xx ZIP codes, outer-ring neighborhoods like 78249 ($1,770 2BR SAFMR, $303.6K median home, 106.4 code calls per 1,000 housing units), 78233 ($1,620, $234.5K, 172.5/1k), 78251 ($1,610, $266.8K, 109.3/1k), and 78250 ($1,530, $247.2K, 135.5/1k) combine high HUD payment standards with attainable appraisals and low code distress. By contrast, inner East and South Side ZIPs like 78203 ($1,120 SAFMR, 745.1 calls/1k HU) and 78202 ($1,240, 711.6/1k) cap vouchers up to $650 lower while logging 4 to 7 times more property-maintenance complaints.",
+  "url": "https://210maps.com/questions/voucher-rent-squeeze-zips/",
+  "dateModified": "2026-12-06",
+  "datePublished": "2026-12-06",
+  "author": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "about": {
+    "@type": "Place",
+    "name": "San Antonio & Bexar County, Texas"
+  }
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <p class="crumb"><a href="/">210maps</a> &rsaquo; <a href="/questions/">50 Questions</a> &rsaquo; Housing, Zoning &amp; Growth</p>
+
+  <section class="card">
+    <div class="pills">
+      <span class="pill pill-topic">Housing, Zoning &amp; Growth</span>
+      <span class="pill pill-table">3 datasets joined</span>
+      <span class="pill pill-table">Snapshot 2026-12-06</span>
+    </div>
+    <p class="resident-q">Which San Antonio ZIP codes pair affordable 2026 home appraisals with HUD Fair Market Rents high enough for voucher holders without burying tenants in 311 code complaints?</p>
+    <h1>Northwest and Northeast outer-ring ZIPs give voucher holders the best rent-to-quality balance</h1>
+    <p class="lead">Across San Antonio&#39;s 39 predominantly inside-city-limits 782xx ZIP codes, outer-ring neighborhoods like 78249 ($1,770 2BR SAFMR, $303.6K median home, 106.4 code calls per 1,000 housing units), 78233 ($1,620, $234.5K, 172.5/1k), 78251 ($1,610, $266.8K, 109.3/1k), and 78250 ($1,530, $247.2K, 135.5/1k) combine high HUD payment standards with attainable appraisals and low code distress. By contrast, inner East and South Side ZIPs like 78203 ($1,120 SAFMR, 745.1 calls/1k HU) and 78202 ($1,240, 711.6/1k) cap vouchers up to $650 lower while logging 4 to 7 times more property-maintenance complaints.</p>
+    <div class="actions">
+      <a class="btn-secondary" href="/">&larr; Back to 210maps</a>
+      <a class="btn-secondary" href="/questions/">All 50 questions</a>
+      <button type="button" class="btn-primary copy-btn" data-copy-text="https://210maps.com/questions/voucher-rent-squeeze-zips/" data-copy-label="Share map link">Share map link</button>
+      <button type="button" class="btn-secondary copy-btn" data-copy-text="Read https://210maps.com/llms.txt for hud-fair-market-rents, txgio-bexar-parcels, and service-calls-311. Aggregate median 2026 residential market value and property-maintenance 311 complaint volume per ZIP code, join with HUD 2-bedroom Small Area Fair Market Rents, and rank which 782xx ZIP codes offer the best balance of voucher purchasing power and low code-complaint density." data-copy-label="Copy agent prompt">Copy agent prompt</button>
+    </div>
+  </section>
+
+  <section class="kpi-grid" aria-label="Key findings">
+    <div class="kpi-card">
+      <div class="meta-k">Top Balanced ZIPs</div>
+      <div class="kpi-val">78249 &amp; 78233</div>
+      <div class="kpi-detail">Tied #1 (70.3 composite score)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Sweet-Spot 2BR SAFMR</div>
+      <div class="kpi-val">$1,530-$1,770</div>
+      <div class="kpi-detail">vs. $1,070-$1,250 in inner ring</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">Lowest Distress (&lt;=310K)</div>
+      <div class="kpi-val">106.4 / 1k HU</div>
+      <div class="kpi-detail">78249 vs. 745.1 in 78203 (7x gap)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="meta-k">CoSA ZIPs Compared</div>
+      <div class="kpi-val">39 ZIPs</div>
+      <div class="kpi-detail">&gt;=60% inside San Antonio city limits</div>
+    </div>
+  </section>
+  <section class="sa-q-map-section" aria-label="Voucher Purchasing Power vs. 311 Code-Complaint Density Across 782xx ZIPs">
+    <div id="sa-q-map-root" data-question-id="voucher-rent-squeeze-zips" data-base-url="/">
+      <div class="sa-q-map-bar">
+        <div class="sa-q-map-titles">
+          <h2 id="sa-q-map-title">Voucher Purchasing Power vs. 311 Code-Complaint Density Across 782xx ZIPs</h2>
+          <p class="sa-q-map-sub">Teal ZIPs balance high HUD 2BR SAFMR and attainable homes with low 311 complaints; click any ZIP for metrics</p>
+        </div>
+      </div>
+      <div class="sa-q-map-stage">
+        <div class="sa-q-map-loading" role="status">Loading interactive map&hellip;</div>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="table-heading">
+    <h2 id="table-heading" style="margin-top:0;">Top 12 Affordable Inside-City 782xx ZIPs for Voucher Balance (Median Home &lt;= $310K)</h2>
+    <div class="tbl-scroll">
+      <table class="data-tbl">
+        <thead>
+          <tr>
+            <th class="r">#</th><th class="l">ZIP</th><th class="r">Balance Score</th><th class="r">2BR SAFMR</th><th class="r">2026 Med. Home</th><th class="r">Rent/Value</th><th class="r">311 / 1k HU</th><th class="r">311 Code Calls</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="r">1</td><td class="l">78249</td><td class="r">70.3</td><td class="r">$1,770</td><td class="r">$303,590</td><td class="r">7.0%</td><td class="r">106.4</td><td class="r">2,557</td>
+          </tr>
+          <tr>
+            <td class="r">2</td><td class="l">78233</td><td class="r">70.3</td><td class="r">$1,620</td><td class="r">$234,465</td><td class="r">8.3%</td><td class="r">172.5</td><td class="r">3,475</td>
+          </tr>
+          <tr>
+            <td class="r">3</td><td class="l">78251</td><td class="r">66.7</td><td class="r">$1,610</td><td class="r">$266,760</td><td class="r">7.2%</td><td class="r">109.3</td><td class="r">2,582</td>
+          </tr>
+          <tr>
+            <td class="r">4</td><td class="l">78250</td><td class="r">63.1</td><td class="r">$1,530</td><td class="r">$247,240</td><td class="r">7.4%</td><td class="r">135.5</td><td class="r">2,722</td>
+          </tr>
+          <tr>
+            <td class="r">5</td><td class="l">78219</td><td class="r">63.1</td><td class="r">$1,310</td><td class="r">$177,000</td><td class="r">8.9%</td><td class="r">207.1</td><td class="r">1,347</td>
+          </tr>
+          <tr>
+            <td class="r">6</td><td class="l">78240</td><td class="r">62.1</td><td class="r">$1,570</td><td class="r">$269,150</td><td class="r">7.0%</td><td class="r">121.3</td><td class="r">3,350</td>
+          </tr>
+          <tr>
+            <td class="r">7</td><td class="l">78247</td><td class="r">60.5</td><td class="r">$1,720</td><td class="r">$282,115</td><td class="r">7.3%</td><td class="r">198.1</td><td class="r">3,941</td>
+          </tr>
+          <tr>
+            <td class="r">8</td><td class="l">78204</td><td class="r">60.0</td><td class="r">$1,400</td><td class="r">$176,600</td><td class="r">9.5%</td><td class="r">306.0</td><td class="r">1,763</td>
+          </tr>
+          <tr>
+            <td class="r">9</td><td class="l">78242</td><td class="r">59.5</td><td class="r">$1,260</td><td class="r">$161,580</td><td class="r">9.4%</td><td class="r">271.3</td><td class="r">2,933</td>
+          </tr>
+          <tr>
+            <td class="r">10</td><td class="l">78213</td><td class="r">57.4</td><td class="r">$1,440</td><td class="r">$215,240</td><td class="r">8.0%</td><td class="r">252.8</td><td class="r">4,422</td>
+          </tr>
+          <tr>
+            <td class="r">11</td><td class="l">78222</td><td class="r">56.4</td><td class="r">$1,410</td><td class="r">$204,825</td><td class="r">8.3%</td><td class="r">287.7</td><td class="r">2,544</td>
+          </tr>
+          <tr>
+            <td class="r">12</td><td class="l">78229</td><td class="r">54.9</td><td class="r">$1,530</td><td class="r">$279,570</td><td class="r">6.6%</td><td class="r">134.5</td><td class="r">2,488</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="repro-heading">
+    <h2 id="repro-heading" style="margin-top:0;">Methodology &amp; Source Datasets</h2>
+    <p style="margin:0 0 0.9rem;color:var(--ink-soft);font-size:0.9rem;"><strong>Caveats:</strong> Because CoSA 311 only serves addresses inside San Antonio city limits, the ranked comparison focuses on the 39 782xx ZCTAs with at least 60% of their area inside city boundaries and 500+ single-family parcels; 16 mostly-suburban/ETJ 782xx ZIPs are shown as muted context. Balance Score weights percentile ranks across the 39 ZIPs: 40% annual 2BR SAFMR-to-median-home ratio, 40% inverse 311 Property Maintenance calls per 1,000 housing units (2020-2026), and 20% raw 2BR SAFMR.</p>
+    <div class="meta-k">Source datasets on 210maps</div>
+    <div class="ds-row"><a class="ds-chip" href="/#/economy-demographics/hud-fair-market-rents/collection.json">HUD Fair Market Rents</a> <a class="ds-chip" href="/#/zoning-land-use/txgio-bexar-parcels/collection.json">2026 Bexar Parcels</a> <a class="ds-chip" href="/#/city-services-permits/service-calls-311/collection.json">311 Service Calls</a></div>
+    <details class="sql-details">
+      <summary>View reproducible DuckDB SQL</summary>
+      <div class="prompt-head" style="margin-top:0.6rem;">
+        <span class="meta-k">DuckDB SQL</span>
+        <button type="button" class="copy-btn" data-copy-label="Copy SQL" data-copy-text="WITH fmr AS (
+  SELECT ZCTA5 AS zip, HU100, SAFMR_2BR,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS geom_2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/hud-fair-market-rents/hud-fair-market-rents.parquet&#39;)
+  WHERE ZCTA5 LIKE &#39;782%&#39; AND HU100 &gt;= 1000
+),
+cosa AS (
+  SELECT ST_Union_Agg(ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true)) AS geom_2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/boundaries/council-districts/council-districts.parquet&#39;)
+),
+parcels AS (
+  SELECT situs_zip AS zip, COUNT(*) AS sf_parcels,
+         ROUND(MEDIAN(MKT_VALUE), 0) AS med_home_val
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/zoning-land-use/txgio-bexar-parcels/txgio-bexar-parcels.parquet&#39;)
+  WHERE land_use_group = &#39;Single-Family Residential&#39;
+    AND MKT_VALUE &gt; 10000 AND situs_zip LIKE &#39;782%&#39;
+  GROUP BY 1
+),
+calls_311 AS (
+  SELECT f.zip, COUNT(*) AS prop_maint_311
+  FROM fmr f
+  JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/city-services-permits/service-calls-311/service-calls-311.parquet&#39;) s
+    ON s.Category = &#39;Property Maintenance&#39;
+   AND ST_Intersects(f.geom_2278, s.geometry)
+  GROUP BY 1
+)
+SELECT f.zip, f.SAFMR_2BR, p.med_home_val,
+       ROUND((f.SAFMR_2BR * 12.0) / p.med_home_val * 100.0, 2) AS rent_to_value_pct,
+       COALESCE(c.prop_maint_311, 0) AS prop_maint_311,
+       ROUND(1000.0 * COALESCE(c.prop_maint_311, 0) / f.HU100, 1) AS calls_per_1k_hu
+FROM fmr f
+CROSS JOIN cosa
+JOIN parcels p USING (zip)
+LEFT JOIN calls_311 c USING (zip)
+WHERE p.sf_parcels &gt;= 500
+  AND ST_Area(ST_Intersection(f.geom_2278, cosa.geom_2278)) / ST_Area(f.geom_2278) &gt;= 0.60
+ORDER BY calls_per_1k_hu ASC;">Copy SQL</button>
+      </div>
+      <pre><code>WITH fmr AS (
+  SELECT ZCTA5 AS zip, HU100, SAFMR_2BR,
+         ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true) AS geom_2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/economy-demographics/hud-fair-market-rents/hud-fair-market-rents.parquet&#39;)
+  WHERE ZCTA5 LIKE &#39;782%&#39; AND HU100 &gt;= 1000
+),
+cosa AS (
+  SELECT ST_Union_Agg(ST_Transform(geometry, &#39;EPSG:4326&#39;, &#39;EPSG:2278&#39;, true)) AS geom_2278
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/boundaries/council-districts/council-districts.parquet&#39;)
+),
+parcels AS (
+  SELECT situs_zip AS zip, COUNT(*) AS sf_parcels,
+         ROUND(MEDIAN(MKT_VALUE), 0) AS med_home_val
+  FROM read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/zoning-land-use/txgio-bexar-parcels/txgio-bexar-parcels.parquet&#39;)
+  WHERE land_use_group = &#39;Single-Family Residential&#39;
+    AND MKT_VALUE &gt; 10000 AND situs_zip LIKE &#39;782%&#39;
+  GROUP BY 1
+),
+calls_311 AS (
+  SELECT f.zip, COUNT(*) AS prop_maint_311
+  FROM fmr f
+  JOIN read_parquet(&#39;https://data.source.coop/isaaccorley/210maps/city-services-permits/service-calls-311/service-calls-311.parquet&#39;) s
+    ON s.Category = &#39;Property Maintenance&#39;
+   AND ST_Intersects(f.geom_2278, s.geometry)
+  GROUP BY 1
+)
+SELECT f.zip, f.SAFMR_2BR, p.med_home_val,
+       ROUND((f.SAFMR_2BR * 12.0) / p.med_home_val * 100.0, 2) AS rent_to_value_pct,
+       COALESCE(c.prop_maint_311, 0) AS prop_maint_311,
+       ROUND(1000.0 * COALESCE(c.prop_maint_311, 0) / f.HU100, 1) AS calls_per_1k_hu
+FROM fmr f
+CROSS JOIN cosa
+JOIN parcels p USING (zip)
+LEFT JOIN calls_311 c USING (zip)
+WHERE p.sf_parcels &gt;= 500
+  AND ST_Area(ST_Intersection(f.geom_2278, cosa.geom_2278)) / ST_Area(f.geom_2278) &gt;= 0.60
+ORDER BY calls_per_1k_hu ASC;</code></pre>
+    </details>
+  </section>
+
+  <section class="card" aria-labelledby="related-heading">
+    <h2 id="related-heading" style="margin-top:0;">Related Housing, Zoning &amp; Growth Questions</h2>
+    <ul class="list">
+      <li><a href="/questions/project-marvel-footprint/">
+        <span class="item-title">Inside the Project Marvel footprint</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">How much appraised property value, commercial zoning, and 1896 historic fabric sits inside the Hemisfair and Midtown TIRZ zones slated to anchor Project Marvel?</span>
+      </a></li>
+      <li><a href="/questions/rent-burden-vs-affordable-pipeline/">
+        <span class="item-title">Are affordable apartments reaching burdened renters?</span>
+        <span class="item-meta">3 datasets &rarr;</span>
+        <span class="item-desc">Which Bexar County census tracts have the highest share of severely rent-burdened households yet zero planned units in the City&#39;s affordable housing pipeline or HUD LIHTC portfolio?</span>
+      </a></li>
+      <li><a href="/questions/vacant-historic-buildings-vs-311/">
+        <span class="item-title">Vacant historic properties driving 311 blight</span>
+        <span class="item-meta">4 datasets &rarr;</span>
+        <span class="item-desc">Which registered vacant buildings inside San Antonio&#39;s historic districts carry the highest 2026 appraised values while generating clusters of nearby 311 blight and dangerous-premises calls?</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+<script type="module" src="/assets/questionMap-DijsD4nl.js"></script>
+</body>
+</html>

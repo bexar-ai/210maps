@@ -1,0 +1,2895 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All 237 San Antonio Open Datasets | 210maps</title>
+  <meta name="description" content="Complete static directory of all 237 San Antonio and Bexar County open datasets (23,902,800 records) on 210maps.">
+  <link rel="canonical" href="https://210maps.com/datasets/">
+  <link rel="alternate" type="text/markdown" href="https://210maps.com/llms-full.txt" title="Complete 210maps LLM catalog">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://210maps.com/datasets/">
+  <meta property="og:title" content="All 237 San Antonio Open Datasets | 210maps">
+  <meta property="og:description" content="Complete static directory of all 237 San Antonio and Bexar County open datasets (23,902,800 records) on 210maps.">
+  <meta property="og:image" content="https://210maps.com/og-card.png?v=2">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://210maps.com/og-card.png?v=2">
+  <meta name="twitter:image:alt" content="210maps — 3D isometric pixel-art skyline of Downtown San Antonio with The Alamo, River Walk, and Tower of the Americas">
+  <link rel="icon" type="image/png" href="https://210maps.com/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+:root {
+  --navy-deep: #091f3a;
+  --navy: #112e51;
+  --stripe: #d97706;
+  --canvas: #f4f6f9;
+  --paper: #ffffff;
+  --sand: #eef2f6;
+  --line: #cbd5e1;
+  --line-strong: #64748b;
+  --ink: #111827;
+  --ink-soft: #334155;
+  --muted: #475569;
+  --clay: #005ea2;
+  --clay-dark: #00487d;
+  --clay-tint: #e6f1fa;
+  --teal: #0d6e6e;
+  --teal-dark: #094f52;
+  --teal-tint: #e6f4f4;
+  --code-bg: #0f172a;
+  --code-fg: #f8fafc;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--canvas);
+  color: var(--ink);
+  font-family: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+.utility-bar {
+  background: var(--navy-deep);
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.utility-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.3rem 1.25rem;
+}
+.top-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--navy);
+  border-bottom: 3px solid var(--stripe);
+}
+.top-inner {
+  max-width: 1020px; margin: 0 auto; padding: 0.72rem 1.25rem;
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex; align-items: center; gap: 0.55rem;
+  color: #ffffff; font-weight: 700; font-size: 1.05rem; text-decoration: none;
+}
+.brand:hover { text-decoration: underline; text-underline-offset: 3px; }
+.brand img { width: 26px; height: 26px; border-radius: 4px; }
+.nav-links { display: flex; gap: 1rem; flex-wrap: wrap; font-size: 0.85rem; }
+.nav-links a { color: #e2e8f0; text-decoration: none; font-weight: 600; }
+.nav-links a:hover { color: #ffffff; text-decoration: underline; text-underline-offset: 3px; }
+main { max-width: 1020px; margin: 0 auto; padding: 2rem 1.25rem 3.5rem; }
+.crumb { font-size: 0.84rem; color: var(--muted); margin-bottom: 1rem; }
+.crumb a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.crumb a:hover { color: var(--clay-dark); }
+.card {
+  background: var(--paper); border-radius: 4px; padding: 1.75rem;
+  border: 1px solid var(--line);
+  margin-bottom: 1.25rem;
+}
+h1 { margin: 0 0 0.6rem; font-size: clamp(1.55rem, 3vw, 2.05rem); line-height: 1.18; letter-spacing: -0.02em; }
+h2 { margin: 1.5rem 0 0.75rem; font-size: 1.15rem; letter-spacing: -0.01em; }
+.pills { display: flex; flex-wrap: wrap; gap: 0.45rem; margin-bottom: 0.9rem; }
+.pill {
+  display: inline-flex; align-items: center; padding: 0.2rem 0.6rem;
+  border-radius: 3px; font-size: 0.76rem; font-weight: 600;
+}
+.pill-map { background: var(--teal-tint); color: var(--teal-dark); }
+.pill-table { background: var(--sand); color: var(--ink-soft); }
+.pill-topic { background: var(--clay-tint); color: var(--clay-dark); }
+.lead { margin: 0 0 1.25rem; color: var(--ink-soft); font-size: 1rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.25rem 0 0.25rem; }
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.15rem; border-radius: 4px; border: 1px solid var(--clay);
+  background: var(--clay); color: #ffffff; font-weight: 600; font-size: 0.92rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-primary:hover { background: var(--clay-dark); border-color: var(--clay-dark); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.05rem; border-radius: 4px; border: 1px solid var(--line-strong);
+  background: var(--paper); color: var(--ink); font-weight: 600; font-size: 0.88rem;
+  text-decoration: none; cursor: pointer;
+}
+.btn-secondary:hover { background: var(--sand); border-color: var(--ink); }
+.meta-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(185px, 1fr)); gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+.meta-item {
+  background: var(--canvas); border-radius: 4px; padding: 0.7rem 0.9rem;
+  border: 1px solid var(--line);
+}
+.meta-k { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+.meta-v { font-size: 0.92rem; font-weight: 600; color: var(--ink); margin-top: 0.18rem; word-break: break-word; }
+pre {
+  margin: 0.5rem 0 0; padding: 1rem 1.15rem; border-radius: 4px; overflow-x: auto;
+  background: var(--code-bg); color: var(--code-fg);
+  font-family: "JetBrains Mono", SFMono-Regular, Menlo, monospace; font-size: 0.84rem; line-height: 1.5;
+}
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { border-top: 1px solid var(--line); }
+.list li:first-child { border-top: 0; }
+.list a {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0.35rem 1rem;
+  padding: 0.72rem 0.25rem; color: var(--ink); text-decoration: none;
+}
+.list a:hover .item-title { color: var(--clay-dark); text-decoration: underline; }
+.item-title { font-weight: 600; font-size: 0.95rem; color: var(--clay); }
+.item-meta { font-size: 0.8rem; color: var(--muted); }
+.item-desc { width: 100%; font-size: 0.84rem; color: var(--ink-soft); }
+footer {
+  max-width: 1020px; margin: 0 auto; padding: 1.25rem 1.25rem 2rem;
+  border-top: 1px solid var(--line); color: var(--muted); font-size: 0.82rem;
+  display: flex; flex-direction: column; gap: 0.85rem;
+}
+.footer-row {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem;
+}
+.credit-bar {
+  padding-top: 0.75rem; border-top: 1px solid var(--line);
+  color: var(--muted); font-size: 0.82rem;
+}
+footer a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; font-weight: 500; }
+footer a:hover { color: var(--clay-dark); }
+</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "DataCatalog",
+  "name": "210maps — San Antonio & Bexar County Dataset Directory",
+  "url": "https://210maps.com/datasets/",
+  "description": "Complete static directory of all 237 San Antonio and Bexar County open datasets (23,902,800 records) on 210maps.",
+  "publisher": {
+    "@type": "Person",
+    "name": "Isaac Corley",
+    "url": "https://isaac.earth"
+  },
+  "spatialCoverage": {
+    "@type": "Place",
+    "name": "San Antonio, Bexar County, Texas, USA"
+  },
+  "dataset": [
+    {
+      "@type": "Dataset",
+      "name": "Annexation Ordinances",
+      "url": "https://210maps.com/datasets/annexation-ordinances.html",
+      "description": "This is a graphical polygon dataset depicting the polygon Annexation Ordinances in the City of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Constable Precincts & Office Locations",
+      "url": "https://210maps.com/datasets/bexar-constable-precincts.html",
+      "description": "Official jurisdictional boundary polygons for Bexar County's four Constable Precincts (Precinct 1 through Precinct 4), enriched with each precinct's public office address, coordin…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Boundary",
+      "url": "https://210maps.com/datasets/bexar-county-boundary.html",
+      "description": "Bexar."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Commissioner Precincts",
+      "url": "https://210maps.com/datasets/bexar-county-commissioner-precincts.html",
+      "description": "Bexar_County_Commissioner_Precincts."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County School Districts",
+      "url": "https://210maps.com/datasets/bexar-county-school-districts.html",
+      "description": "Bexar County School Districts."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County 2024 Presidential Election Results by Precinct",
+      "url": "https://210maps.com/datasets/bexar-elections-2024.html",
+      "description": "Official precinct-level November 2024 U.S."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Emergency Services Districts (ESDs)",
+      "url": "https://210maps.com/datasets/bexar-emergency-service-districts.html",
+      "description": "Legal boundary polygons for Bexar County's 12 Emergency Services Districts (ESDs), which provide fire protection and emergency medical services across unincorporated Bexar County…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio & Bexar County Cloud-Native Gazetteer & Address Index",
+      "url": "https://210maps.com/datasets/bexar-gazetteer.html",
+      "description": "STAC Gazetteer v1.0.0 searchable index of San Antonio and Bexar County street addresses, street names, subdivisions, neighborhoods, council districts, ZIP codes, schools, parks, l…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio Historic Negro Motorist Green Book Sites (1938–1966)",
+      "url": "https://210maps.com/datasets/bexar-green-book-sites.html",
+      "description": "Geocoded archive of 288 historical San Antonio listings from The Negro Motorist Green Book (1938–1966) published by Bexar County GIS (SA_GreenBook_new)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Justice of the Peace (JP) Precincts & Court Locations",
+      "url": "https://210maps.com/datasets/bexar-jp-precincts.html",
+      "description": "Official jurisdictional boundary polygons for Bexar County's four Justice of the Peace (JP) Precincts (Precinct 1 through Precinct 4), enriched with courthouse street addresses, W…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Early Voting & Election Day Polling Locations",
+      "url": "https://210maps.com/datasets/bexar-polling-locations.html",
+      "description": "Unified countywide point layer combining Bexar County Early Voting locations (EL/PollingLocationsEarly) and Election Day Vote Centers (EL/PollingLocationsElectionDay), tagged by v…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio Historic 1935 HOLC Redlining & Racial Concentration Map",
+      "url": "https://210maps.com/datasets/bexar-redlining-1935.html",
+      "description": "Digitized 1935 Home Owners' Loan Corporation (HOLC) racial concentration and redlining polygons in central, East Side, and West Side San Antonio published by Bexar County GIS (HOL…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Voter Precincts",
+      "url": "https://210maps.com/datasets/bexar-voter-precincts.html",
+      "description": "Official Bexar County election voter precinct boundaries published by Bexar County GIS and the Bexar County Elections Department."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County ZIP Code Areas",
+      "url": "https://210maps.com/datasets/bexar-zip-codes.html",
+      "description": "Dedicated postal ZIP code polygon boundaries across Bexar County and the surrounding San Antonio metro area maintained by Bexar County GIS."
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio City Hall",
+      "url": "https://210maps.com/datasets/city-hall.html",
+      "description": "City hall location."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Community Organizations",
+      "url": "https://210maps.com/datasets/community-organizations.html",
+      "description": "This dataset shows the boundaries for community associations registered with the City of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "City of San Antonio Boundary",
+      "url": "https://210maps.com/datasets/cosa-boundary.html",
+      "description": "Polygon features representing the COSA Boundary in the city of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "CoSA Aerial Imagery Coverage Areas",
+      "url": "https://210maps.com/datasets/cosa-imagery-areas.html",
+      "description": "This is a graphical polygon dataset depicting the polygon boundaries of the City of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "City Council Districts",
+      "url": "https://210maps.com/datasets/council-districts.html",
+      "description": "This is a graphical polygon dataset depicting the polygon boundaries of the ten City of San Antonio City Council Districts."
+    },
+    {
+      "@type": "Dataset",
+      "name": "City of San Antonio Extraterritorial Jurisdiction (ETJ)",
+      "url": "https://210maps.com/datasets/etj-cosa.html",
+      "description": "This is a graphical polygon dataset depicting the polygon boundaries of San Antonio's extraterritorial jurisdiction within Bexar County, Texas for the year 2014Updated per Ordinan…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Other Cities Extraterritorial Jurisdiction (ETJ)",
+      "url": "https://210maps.com/datasets/etj-other-cities.html",
+      "description": "This is a geographic database of the extraterritorial jurisdiction of the cities that are within Bexar County (San Antonio excluded)Updated previously per Resolution No 2012-007-R…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Interlocal Agreements",
+      "url": "https://210maps.com/datasets/interlocal-agreements.html",
+      "description": "This is a graphical polygon dataset depicting the location of the City’s Interlocal agreements ."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky & AICUZ Zones",
+      "url": "https://210maps.com/datasets/jbsa-military-compatibility.html",
+      "description": "Unified, source-tagged polygon catalog of Joint Base San Antonio (JBSA) installation boundaries and military compatibility regulatory zones across Bexar and Kendall counties."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Limited Purpose Annexation Areas",
+      "url": "https://210maps.com/datasets/limited-annexation.html",
+      "description": "A home-rule city with a population of more than 225,000 may annex an area for the limited puprpose of applying its planning, zoning, building, health and safety ordinances in the…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Neighborhood Associations",
+      "url": "https://210maps.com/datasets/neighborhood-associations.html",
+      "description": "This dataset shows all the boundaries for neighborhood and homeowner associations registered with the City of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Non-Annexation Agreements",
+      "url": "https://210maps.com/datasets/non-annexation-agreements.html",
+      "description": "This is a graphical polygon dataset depicting Agreements authorized by Chapter 43 and 212 of the Texas Local Government Code and negotiated with property owners and adopted by Cit…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Other Cities and Towns in Bexar County",
+      "url": "https://210maps.com/datasets/other-cities-towns.html",
+      "description": "This is a graphical polygon dataset depicting the polygon boundaries of Cities within Bexar County Texas and Surrounding Counties."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Redistricted City Council Districts (2022)",
+      "url": "https://210maps.com/datasets/redistricted-council-districts-2022.html",
+      "description": "City Council adopted new district boundaries that are effective for the May 2023 municipal election for City Council."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Neighborhood & Housing Services (NHSD) Affordable Housing Pipeline",
+      "url": "https://210maps.com/datasets/affordable-housing-pipeline.html",
+      "description": "Geocoded affordable housing projects and strategic housing implementation pipeline tracked by the City of San Antonio Neighborhood and Housing Services Department (NHSDPipeline_Ge…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Airport Hazard Overlay District (AHOD)",
+      "url": "https://210maps.com/datasets/airport-hazard-overlay-district.html",
+      "description": "This is a graphical polygon dataset depicts a zoning overlay district that imposes height restrictions near the San Antonio International Airport, Stinson Airport, Kelly Air Force…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Alamo Viewshed Protection Area",
+      "url": "https://210maps.com/datasets/alamo-viewshed.html",
+      "description": "This is a graphical polygon dataset depicting the polygon boundaries of Alamo Viewshed Protection area of San Antonio, Texas.Alamo Viewshed (VP-1) The viewshed protection district…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Suburban Municipal Zoning (6 Live Cities)",
+      "url": "https://210maps.com/datasets/bexar-suburban-zoning.html",
+      "description": "Unified, source-tagged suburban municipal zoning polygon dataset harmonizing all six Bexar County suburban municipalities that publish live public ArcGIS zoning FeatureServices: U…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Central Business District (CBD)",
+      "url": "https://210maps.com/datasets/central-business-district.html",
+      "description": "Central Business District."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Corridor Plans",
+      "url": "https://210maps.com/datasets/corridor-plans.html",
+      "description": "CorridorPlans."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Corridor Overlay Districts",
+      "url": "https://210maps.com/datasets/corridors.html",
+      "description": "Corridors."
+    },
+    {
+      "@type": "Dataset",
+      "name": "CoSA Zoning Districts",
+      "url": "https://210maps.com/datasets/cosa-zoning.html",
+      "description": "Overview of Zoning in San Antonio San Antonio requires that all properties be platted and zoned before construction or business operations."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Downtown District Land Use",
+      "url": "https://210maps.com/datasets/downtown-district-land-use.html",
+      "description": "This is a graphical polygon dataset depicts concentrated downtown retail, service office and mixed uses in the existing downtown business district."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Building Footprints (FEMA USA Structures)",
+      "url": "https://210maps.com/datasets/fema-bexar-buildings.html",
+      "description": "Complete Bexar County building footprints (705,709 structures = 450 sq ft) extracted from the June 2025 FEMA / Oak Ridge National Laboratory (ORNL) USA Structures Texas deliverabl…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Future Land Use",
+      "url": "https://210maps.com/datasets/future-land-use.html",
+      "description": "Future Land Use."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Historic Districts",
+      "url": "https://210maps.com/datasets/historic-districts.html",
+      "description": "This is a geographic database of historical districts within the City of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Historic Landmark Sites",
+      "url": "https://210maps.com/datasets/historic-landmark-sites.html",
+      "description": "Landmarks are resources that have been officially recognized by the City of San Antonio for their outstanding historical, cultural, architectural, or archaeological significance."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Historic San Antonio Buildings (1896 Sanborn Archive)",
+      "url": "https://210maps.com/datasets/historic-san-antonio-1896.html",
+      "description": "Digitized 1896 historic San Antonio building footprints (15,349 structures) from the Bexar County GIS historical mapping archive, recording late-19th-century construction material…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "HUD LIHTC Affordable Housing Properties (Bexar County)",
+      "url": "https://210maps.com/datasets/hud-lihtc-housing.html",
+      "description": "Geocoded Low-Income Housing Tax Credit (LIHTC) affordable housing developments in Bexar County, Texas from HUD's national LIHTC database."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Master Development Plans (MDP)",
+      "url": "https://210maps.com/datasets/master-development-plans.html",
+      "description": "This is a geographic dataset of the Mater Development Plans (MDP)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Military Airport Overlay Zone (MAOZ)",
+      "url": "https://210maps.com/datasets/military-airport-overlay-zone.html",
+      "description": "This is a graphical polygon dataset depicting MAOZ 1 and 2, Unified Development Code, page 157, section 335-334For additional informationon this program, please contact CoSA Devel…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Military Lighting Overlay District (MLOD)",
+      "url": "https://210maps.com/datasets/military-lighting-overlay-district.html",
+      "description": "This is a graphical polygon dataset depicts the new zoning district that restricts the use of outdoor lighting around military installations."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Military Protection Area (MPA)",
+      "url": "https://210maps.com/datasets/military-protection-area.html",
+      "description": "Military_Protection_Area_MPA."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Mission Protection Overlay District (MPOD)",
+      "url": "https://210maps.com/datasets/mission-protection-overlay-district.html",
+      "description": "Examples; 2 degree view angle, 5.5 foot observation height, Point of origin 50 - 100 feet in front of each mission door."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Neighborhood, Community, and Perimeter Plans",
+      "url": "https://210maps.com/datasets/neighborhood-community-perimeter-plans.html",
+      "description": "Neighborhood, Community, Perimeter and Strategic Implementation Plan boundaries."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Neighborhood Conservation Districts",
+      "url": "https://210maps.com/datasets/neighborhood-conservation-districts.html",
+      "description": "Neighborhood Conservation Districts."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Preliminary Plats",
+      "url": "https://210maps.com/datasets/preliminary-plats.html",
+      "description": "This dataset is a polygon feature providing geographic location of Preliminary Plat."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Recorded Plats",
+      "url": "https://210maps.com/datasets/recorded-plats.html",
+      "description": "This dataset was created January 2018 and maintained to capture the approximate location of recorded plat boundaries within City of San Antonio Municipal boundaries and City of Sa…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "River Improvement Overlay Districts (RIO)",
+      "url": "https://210maps.com/datasets/river-improvement-overlay-districts.html",
+      "description": "This is a graphical polygon dataset depicting the polygon boundaries of the Historic River Overlay Districts of San Antonio, Texas."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SA Tomorrow Sub-Area Plans",
+      "url": "https://210maps.com/datasets/sa-tomorrow-subarea-plans.html",
+      "description": "As stated in Chapter 17 of the SA Tomorrow Comprehensive Plan, the Comprehensive Planning Program is the city’s coordinated approach and process for public planning that will guid…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Sector Plan Land Use",
+      "url": "https://210maps.com/datasets/sector-plan-land-use.html",
+      "description": "Future Land Use."
+    },
+    {
+      "@type": "Dataset",
+      "name": "TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD)",
+      "url": "https://210maps.com/datasets/txgio-bexar-parcels.html",
+      "description": "Countywide 2026 property parcel boundaries for Bexar County (721,499 parcels) compiled by the Texas Geographic Information Office (TxGIO) StratMap program from Bexar Appraisal Dis…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Office of Historic Preservation Vacant Buildings Registry",
+      "url": "https://210maps.com/datasets/vacant-buildings.html",
+      "description": "Public parcel registry of registered vacant buildings maintained by the City of San Antonio Office of Historic Preservation (OHP) under San Antonio's Vacant Building Registration…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Vapor Intrusion Case Zones",
+      "url": "https://210maps.com/datasets/vapor-case-zone.html",
+      "description": "In June 2014, City Council adopted the Vacant Building Registration Pilot Program."
+    },
+    {
+      "@type": "Dataset",
+      "name": "World Heritage Buffer Zone",
+      "url": "https://210maps.com/datasets/world-heritage-buffer.html",
+      "description": "WorldHeritageBuffer."
+    },
+    {
+      "@type": "Dataset",
+      "name": "AAMPO Regional Bicycle Level of Traffic Stress (LTS)",
+      "url": "https://210maps.com/datasets/aampo-bike-stress.html",
+      "description": "Regional roadway network scored for Bicycle Level of Traffic Stress (LTS) across Bexar County and the Alamo Area MPO region (AAMPO_LTS)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "AAMPO Congestion Management Process (CMP) Corridors 2025",
+      "url": "https://210maps.com/datasets/aampo-congestion-corridors.html",
+      "description": "2025 Congestion Management Process (CMP) regional roadway corridor network published by the Alamo Area Metropolitan Planning Organization (AAMPO)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "AAMPO Transportation Improvement Program (TIP 2027–2030) & MTP Projects",
+      "url": "https://210maps.com/datasets/aampo-tip-projects.html",
+      "description": "Planned short-range Transportation Improvement Program (TIP 2027–2030) and long-range Mobility 2050 Metropolitan Transportation Plan (MTP) roadway, transit, operational, and activ…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Unincorporated Roads",
+      "url": "https://210maps.com/datasets/bexar-county-roads.html",
+      "description": "County-maintained road centerlines and segments across unincorporated Bexar County published by Bexar County Public Works (PW/CountyRoads/MapServer/0)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bicycle Facilities Network",
+      "url": "https://210maps.com/datasets/bike-facilities.html",
+      "description": "This is a geographical polyline dataset depicting the locations of projects where Bicycle Paths, Lanes, Routes, or Trails will be installed."
+    },
+    {
+      "@type": "Dataset",
+      "name": "CoSA Sidewalks",
+      "url": "https://210maps.com/datasets/cosa-sidewalks.html",
+      "description": "The purpose of the PW Sidewalk data is for inventory of Sidewalks that are maintained within the City of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Crosswalks",
+      "url": "https://210maps.com/datasets/crosswalks.html",
+      "description": "In conjunction with signs and other measures, crosswalk markings help to alert road users of a designated pedestrian crossing point across roadways at locations that are not contr…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Downtown Public Parking Facilities",
+      "url": "https://210maps.com/datasets/downtown-parking.html",
+      "description": "City-operated downtown San Antonio public parking garages and surface lots from CoSA ArcGIS Online."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Low Water Crossings",
+      "url": "https://210maps.com/datasets/low-water-crossings.html",
+      "description": "This is a graphical point dataset depicting the Low Water Crossings that are within the boundaries of the Federal Emergency Management Agency's (FEMA) Digital Flood Insurance Rate…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Major Thoroughfare Plan (MTP)",
+      "url": "https://210maps.com/datasets/major-thoroughfare-plan.html",
+      "description": "This is a geographic database of San Antonio's Major Thoroughfare Plan, last updated February 6, 2014."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Pavement Condition Inventory",
+      "url": "https://210maps.com/datasets/pavements.html",
+      "description": "The purpose of the PW (Public Works) Pavement data is an inventory of Pavements that are maintained within the City of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Right-of-Way Inspector Boundaries",
+      "url": "https://210maps.com/datasets/row-inspector-boundaries.html",
+      "description": "The areas in this database represent the limits of the areas the inspectors are responsible for inspecting in San Antonio to be used in the current Right-of-Way permitting system."
+    },
+    {
+      "@type": "Dataset",
+      "name": "School Zones",
+      "url": "https://210maps.com/datasets/school-zones.html",
+      "description": "REDUCED SPEED SCHOOL ZONES The City establishes reduced speed school zones in the vicinity of designate school crosswalks to provide a safer crossing area for children walking to…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Vision Zero Severe Bicyclist Injury Areas",
+      "url": "https://210maps.com/datasets/severe-bicyclist-injury-areas.html",
+      "description": "Severe Bicyclist injury crashes occurred on San Antonio roadways."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Vision Zero Severe Pedestrian Injury Areas",
+      "url": "https://210maps.com/datasets/severe-pedestrian-injury-areas.html",
+      "description": "Severe Pedestrian injury crashes occurred on San Antonio roadways."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Street Centerlines",
+      "url": "https://210maps.com/datasets/streets.html",
+      "description": "Streets maintained by Public Works."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Traffic Signs",
+      "url": "https://210maps.com/datasets/traffic-signs.html",
+      "description": "Traffic signs are placed to provide roadway users information."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Traffic Speed Humps",
+      "url": "https://210maps.com/datasets/traffic-speed-humps.html",
+      "description": "This feature class identifies all the Speed Humps (or speed breakers) are the common name for a family of traffic calming devices that use vertical deflection to slow motor-vehicl…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Traffic Sign Supports",
+      "url": "https://210maps.com/datasets/traffic-supports.html",
+      "description": "Traffic supports are needed to provide roadway users sign information."
+    },
+    {
+      "@type": "Dataset",
+      "name": "TxDOT National Bridge Inventory (SNBI) — Bexar County",
+      "url": "https://210maps.com/datasets/txdot-bridges.html",
+      "description": "TxDOT Specifications for the National Bridge Inventory (SNBI) highway and roadway bridge locations across Bexar County, including facility carried, feature crossed, year built, st…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County)",
+      "url": "https://210maps.com/datasets/txdot-traffic-counts.html",
+      "description": "Texas Department of Transportation (TxDOT) Annual Average Daily Traffic (AADT) count stations in Bexar County, including multi-year historical traffic volumes across state highway…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "VIA Metropolitan Transit Bus & Rapid Routes",
+      "url": "https://210maps.com/datasets/via-transit-routes.html",
+      "description": "Public transit bus and VIA Primo rapid-corridor route geometries across San Antonio and Bexar County derived from VIA Metropolitan Transit's daily GTFS feed (routes.txt, trips.txt…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "VIA Metropolitan Transit Stops",
+      "url": "https://210maps.com/datasets/via-transit-stops.html",
+      "description": "Active VIA Metropolitan Transit bus stops and transit centers across San Antonio and Bexar County derived from VIA's daily GTFS feed (stops.txt joined with stop_times.txt, trips.t…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Vision Zero Safety Projects",
+      "url": "https://210maps.com/datasets/vision-zero-projects.html",
+      "description": "Through collaboration this is a dataset of location of Vision Zero projects to mitigate public safety."
+    },
+    {
+      "@type": "Dataset",
+      "name": "NOAA Atlas 14 Precipitation Areas",
+      "url": "https://210maps.com/datasets/atlas-14-precipitation-areas.html",
+      "description": "Atlas14PrecipitationAreas."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Public Works Capital Improvement Projects (Flood & Road CIPs)",
+      "url": "https://210maps.com/datasets/bexar-county-capital-projects.html",
+      "description": "Active and completed Bexar County Public Works capital improvement project corridors covering flood-control low-water crossing (LWC) removals, drainage improvements, roadway expan…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bond Projects (Current Lines)",
+      "url": "https://210maps.com/datasets/bond-project-line.html",
+      "description": "City of San Antonio Capital Improvements Program project data (spatial)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bond Project Lines",
+      "url": "https://210maps.com/datasets/bond-project-lines.html",
+      "description": "City of San Antonio Capital Improvements Program project data (spatial)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "2012 Bond Project Lines",
+      "url": "https://210maps.com/datasets/bond-project-lines-2012.html",
+      "description": "City of San Antonio Capital Improvements Program project data (spatial)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bond Project Points",
+      "url": "https://210maps.com/datasets/bond-project-points.html",
+      "description": "City of San Antonio Capital Improvements Program project data (spatial)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "2012 Bond Project Points",
+      "url": "https://210maps.com/datasets/bond-project-points-2012.html",
+      "description": "City of San Antonio Capital Improvements Program project data (spatial)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bond Projects (Current Points)",
+      "url": "https://210maps.com/datasets/bond-projects.html",
+      "description": "City of San Antonio Capital Improvements Program project data (spatial)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "CCHIP Capital Improvement Projects",
+      "url": "https://210maps.com/datasets/cchip.html",
+      "description": "Check out the program website for more information: https://www.sanantonio.gov/CCDO/IncentivesandPrograms/CCHIP."
+    },
+    {
+      "@type": "Dataset",
+      "name": "FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8)",
+      "url": "https://210maps.com/datasets/fcc-bexar-broadband.html",
+      "description": "Aggregated FCC Broadband Data Collection (December 2025 release) terrestrial broadband availability summarized across 5,055 Uber H3 Resolution 8 hexagons covering Bexar County, Te…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "IMP Alley Projects (Points)",
+      "url": "https://210maps.com/datasets/imp-alley-points.html",
+      "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure."
+    },
+    {
+      "@type": "Dataset",
+      "name": "IMP Alley Projects (Lines)",
+      "url": "https://210maps.com/datasets/imp-alleys.html",
+      "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure."
+    },
+    {
+      "@type": "Dataset",
+      "name": "IMP Drainage Projects (Lines)",
+      "url": "https://210maps.com/datasets/imp-drainage.html",
+      "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure."
+    },
+    {
+      "@type": "Dataset",
+      "name": "IMP Drainage Projects (Points)",
+      "url": "https://210maps.com/datasets/imp-drainage-points.html",
+      "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure."
+    },
+    {
+      "@type": "Dataset",
+      "name": "IMP Sidewalk Projects (Points)",
+      "url": "https://210maps.com/datasets/imp-sidewalk-points.html",
+      "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure."
+    },
+    {
+      "@type": "Dataset",
+      "name": "IMP Sidewalk Projects (Lines)",
+      "url": "https://210maps.com/datasets/imp-sidewalks.html",
+      "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure."
+    },
+    {
+      "@type": "Dataset",
+      "name": "IMP Street Projects (Points)",
+      "url": "https://210maps.com/datasets/imp-street-points.html",
+      "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure."
+    },
+    {
+      "@type": "Dataset",
+      "name": "IMP Street Projects (Lines)",
+      "url": "https://210maps.com/datasets/imp-streets.html",
+      "description": "The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Mandatory Detention Areas",
+      "url": "https://210maps.com/datasets/mandatory-detention-areas.html",
+      "description": "This is a geographical polygon dataset depicting the polygon boundaries of all mandatory detention areas within the City of San Antonio, and Bexar County, Texas."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Mandatory Low Impact Development (LID) Areas",
+      "url": "https://210maps.com/datasets/mandatory-lid-areas.html",
+      "description": "As per UDC Section 35-673, Low Impact Development (LID) is required for properties that are within River Improvement Overlay (RIO) Districts 1, 2, 4, 5, 6 or 7 and are directly ad…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Stormwater Manholes",
+      "url": "https://210maps.com/datasets/manholes.html",
+      "description": "Manholes."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Neighborhood Improvement Bond Areas",
+      "url": "https://210maps.com/datasets/neighborhood-improvement-bond-areas.html",
+      "description": "On May 6, 2017, voters approved Proposition 6 for the City’s 2017-2022 Bond Program, authorizing the city to issue bonds in the amount of $20 million to acquire real property with…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Stormwater Outfalls",
+      "url": "https://210maps.com/datasets/outfalls.html",
+      "description": "Outfalls."
+    },
+    {
+      "@type": "Dataset",
+      "name": "City Park Boundaries",
+      "url": "https://210maps.com/datasets/park-boundaries.html",
+      "description": "Park Boundaries including City of San Antonio, Bexar County, State of Texas, San Antonio River Authority, and National Parks."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Park Trailheads",
+      "url": "https://210maps.com/datasets/park-trailheads.html",
+      "description": "City of San Antonio Parks and Recreation Department Offroad trailhead and parking data for bikes and pedestrians."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Park Trails",
+      "url": "https://210maps.com/datasets/park-trails.html",
+      "description": "City of San Antonio Parks and Recreation Department/MPO Offroad trail data for bikes and pedestrians."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SmartSA Street Light Sensors — Air Quality",
+      "url": "https://210maps.com/datasets/smart-streetlights-air-quality.html",
+      "description": "The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of the three Innovation Zones: Down…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SmartSA Street Light Sensors — Flood & Water Level",
+      "url": "https://210maps.com/datasets/smart-streetlights-flood.html",
+      "description": "The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of the three Innovation Zones: Down…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SmartSA Street Light Sensors — Ambient Sound Level",
+      "url": "https://210maps.com/datasets/smart-streetlights-sound-level.html",
+      "description": "The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of the three Innovation Zones: Down…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SmartSA Street Light Sensors — Weather",
+      "url": "https://210maps.com/datasets/smart-streetlights-weather.html",
+      "description": "The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of the three Innovation Zones: Down…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SPark School Park Sites",
+      "url": "https://210maps.com/datasets/spark-sites.html",
+      "description": "This is a geographic database of SPark Sites within the City of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Stormwater Channels",
+      "url": "https://210maps.com/datasets/storm-channels.html",
+      "description": "Stormwater Channels published by GIS Data."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Stormwater Inlets",
+      "url": "https://210maps.com/datasets/storm-inlets.html",
+      "description": "This is a geographical point dataset depicting the Inlet location and infrastructure within San Antonio, Texas."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Underground Stormwater Pipes",
+      "url": "https://210maps.com/datasets/stormwater-underground.html",
+      "description": "This is a geographical polyline dataset depicting the drainage systems and infrastructure within San Antonio, Texas."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County HALT Flood Warning Sensors",
+      "url": "https://210maps.com/datasets/bexar-halt-flood-sensors.html",
+      "description": "Locations and reporting status of Bexar County's 93 High Water Alert Lifesaving Technology (HALT) automated low-water crossing flood warning sensors operated by Bexar County Publi…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Edwards Aquifer Monitoring Wells, Springs & Gauges",
+      "url": "https://210maps.com/datasets/edwards-aquifer-wells-springs.html",
+      "description": "Regional network of 198 Edwards Aquifer Authority (EAA) environmental monitoring sites — combining 67 groundwater monitoring wells (including the iconic J-17 San Antonio Pool and…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Edwards Aquifer Recharge, Contributing & Artesian Zones",
+      "url": "https://210maps.com/datasets/edwards-aquifer-zones.html",
+      "description": "Authoritative Edwards Aquifer Authority (EAA) regulatory hydrogeologic zone polygons covering the Contributing Zone, Recharge Zone, Contributing Zone within the Transition Zone, a…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "EPA EJScreen v2.32 Environmental Justice & National Walkability Index (Bexar County Block Groups)",
+      "url": "https://210maps.com/datasets/epa-bexar-ejscreen-walkability.html",
+      "description": "All 1,139 Bexar County 2020 Census block groups (FIPS 48029) from U.S."
+    },
+    {
+      "@type": "Dataset",
+      "name": "FEMA National Flood Hazard Layer (Bexar County)",
+      "url": "https://210maps.com/datasets/fema-floodplains.html",
+      "description": "Regulatory FEMA National Flood Hazard Layer (NFHL) flood hazard zone polygons for Bexar County (DFIRM_ID='48029C'), including 100-year Special Flood Hazard Areas (Zones AE, A, AO,…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Flood-Related Fatalities in Bexar County (1993–Present)",
+      "url": "https://210maps.com/datasets/flood-fatalities-bexar.html",
+      "description": "Historical geocoded record of 53 flood-related fatalities across San Antonio and Bexar County from 1993 through 2025/2026 published by City of San Antonio GIS / Public Works Storm…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Texas RRC Oil & Gas Wells, Orphan Wells & Injection Wells (Bexar County)",
+      "url": "https://210maps.com/datasets/rrc-bexar-oil-gas-wells.html",
+      "description": "All 12,248 Railroad Commission of Texas (RRC) mapped oil and gas well surface locations in Bexar County (API LIKE '029%'), enriched with official RRC Orphan Well (57 wells) and In…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Texas RRC Regulated Oil & Gas Pipelines (Bexar County)",
+      "url": "https://210maps.com/datasets/rrc-bexar-pipelines.html",
+      "description": "354 Railroad Commission of Texas (RRC) regulated transmission and gathering pipeline segments intersecting Bexar County (665.1 total mapped miles), carrying natural gas, refined l…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SARA Creeks & Rivers (San Antonio River Basin)",
+      "url": "https://210maps.com/datasets/sara-creeks-rivers.html",
+      "description": "236 named creeks, rivers, and tributary hydrography reaches across the San Antonio River Basin published by the San Antonio River Authority (SARA), derived from the USGS National…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SARA Watershed Master Plan Flood Damage Centers (Bexar County)",
+      "url": "https://210maps.com/datasets/sara-flood-damage-centers.html",
+      "description": "89 prioritized Flood Damage Center polygons across Bexar County identified by the San Antonio River Authority (SARA) Watershed Master Plan (WMP), documenting flooding sources, wat…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SARA LOMR & LOMC Floodplain Map Revisions (Bexar County)",
+      "url": "https://210maps.com/datasets/sara-lomr-flood-revisions.html",
+      "description": "470 FEMA Letters of Map Revision (LOMR) and Letters of Map Change (LOMC) polygons in Bexar County tracked by the San Antonio River Authority (SARA), spanning effective years 2010–…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SARA River Parks, Paddling Trails & Mission Reach Access (Bexar County)",
+      "url": "https://210maps.com/datasets/sara-river-parks-paddling.html",
+      "description": "Unified San Antonio River Authority (SARA) river recreation dataset for Bexar County combining 9 river park polygons, 8 official paddling trail segments from SARA's enterprise GIS…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "SARA Water Quality Monitoring Stations & Live River Telemetry (Bexar County)",
+      "url": "https://210maps.com/datasets/sara-water-quality-stations.html",
+      "description": "All 157 San Antonio River Authority (SARA) surface water quality monitoring stations in Bexar County from WQviewer_Stations_PROD, enriched with live E."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SARA Major Watersheds (San Antonio River Basin)",
+      "url": "https://210maps.com/datasets/sara-watersheds.html",
+      "description": "Boundaries of the 6 major San Antonio River Authority (SARA) watershed master-planning basins — Upper San Antonio, Lower San Antonio, Salado, Leon, Medina, and Cibolo — derived fr…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Structures in the Floodplain (Bexar County)",
+      "url": "https://210maps.com/datasets/structures-in-floodplain.html",
+      "description": "Point inventory of 9,508 residential, commercial, rural, and public structures mapped inside regulatory floodplains across San Antonio and Bexar County, published by the City of S…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) & Leaking Petroleum Storage Tanks (Bexar County)",
+      "url": "https://210maps.com/datasets/tceq-remediation-lpst.html",
+      "description": "Unified Bexar County environmental remediation register combining 1,843 TCEQ Leaking Petroleum Storage Tank (LPST) cases (32 open without closure date) from hedz-nn4q and 2,373 TC…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "TPWD Ecological Regions of Texas (Gould) — Bexar County",
+      "url": "https://210maps.com/datasets/tpwd-ecoregions.html",
+      "description": "Texas Parks and Wildlife Department (TPWD) Gould Ecoregions of Texas clipped to Bexar County."
+    },
+    {
+      "@type": "Dataset",
+      "name": "TxGIO 2021 Bexar County LiDAR Bare-Earth DEM (5m)",
+      "url": "https://210maps.com/datasets/txgio-bexar-lidar-dem.html",
+      "description": "Countywide 5-meter bare-earth Digital Elevation Model (DEM) covering 100% of Bexar County, Texas, mosaicked from 98 TxGIO StratMap 2021 2-foot airborne LiDAR DEM quarter-quads (co…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "TxGIO / USDA NAIP 2024 Aerial Imagery Mosaic (Bexar County)",
+      "url": "https://210maps.com/datasets/txgio-bexar-naip-2024.html",
+      "description": "Countywide 2024 true-color aerial orthoimagery mosaic covering 100% of Bexar County, Texas, built from 101 USDA Farm Service Agency (FSA) National Agriculture Imagery Program (NAI…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Watershed Boundaries (USGS WBD HUC12)",
+      "url": "https://210maps.com/datasets/txgio-wbd-watersheds.html",
+      "description": "USGS National Watershed Boundary Dataset (WBD) HUC12 subwatersheds distributed by TxGIO (2024 release) and clipped cleanly to Bexar County (46 subwatersheds spanning 5 HUC8 river…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "USACE National Inventory of Dams (Bexar County)",
+      "url": "https://210maps.com/datasets/usace-bexar-dams.html",
+      "description": "All 68 dams in Bexar County from the U.S."
+    },
+    {
+      "@type": "Dataset",
+      "name": "USDA NASS Cropland Data Layer 2024 (Bexar County)",
+      "url": "https://210maps.com/datasets/usda-cropland-2024.html",
+      "description": "Annual 30-meter crop-specific and land-cover classification raster covering Bexar County, Texas (FIPS 48029) for the 2024 growing season, produced by the USDA National Agricultura…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "USDA NRCS SSURGO Soil Survey (Bexar County TX029)",
+      "url": "https://210maps.com/datasets/usda-ssurgo-soils.html",
+      "description": "Complete countywide USDA Natural Resources Conservation Service (NRCS) Soil Survey Geographic (SSURGO) dataset for Bexar County (TX029): 6,090 soil map-unit polygons across 78 soi…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "USFWS Endangered Species Final Critical Habitat (Bexar County)",
+      "url": "https://210maps.com/datasets/usfws-bexar-critical-habitat.html",
+      "description": "All 9 U.S."
+    },
+    {
+      "@type": "Dataset",
+      "name": "USFWS National Wetlands Inventory (Bexar County)",
+      "url": "https://210maps.com/datasets/usfws-bexar-wetlands.html",
+      "description": "Complete U.S."
+    },
+    {
+      "@type": "Dataset",
+      "name": "USGS Geologic Atlas (1:250K), Balcones Fault Zone & Carbonate Karst (Bexar County)",
+      "url": "https://210maps.com/datasets/usgs-bexar-geology-karst.html",
+      "description": "Unified Bexar County bedrock geology, structural fault, and karst dataset combining 473 USGS/BEG Geologic Atlas of Texas (1:250,000) rock unit polygons enriched with full tblRockU…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "AAMPO Fatal & Serious Injury (KA) Crashes (2019–2024)",
+      "url": "https://210maps.com/datasets/aampo-severe-crashes.html",
+      "description": "Geocoded fatal (K) and suspected serious injury (A) motor-vehicle, pedestrian, and bicyclist crashes across the Alamo Area Metropolitan Planning Organization (AAMPO) region from 2…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Sheriff's Office (BCSO) Incidents — Rolling 30 Days",
+      "url": "https://210maps.com/datasets/bcso-incidents-30d.html",
+      "description": "Rolling 30-day geocoded law enforcement incident locations reported by the Bexar County Sheriff's Office (maps.bexar.org/.../BCSO/Incidents/MapServer/0), covering unincorporated B…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Sheriff's Office (BCSO) Patrol Districts & Sections",
+      "url": "https://210maps.com/datasets/bcso-patrol-districts.html",
+      "description": "Authoritative Bexar County Sheriff's Office (BCSO) operational patrol response districts (22 polygons) enriched with parent BCSO patrol sector metadata (ALPHA, BRAVO, CHARLIE, DEL…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Northeast Bexar Suburban Child Safety Zones (Schertz & Universal City)",
+      "url": "https://210maps.com/datasets/bexar-child-safety-zones.html",
+      "description": "Unified, source-tagged polygon catalog of municipal Child Safety Zone anchor sites across northeast Bexar County suburbs, combining the City of Schertz (New_Child_Safety_Zones_WFL…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County ESD & Suburban Municipal Fire Stations",
+      "url": "https://210maps.com/datasets/bexar-esd-fire-stations.html",
+      "description": "Point locations for 56 Emergency Services District (ESD) and suburban municipal fire stations serving unincorporated Bexar County and suburban enclave cities outside the San Anton…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Municipal & Unincorporated Crime Rates (2025)",
+      "url": "https://210maps.com/datasets/bexar-municipal-crime-rates-2025.html",
+      "description": "Interactive spatial choropleth joining 2025 Texas DPS 'Crime in Texas' agency-level Index Crime counts, crime rates per 100,000 residents, clearances, clearance percentages, arres…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "FBI Reported Hate Crime Incidents — Bexar County Agencies (1991–2025)",
+      "url": "https://210maps.com/datasets/fbi-bexar-hate-crimes.html",
+      "description": "Incident-level bias-motivated crime records from the FBI Crime Data Explorer Hate Crime Statistics bulk release (hate_crime.zip, 1991–2025), filtered to all 42 verified Bexar Coun…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "FBI LEOKA Law Enforcement Officers Assaulted — Bexar County Agencies (1995–2025)",
+      "url": "https://210maps.com/datasets/fbi-bexar-leoka.html",
+      "description": "Annual agency-by-activity counts of law enforcement officers assaulted in the line of duty from the FBI Crime Data Explorer Law Enforcement Officers Killed and Assaulted (LEOKA, L…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "FBI Law Enforcement Employees & Police Staffing — Bexar County Agencies (1960–2025)",
+      "url": "https://210maps.com/datasets/fbi-bexar-police-staffing.html",
+      "description": "66-year annual panel (1960–2025) of sworn police officers, civilian personnel, total law enforcement employees, agency-served population, and officers per 1,000 residents from the…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "FBI NIBRS Arrestee Records — All 42 Bexar County Agencies (2018–2025)",
+      "url": "https://210maps.com/datasets/fbi-nibrs-bexar-arrests.html",
+      "description": "Incident-linked FBI NIBRS Group A and Group B arrestee records from annual Texas statewide extracts (2018–2025), filtered to all 42 verified Bexar County and Bexar-straddling law…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "FBI NIBRS Reported Crime Incidents & Offenses — All 42 Bexar County Agencies (2018–2025)",
+      "url": "https://210maps.com/datasets/fbi-nibrs-bexar-incidents.html",
+      "description": "Incident- and offense-level FBI National Incident-Based Reporting System (NIBRS) records from annual Texas statewide extracts (2018–2025), filtered to all 42 verified Bexar County…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio Fire Stations",
+      "url": "https://210maps.com/datasets/fire-stations.html",
+      "description": "Locations of San Antonio Fire Department (SAFD) fire stations across San Antonio, published on CoSA ArcGIS Online."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Good Neighbor Engagement Events",
+      "url": "https://210maps.com/datasets/good-neighbor-engagement-events.html",
+      "description": "This data set contains community input about top public safety of concerns in their neighborhood."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Public Safety Facilities",
+      "url": "https://210maps.com/datasets/public-safety-facilities.html",
+      "description": "This Dataset depicts the location of the San Antonio Fire Department stations and the San Antonio Police Department substations Public Safety Facilities."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAFD Response Areas",
+      "url": "https://210maps.com/datasets/safd-areas.html",
+      "description": "There are 8 SAFD Battalion Chief Adminstrative Areas."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAFD Areas of Responsibility",
+      "url": "https://210maps.com/datasets/safd-areas-of-responsibility.html",
+      "description": "This is a polygon dataset depicting the boundaries of the fire stations and there administrative areas.for the San Antonio Fire Department."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAFD Arson Investigations",
+      "url": "https://210maps.com/datasets/safd-arson-investigations.html",
+      "description": "Fire arson report data."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAFD Battalion Areas of Responsibility",
+      "url": "https://210maps.com/datasets/safd-battalion-aor.html",
+      "description": "The administrative boundaries are the product of a Dissolve on the SAFDAreasOfResponsibility Feature Class using the Battalion attribute."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAFD Calls for Service",
+      "url": "https://210maps.com/datasets/safd-calls-for-service.html",
+      "description": "Fire calls for service within SAFD jurisdiction."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAFD Fire Inspections",
+      "url": "https://210maps.com/datasets/safd-inspections.html",
+      "description": "Fire inspection report data."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAPD Arrests",
+      "url": "https://210maps.com/datasets/sapd-arrests.html",
+      "description": "Police arrest reports data."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAPD Bike Patrol Districts",
+      "url": "https://210maps.com/datasets/sapd-bike-patrol-districts.html",
+      "description": "The SAPD Bike Patrol Areas are not used as beats, districts, etc, but rather as areas to help break apart their service area."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAPD Calls for Service",
+      "url": "https://210maps.com/datasets/sapd-calls-for-service.html",
+      "description": "Police calls for service within SAPD jurisdiction."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAPD Calls for Service — Rolling 7-Day Geocoded Points",
+      "url": "https://210maps.com/datasets/sapd-calls-recent-7d.html",
+      "description": "Rolling 7-day snapshot of geocoded San Antonio Police Department (SAPD) calls for service from CoSA's public ArcGIS Online FeatureServer (CFS_SAPD_7Days)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAPD Patrol Districts",
+      "url": "https://210maps.com/datasets/sapd-districts.html",
+      "description": "This is a polygon dataset depicting the polygon boundaries of the patrol districts for the San Antonio Police Department."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAPD Reported Offenses",
+      "url": "https://210maps.com/datasets/sapd-offenses.html",
+      "description": "Police offense reports data."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAPD SAFFE Zones",
+      "url": "https://210maps.com/datasets/sapd-saffe-zones.html",
+      "description": "The central core of SAPD's Community Policing activities is the SAFFE (San Antonio Fear Free Environment) Unit."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SAPD Service Areas",
+      "url": "https://210maps.com/datasets/sapd-service-areas.html",
+      "description": "This is a polygon dataset depicting the polygon boundaries of the six substations for the San Antonio Police Department."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Schertz Police Department Patrol Beats & Regional Response Areas",
+      "url": "https://210maps.com/datasets/schertz-pd-beats.html",
+      "description": "Authoritative Computer-Aided Dispatch (CAD) police patrol beats and regional mutual-aid response polygons published by the City of Schertz GIS (PD_ResponseAreas_Schertz)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "TCOLE Annual Traffic Stops & Racial Profiling Reports (Bexar County, 2011–2025)",
+      "url": "https://210maps.com/datasets/tcole-bexar-traffic-stops.html",
+      "description": "Fifteen-year longitudinal panel (2011–2025) of Texas Commission on Law Enforcement (TCOLE) Annual Racial Profiling & Motor Vehicle Stop Reports covering all Bexar County and Bexar…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Texas DPS CCH Bexar County Arrests & Convictions by Penal Code Statute (2023–2025)",
+      "url": "https://210maps.com/datasets/tx-dps-bexar-cch-statutes.html",
+      "description": "Unified Bexar County table of Texas Department of Public Safety Computerized Criminal History (CCH) annual arrest and conviction counts broken down by exact Texas statutory code,…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Texas DPS Crime in Texas by Agency (Bexar County, 2019–2025)",
+      "url": "https://210maps.com/datasets/tx-dps-bexar-crime-by-agency.html",
+      "description": "Seven-year annual panel (2019–2025) of Texas Department of Public Safety (DPS) 'Crime in Texas' Crime by Jurisdiction statistics covering all Bexar County law enforcement agencies…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Texas OAG Custodial Deaths Report (Bexar County, 2005–2025)",
+      "url": "https://210maps.com/datasets/tx-oag-bexar-custodial-deaths.html",
+      "description": "Deduplicated statutory Texas Office of the Attorney General (OAG) Custodial Death Reports (Tex."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024)",
+      "url": "https://210maps.com/datasets/tx-oag-bexar-officer-shootings.html",
+      "description": "Geocoded Bexar County peace officer-involved shooting (OIS) incidents from September 2015 through July 2024 compiled from statutory Texas Office of the Attorney General reports (T…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Texas OCA Bexar County Criminal Court Caseloads (2018–2026)",
+      "url": "https://210maps.com/datasets/tx-oca-bexar-criminal-caseloads.html",
+      "description": "Nine-year time series (2018–2026) of Bexar County District (felony) and County (misdemeanor) criminal court dockets published by the Texas Office of Court Administration (OCA) on…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio Address Points",
+      "url": "https://210maps.com/datasets/addresses.html",
+      "description": "This is a graphical point dataset depicting Addresses of San Antonio, Texas."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Board of Adjustment Cases",
+      "url": "https://210maps.com/datasets/board-of-adjustments.html",
+      "description": "The Board of Adjustment (BOA) holds quasi-judicial public hearings to determine requests made by property owners in the City of San Antonio for special exceptions, variances and a…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Building Permit Applications Submitted",
+      "url": "https://210maps.com/datasets/building-permit-applications.html",
+      "description": "The City requires permits for commercial and residential development, such as new single-family homes, commercial construction, remodels, additions and related activity like trade…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Building Permits Issued",
+      "url": "https://210maps.com/datasets/building-permits.html",
+      "description": "The City requires permits for commercial and residential development, such as new single-family homes, commercial construction, remodels, additions and related activity like trade…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Animal Care Services Daily Shelter Intake",
+      "url": "https://210maps.com/datasets/daily-shelter-intake.html",
+      "description": "Performance Measures show the most recent data on critical metrics relevant to services and operations at the City of San Antonio."
+    },
+    {
+      "@type": "Dataset",
+      "name": "TX HHSC Licensed Childcare Facilities (Bexar County)",
+      "url": "https://210maps.com/datasets/hhsc-bexar-childcare.html",
+      "description": "Active licensed childcare centers, child-care homes, and residential care operations in Bexar County, Texas from the Texas Health and Human Services Commission (HHSC) Child Care R…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio Public Libraries",
+      "url": "https://210maps.com/datasets/libraries.html",
+      "description": "This is a graphical point dataset depicting the location of the branch libraries of San Antonio, Texas."
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio Public Library Branches with Amenities",
+      "url": "https://210maps.com/datasets/library-branches.html",
+      "description": "San Antonio Public Library (SAPL) branch locations (31 branches) from CoSA ArcGIS Online."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Preliminary Plan Review Meetings",
+      "url": "https://210maps.com/datasets/preliminary-plan-reviews.html",
+      "description": "Preliminary Development Plan Review (PDPR) and Preliminary Plan Review (PPR) meetings offer opportunities for the owner and/or owner’s agent(s) to meet with Development Services s…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "311 Service Calls",
+      "url": "https://210maps.com/datasets/service-calls-311.html",
+      "description": "311 Customer Service connects citizens with specially-trained customer service representatives ready to assist and facilitate City services including animals, potholes, solid wast…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "TEA Bexar County A–F School Accountability Ratings (SY 2024–2025)",
+      "url": "https://210maps.com/datasets/tea-bexar-school-ratings.html",
+      "description": "Texas Education Agency (TEA) SY 2024–2025 A–F campus accountability ratings and domain scores for all 520 rated public and open-enrollment charter school campuses physically locat…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Texas Education Agency Public & Charter Schools (Bexar County)",
+      "url": "https://210maps.com/datasets/tea-public-schools.html",
+      "description": "Geocoded public and charter school campuses in Bexar County published by the Texas Education Agency (TEA) for the 2023–2024 school year."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Tree Variance Requests",
+      "url": "https://210maps.com/datasets/tree-variance-requests.html",
+      "description": "Variances are not waivers or exceptions."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Access to Capital by Census Tract",
+      "url": "https://210maps.com/datasets/access-to-capital.html",
+      "description": "Federal small business lending amounts by census tract."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Businesses by ZIP Code",
+      "url": "https://210maps.com/datasets/business-by-zip-code.html",
+      "description": "Number of business establishments by zip code."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Businesses by Industry",
+      "url": "https://210maps.com/datasets/businesses-by-industry.html",
+      "description": "Payrolled business locations in San Antonio and its peer cities."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Small Business Capital Data by Census Tract",
+      "url": "https://210maps.com/datasets/capital-data.html",
+      "description": "San Antonio small business loans from 2011 to 2020."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County Census Tracts — Equity Variables",
+      "url": "https://210maps.com/datasets/census-tracts-equity-variables.html",
+      "description": "Bexar County Census Tracts enriched with City of San Antonio Equity Atlas demographic and socioeconomic indicators."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Economic Development Incentive Metrics",
+      "url": "https://210maps.com/datasets/economic-development-incentive-metrics.html",
+      "description": "Economic Development Department active agreements and funds of active incentive agreements."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Economic Development Incentives and Chapter 380 Programs",
+      "url": "https://210maps.com/datasets/economic-development-incentives.html",
+      "description": "Active Incentive Agreements | Economic Development Department."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Economic Development Performance Metrics and Outcomes",
+      "url": "https://210maps.com/datasets/economic-performance-metrics.html",
+      "description": "EDD performance metrics outcomes."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Educational Attainment Levels",
+      "url": "https://210maps.com/datasets/education-levels.html",
+      "description": "Education level data for San Antonio, US, Texas and peer cities."
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio Employment Data",
+      "url": "https://210maps.com/datasets/employment-data.html",
+      "description": "Payrolled business locations in San Antonio and its peer cities."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Firm Ownership Demographics",
+      "url": "https://210maps.com/datasets/firm-ownership.html",
+      "description": "Business ownership demographics for San Antonio and peer cities."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Gross Domestic Product — San Antonio and Peer Cities",
+      "url": "https://210maps.com/datasets/gdp-satx-and-peers.html",
+      "description": "San Antonio and peer city Gross Regional/Domestic Product and percent change."
+    },
+    {
+      "@type": "Dataset",
+      "name": "College Graduates — San Antonio and Peer Cities",
+      "url": "https://210maps.com/datasets/graduates-satx-and-peers.html",
+      "description": "San Antonio and peer city program graduates."
+    },
+    {
+      "@type": "Dataset",
+      "name": "HUD CHAS Housing Cost Burden by Census Tract (Bexar County)",
+      "url": "https://210maps.com/datasets/hud-chas-housing-burden.html",
+      "description": "HUD Comprehensive Housing Affordability Strategy (CHAS) 5-year ACS custom tabulations across all 375 Bexar County Census tracts."
+    },
+    {
+      "@type": "Dataset",
+      "name": "HUD Small Area Fair Market Rents by ZIP (Bexar County)",
+      "url": "https://210maps.com/datasets/hud-fair-market-rents.html",
+      "description": "HUD Small Area Fair Market Rents (SAFMRs) and 90%/110% Housing Choice Voucher payment standard bands by ZIP Code Tabulation Area (ZCTA) for Bexar County, Texas (all 61 782xx ZIPs…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "HUD Qualified Opportunity Zones (Bexar County)",
+      "url": "https://210maps.com/datasets/hud-opportunity-zones.html",
+      "description": "Official federal Qualified Opportunity Zone (QOZ) census tract boundaries designated in Bexar County, Texas under the 2017 Tax Cuts and Jobs Act (24 tracts), enriched with HUD Opp…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Inclusive Growth Area",
+      "url": "https://210maps.com/datasets/inclusive-growth-area.html",
+      "description": "Chapter 312 of the Texas Tax Code authorizes local governments to abate up to 100% of ad valorem property taxes on the value of new property improvements for up to 10 years, inclu…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Inclusive Growth Area Tiers",
+      "url": "https://210maps.com/datasets/inclusive-growth-area-tiers.html",
+      "description": "Tier I: Zip code tabulation areas within the IGA that exhibit 20% or greater percentage of population in poverty, all census tracts established as Opportunity Zones by the Investm…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Household Income and Computer Access",
+      "url": "https://210maps.com/datasets/income-computer-access.html",
+      "description": "San Antonio and peer city income, poverty, and computer access data."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Median Household Income",
+      "url": "https://210maps.com/datasets/median-income.html",
+      "description": "Median household income of San Antonio, Texas, US, and peer cities."
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio Occupation Data",
+      "url": "https://210maps.com/datasets/occupation-data.html",
+      "description": "Employment, hourly earnings, employment concentration in industry sectors by occupation."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Federal Opportunity Zones",
+      "url": "https://210maps.com/datasets/opportunity-zones.html",
+      "description": "OpportunityZone."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Peer City Industry Comparison",
+      "url": "https://210maps.com/datasets/peer-city-industry-data.html",
+      "description": "Payrolled businesses, employment concentration, jobs, percent change, competitive effect, GDP per strategic industry cluster and city."
+    },
+    {
+      "@type": "Dataset",
+      "name": "San Antonio Industry Clusters",
+      "url": "https://210maps.com/datasets/satx-industry-clusters.html",
+      "description": "Jobs, employment percentage change, average earnings, and GDP for San Antonio strategic industry clusters."
+    },
+    {
+      "@type": "Dataset",
+      "name": "SBEDA Annual Report",
+      "url": "https://210maps.com/datasets/sbeda-annual-report.html",
+      "description": "“Small Business Economic Development Advocacy (SBEDA) provides access to City contracts by promoting the participation of eligible local small, minority, and woman-owned businesse…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Tax Increment Reinvestment Zones (TIRZ)",
+      "url": "https://210maps.com/datasets/tax-increment-reinvestment-zones.html",
+      "description": "This is a graphical polygon dataset of the Tax Improvement Reinvestment Zone (TIRZ) which is a geographic area of the zone covers approximately 5.53 square miles or 3,540 acres wh…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "Texas Comptroller Mixed Beverage Gross Receipts (Bexar County)",
+      "url": "https://210maps.com/datasets/tx-bexar-mixed-beverage-sales.html",
+      "description": "Monthly Mixed Beverage Gross Receipts tax filings for every permitted bar, restaurant, hotel, venue, and club in Bexar County, Texas (San Antonio plus all suburban Bexar municipal…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "USDA Food Access Research Atlas (Bexar County Census Tracts)",
+      "url": "https://210maps.com/datasets/usda-food-access.html",
+      "description": "USDA Economic Research Service (ERS) Food Access Research Atlas — 2025 SNAP-Authorized Retailer Access Map (SRAM) spatially joined to all 375 Bexar County 2020 U.S."
+    },
+    {
+      "@type": "Dataset",
+      "name": "USDA SNAP-Authorized Retailers & Farmers Markets (Bexar County)",
+      "url": "https://210maps.com/datasets/usda-snap-farmers-markets.html",
+      "description": "Unified Bexar County food-access point layer combining active USDA Food and Nutrition Service (FNS) SNAP-authorized retail locations (supermarkets, grocery stores, superstores, co…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "CDC PLACES Chronic Disease & Health Indicators by Tract (Bexar County, 2025)",
+      "url": "https://210maps.com/datasets/cdc-places-bexar.html",
+      "description": "CDC PLACES 2025 Release small-area model-based health estimates joined to all 375 Bexar County Census tracts (US Census TIGERweb)."
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Cases and Deaths by Age Group",
+      "url": "https://210maps.com/datasets/covid-19-age-groups-tracker.html",
+      "description": "TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON CoVID-19 Cases and Deaths reported weekly grouped by Age."
+    },
+    {
+      "@type": "Dataset",
+      "name": "Bexar County COVID-19 Cases by ZIP Code",
+      "url": "https://210maps.com/datasets/covid-19-cases-by-zip-code.html",
+      "description": "BexarCountyZipCodes_EnrichClip."
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Daily Surveillance Data",
+      "url": "https://210maps.com/datasets/covid-19-daily-surveillance.html",
+      "description": "This is the daily information that are used in the public CoVID-19 Surveillance, Trends, and Progress and Warnings Dashboards."
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Deaths by ZIP Code",
+      "url": "https://210maps.com/datasets/covid-19-deaths-by-zip-code.html",
+      "description": "BexarCountyZipCodes_EnrichClip."
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Deaths by ZIP Code (Counts Under 5)",
+      "url": "https://210maps.com/datasets/covid-19-deaths-by-zip-code-under-5.html",
+      "description": "BexarCountyZipCodes_EnrichClip."
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Event Timeline",
+      "url": "https://210maps.com/datasets/covid-19-event-dates.html",
+      "description": "TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON Formerly Onset Dates; this is a dataset that is updated weekly that contains two statistics: Event date and Event date 7-da…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Public Event Timeline",
+      "url": "https://210maps.com/datasets/covid-19-event-dates-public.html",
+      "description": "TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON Formerly Onset Dates; this is a dataset that is updated weekly that contains two statistics: Event date and Event date 7-da…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Cases and Deaths by Race and Ethnicity",
+      "url": "https://210maps.com/datasets/covid-19-race-ethnicity-tracker.html",
+      "description": "TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON CoVID-19 Cases and Deaths reported weekly grouped by Race/Ethnicity."
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Vaccinations by ZIP Code",
+      "url": "https://210maps.com/datasets/covid-19-vaccinations-by-zip-code.html",
+      "description": "BexarCountyZipCodes_EnrichClip."
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 County Vaccination Statistics",
+      "url": "https://210maps.com/datasets/covid-19-vaccinations-county-stats.html",
+      "description": "This table contains the data of individuals that have been vaccinated in Bexar County by age group, gender, race/ethnicity, and is updated weekly by the San Antonio Metropolitan H…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 County Vaccination Time Series",
+      "url": "https://210maps.com/datasets/covid-19-vaccinations-county-stats-share.html",
+      "description": "This table contains the data of individuals that have been vaccinated in Bexar County by age group, gender, race/ethnicity, and is updated weekly by the San Antonio Metropolitan H…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 County Vaccination Summary",
+      "url": "https://210maps.com/datasets/covid-19-vaccinations-county-summary.html",
+      "description": "{{description}}."
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Weekly Vaccination Totals",
+      "url": "https://210maps.com/datasets/covid-19-vaccinations-weekly-totals.html",
+      "description": "This table contains the number of individuals vaccinated against COVID-19 with at least one dose and the number fully vaccinated and is updated on a weekly basis by the San Antoni…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Weekly Summary Data",
+      "url": "https://210maps.com/datasets/covid-19-weekly-data.html",
+      "description": "TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON This is the weekly information that is used in the public CoVID-19 Surveillance, Trends, and Progress and Warnings Dashboar…"
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Weekly Lab Testing Data",
+      "url": "https://210maps.com/datasets/covid-19-weekly-lab-testing.html",
+      "description": "TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON Weekly COVID-19 lab testing of San Antonio residents."
+    },
+    {
+      "@type": "Dataset",
+      "name": "COVID-19 Weekly Surveillance Data",
+      "url": "https://210maps.com/datasets/covid-19-weekly-surveillance.html",
+      "description": "TO DOWNLOAD THE DATASET, CLICK ON THE \"Download\" BUTTON This is the weekly information that is used in the public CoVID-19 Surveillance and Progress and Warnings Dashboards."
+    }
+  ]
+}
+  </script>
+</head>
+<body>
+<div class="utility-bar"><div class="utility-inner">Public GIS &amp; property records &middot; San Antonio &amp; Bexar County, Texas &middot; Free open data</div></div>
+<header class="top-bar">
+  <div class="top-inner">
+    <a class="brand" href="https://210maps.com/">
+      <img src="https://210maps.com/logo.png" alt="" width="26" height="26">
+      <span>210maps</span>
+    </a>
+    <nav class="nav-links" aria-label="Site navigation">
+      <a href="https://210maps.com/">Interactive Browser</a>
+      <a href="https://210maps.com/questions/">50 Questions</a>
+      <a href="https://210maps.com/datasets/">All Datasets</a>
+      <a href="https://210maps.com/places/">Places</a>
+      <a href="https://210maps.com/llms.txt">llms.txt</a>
+      <a href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h1>San Antonio &amp; Bexar County Open Data Directory</h1>
+    <p class="lead">Browse all 237 public maps and datasets (23,902,800 records) mirrored from City of San Antonio, Bexar County, Texas state, and federal public portals. Each page includes a direct Parquet download, DuckDB SQL query, and a link to the interactive map on <a href="https://210maps.com/" style="color:var(--clay-dark);font-weight:600;">210maps.com</a>.</p>
+    <div class="actions" style="margin-top:0.75rem;">
+      <a class="btn-primary" href="https://210maps.com/">Open Interactive Map &amp; Address Lookup &rarr;</a>
+      <a class="btn-secondary" href="https://210maps.com/llms.txt">llms.txt</a>
+      <a class="btn-secondary" href="https://210maps.com/llms-full.txt">llms-full.txt</a>
+    </div>
+    <div class="actions" style="margin-top:1rem;">
+      <a class="btn-secondary" style="padding:0.42rem 0.8rem;font-size:0.84rem;" href="#boundaries">Boundaries &amp; Governance (28)</a>
+      <a class="btn-secondary" style="padding:0.42rem 0.8rem;font-size:0.84rem;" href="#zoning-land-use">Zoning &amp; Land Use (31)</a>
+      <a class="btn-secondary" style="padding:0.42rem 0.8rem;font-size:0.84rem;" href="#transportation">Transportation &amp; Mobility (24)</a>
+      <a class="btn-secondary" style="padding:0.42rem 0.8rem;font-size:0.84rem;" href="#infrastructure-utilities">Infrastructure, Parks &amp; Sensors (34)</a>
+      <a class="btn-secondary" style="padding:0.42rem 0.8rem;font-size:0.84rem;" href="#environment-agriculture">Environment, Water &amp; Agriculture (26)</a>
+      <a class="btn-secondary" style="padding:0.42rem 0.8rem;font-size:0.84rem;" href="#public-safety">Public Safety (35)</a>
+      <a class="btn-secondary" style="padding:0.42rem 0.8rem;font-size:0.84rem;" href="#city-services-permits">City Services &amp; Permits (13)</a>
+      <a class="btn-secondary" style="padding:0.42rem 0.8rem;font-size:0.84rem;" href="#economy-demographics">Economy &amp; Demographics (29)</a>
+      <a class="btn-secondary" style="padding:0.42rem 0.8rem;font-size:0.84rem;" href="#public-health">Public Health (17)</a>
+    </div>
+  </div>
+
+  <section class="card" id="boundaries" aria-labelledby="h-boundaries">
+    <h2 id="h-boundaries" style="margin-top:0;">Boundaries &amp; Governance (28)</h2>
+    <p class="lead" style="font-size:0.94rem;margin-bottom:0.85rem;">Municipal limits, City Council districts, Bexar County boundaries, school districts, annexation history, and neighborhood boundaries for San Antonio, Texas.</p>
+    <ul class="list">
+      <li><a href="https://210maps.com/datasets/annexation-ordinances.html">
+        <span class="item-title">Annexation Ordinances</span>
+        <span class="item-meta">801 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting the polygon Annexation Ordinances in the City of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-constable-precincts.html">
+        <span class="item-title">Bexar County Constable Precincts &amp; Office Locations</span>
+        <span class="item-meta">4 records &middot; Interactive map</span>
+        <span class="item-desc">Official jurisdictional boundary polygons for Bexar County&#39;s four Constable Precincts (Precinct 1 through Precinct 4), enriched with each precinct&#39;s…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-county-boundary.html">
+        <span class="item-title">Bexar County Boundary</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">Bexar.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-county-commissioner-precincts.html">
+        <span class="item-title">Bexar County Commissioner Precincts</span>
+        <span class="item-meta">4 records &middot; Interactive map</span>
+        <span class="item-desc">Bexar_County_Commissioner_Precincts.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-county-school-districts.html">
+        <span class="item-title">Bexar County School Districts</span>
+        <span class="item-meta">20 records &middot; Interactive map</span>
+        <span class="item-desc">Bexar County School Districts.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-elections-2024.html">
+        <span class="item-title">Bexar County 2024 Presidential Election Results by Precinct</span>
+        <span class="item-meta">776 records &middot; Interactive map</span>
+        <span class="item-desc">Official precinct-level November 2024 U.S.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-emergency-service-districts.html">
+        <span class="item-title">Bexar County Emergency Services Districts (ESDs)</span>
+        <span class="item-meta">12 records &middot; Interactive map</span>
+        <span class="item-desc">Legal boundary polygons for Bexar County&#39;s 12 Emergency Services Districts (ESDs), which provide fire protection and emergency medical services acros…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-gazetteer.html">
+        <span class="item-title">San Antonio &amp; Bexar County Cloud-Native Gazetteer &amp; Address Index</span>
+        <span class="item-meta">997,118 records &middot; Data table</span>
+        <span class="item-desc">STAC Gazetteer v1.0.0 searchable index of San Antonio and Bexar County street addresses, street names, subdivisions, neighborhoods, council districts…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-green-book-sites.html">
+        <span class="item-title">San Antonio Historic Negro Motorist Green Book Sites (1938–1966)</span>
+        <span class="item-meta">287 records &middot; Interactive map</span>
+        <span class="item-desc">Geocoded archive of 288 historical San Antonio listings from The Negro Motorist Green Book (1938–1966) published by Bexar County GIS (SA_GreenBook_ne…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-jp-precincts.html">
+        <span class="item-title">Bexar County Justice of the Peace (JP) Precincts &amp; Court Locations</span>
+        <span class="item-meta">4 records &middot; Interactive map</span>
+        <span class="item-desc">Official jurisdictional boundary polygons for Bexar County&#39;s four Justice of the Peace (JP) Precincts (Precinct 1 through Precinct 4), enriched with…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-polling-locations.html">
+        <span class="item-title">Bexar County Early Voting &amp; Election Day Polling Locations</span>
+        <span class="item-meta">360 records &middot; Interactive map</span>
+        <span class="item-desc">Unified countywide point layer combining Bexar County Early Voting locations (EL/PollingLocationsEarly) and Election Day Vote Centers (EL/PollingLoca…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-redlining-1935.html">
+        <span class="item-title">San Antonio Historic 1935 HOLC Redlining &amp; Racial Concentration Map</span>
+        <span class="item-meta">6 records &middot; Interactive map</span>
+        <span class="item-desc">Digitized 1935 Home Owners&#39; Loan Corporation (HOLC) racial concentration and redlining polygons in central, East Side, and West Side San Antonio publ…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-voter-precincts.html">
+        <span class="item-title">Bexar County Voter Precincts</span>
+        <span class="item-meta">806 records &middot; Interactive map</span>
+        <span class="item-desc">Official Bexar County election voter precinct boundaries published by Bexar County GIS and the Bexar County Elections Department.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-zip-codes.html">
+        <span class="item-title">Bexar County ZIP Code Areas</span>
+        <span class="item-meta">87 records &middot; Interactive map</span>
+        <span class="item-desc">Dedicated postal ZIP code polygon boundaries across Bexar County and the surrounding San Antonio metro area maintained by Bexar County GIS.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/city-hall.html">
+        <span class="item-title">San Antonio City Hall</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">City hall location.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/community-organizations.html">
+        <span class="item-title">Community Organizations</span>
+        <span class="item-meta">137 records &middot; Interactive map</span>
+        <span class="item-desc">This dataset shows the boundaries for community associations registered with the City of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/cosa-boundary.html">
+        <span class="item-title">City of San Antonio Boundary</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">Polygon features representing the COSA Boundary in the city of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/cosa-imagery-areas.html">
+        <span class="item-title">CoSA Aerial Imagery Coverage Areas</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting the polygon boundaries of the City of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/council-districts.html">
+        <span class="item-title">City Council Districts</span>
+        <span class="item-meta">10 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting the polygon boundaries of the ten City of San Antonio City Council Districts.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/etj-cosa.html">
+        <span class="item-title">City of San Antonio Extraterritorial Jurisdiction (ETJ)</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting the polygon boundaries of San Antonio&#39;s extraterritorial jurisdiction within Bexar County, Texas for th…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/etj-other-cities.html">
+        <span class="item-title">Other Cities Extraterritorial Jurisdiction (ETJ)</span>
+        <span class="item-meta">27 records &middot; Interactive map</span>
+        <span class="item-desc">This is a geographic database of the extraterritorial jurisdiction of the cities that are within Bexar County (San Antonio excluded)Updated previousl…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/interlocal-agreements.html">
+        <span class="item-title">Interlocal Agreements</span>
+        <span class="item-meta">7 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting the location of the City’s Interlocal agreements .</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/jbsa-military-compatibility.html">
+        <span class="item-title">Joint Base San Antonio (JBSA) Military Compatibility, Dark-Sky &amp; AICUZ Zones</span>
+        <span class="item-meta">53 records &middot; Interactive map</span>
+        <span class="item-desc">Unified, source-tagged polygon catalog of Joint Base San Antonio (JBSA) installation boundaries and military compatibility regulatory zones across Be…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/limited-annexation.html">
+        <span class="item-title">Limited Purpose Annexation Areas</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">A home-rule city with a population of more than 225,000 may annex an area for the limited puprpose of applying its planning, zoning, building, health…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/neighborhood-associations.html">
+        <span class="item-title">Neighborhood Associations</span>
+        <span class="item-meta">326 records &middot; Interactive map</span>
+        <span class="item-desc">This dataset shows all the boundaries for neighborhood and homeowner associations registered with the City of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/non-annexation-agreements.html">
+        <span class="item-title">Non-Annexation Agreements</span>
+        <span class="item-meta">125 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting Agreements authorized by Chapter 43 and 212 of the Texas Local Government Code and negotiated with prop…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/other-cities-towns.html">
+        <span class="item-title">Other Cities and Towns in Bexar County</span>
+        <span class="item-meta">40 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting the polygon boundaries of Cities within Bexar County Texas and Surrounding Counties.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/redistricted-council-districts-2022.html">
+        <span class="item-title">Redistricted City Council Districts (2022)</span>
+        <span class="item-meta">10 records &middot; Interactive map</span>
+        <span class="item-desc">City Council adopted new district boundaries that are effective for the May 2023 municipal election for City Council.</span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="card" id="zoning-land-use" aria-labelledby="h-zoning-land-use">
+    <h2 id="h-zoning-land-use" style="margin-top:0;">Zoning &amp; Land Use (31)</h2>
+    <p class="lead" style="font-size:0.94rem;margin-bottom:0.85rem;">City of San Antonio zoning districts, future land use, SA Tomorrow sub-area plans, historic preservation districts, special overlays, parcels, and subdivision plats.</p>
+    <ul class="list">
+      <li><a href="https://210maps.com/datasets/affordable-housing-pipeline.html">
+        <span class="item-title">Neighborhood &amp; Housing Services (NHSD) Affordable Housing Pipeline</span>
+        <span class="item-meta">4,532 records &middot; Interactive map</span>
+        <span class="item-desc">Geocoded affordable housing projects and strategic housing implementation pipeline tracked by the City of San Antonio Neighborhood and Housing Servic…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/airport-hazard-overlay-district.html">
+        <span class="item-title">Airport Hazard Overlay District (AHOD)</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicts a zoning overlay district that imposes height restrictions near the San Antonio International Airport, St…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/alamo-viewshed.html">
+        <span class="item-title">Alamo Viewshed Protection Area</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting the polygon boundaries of Alamo Viewshed Protection area of San Antonio, Texas.Alamo Viewshed (VP-1) Th…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-suburban-zoning.html">
+        <span class="item-title">Bexar County Suburban Municipal Zoning (6 Live Cities)</span>
+        <span class="item-meta">16,991 records &middot; Interactive map</span>
+        <span class="item-desc">Unified, source-tagged suburban municipal zoning polygon dataset harmonizing all six Bexar County suburban municipalities that publish live public Ar…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/central-business-district.html">
+        <span class="item-title">Central Business District (CBD)</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">Central Business District.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/corridor-plans.html">
+        <span class="item-title">Corridor Plans</span>
+        <span class="item-meta">12 records &middot; Interactive map</span>
+        <span class="item-desc">CorridorPlans.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/corridors.html">
+        <span class="item-title">Corridor Overlay Districts</span>
+        <span class="item-meta">20 records &middot; Interactive map</span>
+        <span class="item-desc">Corridors.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/cosa-zoning.html">
+        <span class="item-title">CoSA Zoning Districts</span>
+        <span class="item-meta">790,486 records &middot; Interactive map</span>
+        <span class="item-desc">Overview of Zoning in San Antonio San Antonio requires that all properties be platted and zoned before construction or business operations.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/downtown-district-land-use.html">
+        <span class="item-title">Downtown District Land Use</span>
+        <span class="item-meta">15 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicts concentrated downtown retail, service office and mixed uses in the existing downtown business district.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/fema-bexar-buildings.html">
+        <span class="item-title">Bexar County Building Footprints (FEMA USA Structures)</span>
+        <span class="item-meta">705,709 records &middot; Interactive map</span>
+        <span class="item-desc">Complete Bexar County building footprints (705,709 structures = 450 sq ft) extracted from the June 2025 FEMA / Oak Ridge National Laboratory (ORNL) U…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/future-land-use.html">
+        <span class="item-title">Future Land Use</span>
+        <span class="item-meta">115,544 records &middot; Interactive map</span>
+        <span class="item-desc">Future Land Use.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/historic-districts.html">
+        <span class="item-title">Historic Districts</span>
+        <span class="item-meta">32 records &middot; Interactive map</span>
+        <span class="item-desc">This is a geographic database of historical districts within the City of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/historic-landmark-sites.html">
+        <span class="item-title">Historic Landmark Sites</span>
+        <span class="item-meta">1,459 records &middot; Interactive map</span>
+        <span class="item-desc">Landmarks are resources that have been officially recognized by the City of San Antonio for their outstanding historical, cultural, architectural, or…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/historic-san-antonio-1896.html">
+        <span class="item-title">Historic San Antonio Buildings (1896 Sanborn Archive)</span>
+        <span class="item-meta">15,349 records &middot; Interactive map</span>
+        <span class="item-desc">Digitized 1896 historic San Antonio building footprints (15,349 structures) from the Bexar County GIS historical mapping archive, recording late-19th…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/hud-lihtc-housing.html">
+        <span class="item-title">HUD LIHTC Affordable Housing Properties (Bexar County)</span>
+        <span class="item-meta">160 records &middot; Interactive map</span>
+        <span class="item-desc">Geocoded Low-Income Housing Tax Credit (LIHTC) affordable housing developments in Bexar County, Texas from HUD&#39;s national LIHTC database.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/master-development-plans.html">
+        <span class="item-title">Master Development Plans (MDP)</span>
+        <span class="item-meta">918 records &middot; Interactive map</span>
+        <span class="item-desc">This is a geographic dataset of the Mater Development Plans (MDP).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/military-airport-overlay-zone.html">
+        <span class="item-title">Military Airport Overlay Zone (MAOZ)</span>
+        <span class="item-meta">6 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting MAOZ 1 and 2, Unified Development Code, page 157, section 335-334For additional informationon this prog…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/military-lighting-overlay-district.html">
+        <span class="item-title">Military Lighting Overlay District (MLOD)</span>
+        <span class="item-meta">11 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicts the new zoning district that restricts the use of outdoor lighting around military installations.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/military-protection-area.html">
+        <span class="item-title">Military Protection Area (MPA)</span>
+        <span class="item-meta">2 records &middot; Interactive map</span>
+        <span class="item-desc">Military_Protection_Area_MPA.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/mission-protection-overlay-district.html">
+        <span class="item-title">Mission Protection Overlay District (MPOD)</span>
+        <span class="item-meta">4 records &middot; Interactive map</span>
+        <span class="item-desc">Examples; 2 degree view angle, 5.5 foot observation height, Point of origin 50 - 100 feet in front of each mission door.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/neighborhood-community-perimeter-plans.html">
+        <span class="item-title">Neighborhood, Community, and Perimeter Plans</span>
+        <span class="item-meta">43 records &middot; Interactive map</span>
+        <span class="item-desc">Neighborhood, Community, Perimeter and Strategic Implementation Plan boundaries.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/neighborhood-conservation-districts.html">
+        <span class="item-title">Neighborhood Conservation Districts</span>
+        <span class="item-meta">10 records &middot; Interactive map</span>
+        <span class="item-desc">Neighborhood Conservation Districts.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/preliminary-plats.html">
+        <span class="item-title">Preliminary Plats</span>
+        <span class="item-meta">1,240 records &middot; Interactive map</span>
+        <span class="item-desc">This dataset is a polygon feature providing geographic location of Preliminary Plat.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/recorded-plats.html">
+        <span class="item-title">Recorded Plats</span>
+        <span class="item-meta">6,880 records &middot; Interactive map</span>
+        <span class="item-desc">This dataset was created January 2018 and maintained to capture the approximate location of recorded plat boundaries within City of San Antonio Munic…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/river-improvement-overlay-districts.html">
+        <span class="item-title">River Improvement Overlay Districts (RIO)</span>
+        <span class="item-meta">11 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset depicting the polygon boundaries of the Historic River Overlay Districts of San Antonio, Texas.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sa-tomorrow-subarea-plans.html">
+        <span class="item-title">SA Tomorrow Sub-Area Plans</span>
+        <span class="item-meta">30 records &middot; Interactive map</span>
+        <span class="item-desc">As stated in Chapter 17 of the SA Tomorrow Comprehensive Plan, the Comprehensive Planning Program is the city’s coordinated approach and process for…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sector-plan-land-use.html">
+        <span class="item-title">Sector Plan Land Use</span>
+        <span class="item-meta">8,503 records &middot; Interactive map</span>
+        <span class="item-desc">Future Land Use.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/txgio-bexar-parcels.html">
+        <span class="item-title">TxGIO StratMap 2026 Land Parcels — Bexar County (BCAD)</span>
+        <span class="item-meta">721,499 records &middot; Interactive map</span>
+        <span class="item-desc">Countywide 2026 property parcel boundaries for Bexar County (721,499 parcels) compiled by the Texas Geographic Information Office (TxGIO) StratMap pr…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/vacant-buildings.html">
+        <span class="item-title">Office of Historic Preservation Vacant Buildings Registry</span>
+        <span class="item-meta">965 records &middot; Interactive map</span>
+        <span class="item-desc">Public parcel registry of registered vacant buildings maintained by the City of San Antonio Office of Historic Preservation (OHP) under San Antonio&#39;s…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/vapor-case-zone.html">
+        <span class="item-title">Vapor Intrusion Case Zones</span>
+        <span class="item-meta">3 records &middot; Interactive map</span>
+        <span class="item-desc">In June 2014, City Council adopted the Vacant Building Registration Pilot Program.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/world-heritage-buffer.html">
+        <span class="item-title">World Heritage Buffer Zone</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">WorldHeritageBuffer.</span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="card" id="transportation" aria-labelledby="h-transportation">
+    <h2 id="h-transportation" style="margin-top:0;">Transportation &amp; Mobility (24)</h2>
+    <p class="lead" style="font-size:0.94rem;margin-bottom:0.85rem;">Streets, sidewalks, VIA transit routes and stops, pavement condition, bicycle facilities, traffic counts, bridges, and downtown parking.</p>
+    <ul class="list">
+      <li><a href="https://210maps.com/datasets/aampo-bike-stress.html">
+        <span class="item-title">AAMPO Regional Bicycle Level of Traffic Stress (LTS)</span>
+        <span class="item-meta">8,358 records &middot; Interactive map</span>
+        <span class="item-desc">Regional roadway network scored for Bicycle Level of Traffic Stress (LTS) across Bexar County and the Alamo Area MPO region (AAMPO_LTS).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/aampo-congestion-corridors.html">
+        <span class="item-title">AAMPO Congestion Management Process (CMP) Corridors 2025</span>
+        <span class="item-meta">157 records &middot; Interactive map</span>
+        <span class="item-desc">2025 Congestion Management Process (CMP) regional roadway corridor network published by the Alamo Area Metropolitan Planning Organization (AAMPO).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/aampo-tip-projects.html">
+        <span class="item-title">AAMPO Transportation Improvement Program (TIP 2027–2030) &amp; MTP Projects</span>
+        <span class="item-meta">221 records &middot; Interactive map</span>
+        <span class="item-desc">Planned short-range Transportation Improvement Program (TIP 2027–2030) and long-range Mobility 2050 Metropolitan Transportation Plan (MTP) roadway, t…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-county-roads.html">
+        <span class="item-title">Bexar County Unincorporated Roads</span>
+        <span class="item-meta">7,548 records &middot; Interactive map</span>
+        <span class="item-desc">County-maintained road centerlines and segments across unincorporated Bexar County published by Bexar County Public Works (PW/CountyRoads/MapServer/0…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bike-facilities.html">
+        <span class="item-title">Bicycle Facilities Network</span>
+        <span class="item-meta">3,446 records &middot; Interactive map</span>
+        <span class="item-desc">This is a geographical polyline dataset depicting the locations of projects where Bicycle Paths, Lanes, Routes, or Trails will be installed.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/cosa-sidewalks.html">
+        <span class="item-title">CoSA Sidewalks</span>
+        <span class="item-meta">141,632 records &middot; Interactive map</span>
+        <span class="item-desc">The purpose of the PW Sidewalk data is for inventory of Sidewalks that are maintained within the City of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/crosswalks.html">
+        <span class="item-title">Crosswalks</span>
+        <span class="item-meta">7,624 records &middot; Interactive map</span>
+        <span class="item-desc">In conjunction with signs and other measures, crosswalk markings help to alert road users of a designated pedestrian crossing point across roadways a…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/downtown-parking.html">
+        <span class="item-title">Downtown Public Parking Facilities</span>
+        <span class="item-meta">14 records &middot; Interactive map</span>
+        <span class="item-desc">City-operated downtown San Antonio public parking garages and surface lots from CoSA ArcGIS Online.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/low-water-crossings.html">
+        <span class="item-title">Low Water Crossings</span>
+        <span class="item-meta">156 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical point dataset depicting the Low Water Crossings that are within the boundaries of the Federal Emergency Management Agency&#39;s (FEMA…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/major-thoroughfare-plan.html">
+        <span class="item-title">Major Thoroughfare Plan (MTP)</span>
+        <span class="item-meta">1,405 records &middot; Interactive map</span>
+        <span class="item-desc">This is a geographic database of San Antonio&#39;s Major Thoroughfare Plan, last updated February 6, 2014.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/pavements.html">
+        <span class="item-title">Pavement Condition Inventory</span>
+        <span class="item-meta">98,674 records &middot; Interactive map</span>
+        <span class="item-desc">The purpose of the PW (Public Works) Pavement data is an inventory of Pavements that are maintained within the City of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/row-inspector-boundaries.html">
+        <span class="item-title">Right-of-Way Inspector Boundaries</span>
+        <span class="item-meta">5 records &middot; Interactive map</span>
+        <span class="item-desc">The areas in this database represent the limits of the areas the inspectors are responsible for inspecting in San Antonio to be used in the current R…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/school-zones.html">
+        <span class="item-title">School Zones</span>
+        <span class="item-meta">926 records &middot; Interactive map</span>
+        <span class="item-desc">REDUCED SPEED SCHOOL ZONES The City establishes reduced speed school zones in the vicinity of designate school crosswalks to provide a safer crossing…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/severe-bicyclist-injury-areas.html">
+        <span class="item-title">Vision Zero Severe Bicyclist Injury Areas</span>
+        <span class="item-meta">14 records &middot; Interactive map</span>
+        <span class="item-desc">Severe Bicyclist injury crashes occurred on San Antonio roadways.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/severe-pedestrian-injury-areas.html">
+        <span class="item-title">Vision Zero Severe Pedestrian Injury Areas</span>
+        <span class="item-meta">166 records &middot; Interactive map</span>
+        <span class="item-desc">Severe Pedestrian injury crashes occurred on San Antonio roadways.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/streets.html">
+        <span class="item-title">Street Centerlines</span>
+        <span class="item-meta">92,216 records &middot; Interactive map</span>
+        <span class="item-desc">Streets maintained by Public Works.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/traffic-signs.html">
+        <span class="item-title">Traffic Signs</span>
+        <span class="item-meta">180,263 records &middot; Interactive map</span>
+        <span class="item-desc">Traffic signs are placed to provide roadway users information.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/traffic-speed-humps.html">
+        <span class="item-title">Traffic Speed Humps</span>
+        <span class="item-meta">2,439 records &middot; Interactive map</span>
+        <span class="item-desc">This feature class identifies all the Speed Humps (or speed breakers) are the common name for a family of traffic calming devices that use vertical d…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/traffic-supports.html">
+        <span class="item-title">Traffic Sign Supports</span>
+        <span class="item-meta">90,535 records &middot; Interactive map</span>
+        <span class="item-desc">Traffic supports are needed to provide roadway users sign information.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/txdot-bridges.html">
+        <span class="item-title">TxDOT National Bridge Inventory (SNBI) — Bexar County</span>
+        <span class="item-meta">2,406 records &middot; Interactive map</span>
+        <span class="item-desc">TxDOT Specifications for the National Bridge Inventory (SNBI) highway and roadway bridge locations across Bexar County, including facility carried, f…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/txdot-traffic-counts.html">
+        <span class="item-title">TxDOT Annual Average Daily Traffic (AADT) Counts (Bexar County)</span>
+        <span class="item-meta">893 records &middot; Interactive map</span>
+        <span class="item-desc">Texas Department of Transportation (TxDOT) Annual Average Daily Traffic (AADT) count stations in Bexar County, including multi-year historical traffi…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/via-transit-routes.html">
+        <span class="item-title">VIA Metropolitan Transit Bus &amp; Rapid Routes</span>
+        <span class="item-meta">88 records &middot; Interactive map</span>
+        <span class="item-desc">Public transit bus and VIA Primo rapid-corridor route geometries across San Antonio and Bexar County derived from VIA Metropolitan Transit&#39;s daily GT…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/via-transit-stops.html">
+        <span class="item-title">VIA Metropolitan Transit Stops</span>
+        <span class="item-meta">6,100 records &middot; Interactive map</span>
+        <span class="item-desc">Active VIA Metropolitan Transit bus stops and transit centers across San Antonio and Bexar County derived from VIA&#39;s daily GTFS feed (stops.txt joine…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/vision-zero-projects.html">
+        <span class="item-title">Vision Zero Safety Projects</span>
+        <span class="item-meta">365 records &middot; Interactive map</span>
+        <span class="item-desc">Through collaboration this is a dataset of location of Vision Zero projects to mitigate public safety.</span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="card" id="infrastructure-utilities" aria-labelledby="h-infrastructure-utilities">
+    <h2 id="h-infrastructure-utilities" style="margin-top:0;">Infrastructure, Parks &amp; Sensors (34)</h2>
+    <p class="lead" style="font-size:0.94rem;margin-bottom:0.85rem;">Stormwater drainage networks, Infrastructure Management Program (IMP) projects, municipal bond projects, parks and trails, and SmartSA streetlight sensor data.</p>
+    <ul class="list">
+      <li><a href="https://210maps.com/datasets/atlas-14-precipitation-areas.html">
+        <span class="item-title">NOAA Atlas 14 Precipitation Areas</span>
+        <span class="item-meta">5 records &middot; Interactive map</span>
+        <span class="item-desc">Atlas14PrecipitationAreas.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-county-capital-projects.html">
+        <span class="item-title">Bexar County Public Works Capital Improvement Projects (Flood &amp; Road CIPs)</span>
+        <span class="item-meta">91 records &middot; Interactive map</span>
+        <span class="item-desc">Active and completed Bexar County Public Works capital improvement project corridors covering flood-control low-water crossing (LWC) removals, draina…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bond-project-line.html">
+        <span class="item-title">Bond Projects (Current Lines)</span>
+        <span class="item-meta">134 records &middot; Interactive map</span>
+        <span class="item-desc">City of San Antonio Capital Improvements Program project data (spatial).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bond-project-lines.html">
+        <span class="item-title">Bond Project Lines</span>
+        <span class="item-meta">138 records &middot; Interactive map</span>
+        <span class="item-desc">City of San Antonio Capital Improvements Program project data (spatial).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bond-project-lines-2012.html">
+        <span class="item-title">2012 Bond Project Lines</span>
+        <span class="item-meta">60 records &middot; Interactive map</span>
+        <span class="item-desc">City of San Antonio Capital Improvements Program project data (spatial).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bond-project-points.html">
+        <span class="item-title">Bond Project Points</span>
+        <span class="item-meta">308 records &middot; Interactive map</span>
+        <span class="item-desc">City of San Antonio Capital Improvements Program project data (spatial).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bond-project-points-2012.html">
+        <span class="item-title">2012 Bond Project Points</span>
+        <span class="item-meta">92 records &middot; Interactive map</span>
+        <span class="item-desc">City of San Antonio Capital Improvements Program project data (spatial).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bond-projects.html">
+        <span class="item-title">Bond Projects (Current Points)</span>
+        <span class="item-meta">370 records &middot; Interactive map</span>
+        <span class="item-desc">City of San Antonio Capital Improvements Program project data (spatial).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/cchip.html">
+        <span class="item-title">CCHIP Capital Improvement Projects</span>
+        <span class="item-meta">20,365 records &middot; Interactive map</span>
+        <span class="item-desc">Check out the program website for more information: https://www.sanantonio.gov/CCDO/IncentivesandPrograms/CCHIP.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/fcc-bexar-broadband.html">
+        <span class="item-title">FCC Bexar County Broadband Availability (BDC Dec 2025, H3-8)</span>
+        <span class="item-meta">5,055 records &middot; Interactive map</span>
+        <span class="item-desc">Aggregated FCC Broadband Data Collection (December 2025 release) terrestrial broadband availability summarized across 5,055 Uber H3 Resolution 8 hexa…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/imp-alley-points.html">
+        <span class="item-title">IMP Alley Projects (Points)</span>
+        <span class="item-meta">228 records &middot; Interactive map</span>
+        <span class="item-desc">The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/imp-alleys.html">
+        <span class="item-title">IMP Alley Projects (Lines)</span>
+        <span class="item-meta">228 records &middot; Interactive map</span>
+        <span class="item-desc">The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/imp-drainage.html">
+        <span class="item-title">IMP Drainage Projects (Lines)</span>
+        <span class="item-meta">628 records &middot; Interactive map</span>
+        <span class="item-desc">The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/imp-drainage-points.html">
+        <span class="item-title">IMP Drainage Projects (Points)</span>
+        <span class="item-meta">628 records &middot; Interactive map</span>
+        <span class="item-desc">The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/imp-sidewalk-points.html">
+        <span class="item-title">IMP Sidewalk Projects (Points)</span>
+        <span class="item-meta">502 records &middot; Interactive map</span>
+        <span class="item-desc">The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/imp-sidewalks.html">
+        <span class="item-title">IMP Sidewalk Projects (Lines)</span>
+        <span class="item-meta">502 records &middot; Interactive map</span>
+        <span class="item-desc">The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/imp-street-points.html">
+        <span class="item-title">IMP Street Projects (Points)</span>
+        <span class="item-meta">5,453 records &middot; Interactive map</span>
+        <span class="item-desc">The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/imp-streets.html">
+        <span class="item-title">IMP Street Projects (Lines)</span>
+        <span class="item-meta">5,453 records &middot; Interactive map</span>
+        <span class="item-desc">The Infrastructure Management Program (IMP) is a five-year rolling program which focuses on the maintenance of San Antonio’s Infrastructure.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/mandatory-detention-areas.html">
+        <span class="item-title">Mandatory Detention Areas</span>
+        <span class="item-meta">19 records &middot; Interactive map</span>
+        <span class="item-desc">This is a geographical polygon dataset depicting the polygon boundaries of all mandatory detention areas within the City of San Antonio, and Bexar Co…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/mandatory-lid-areas.html">
+        <span class="item-title">Mandatory Low Impact Development (LID) Areas</span>
+        <span class="item-meta">10 records &middot; Interactive map</span>
+        <span class="item-desc">As per UDC Section 35-673, Low Impact Development (LID) is required for properties that are within River Improvement Overlay (RIO) Districts 1, 2, 4,…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/manholes.html">
+        <span class="item-title">Stormwater Manholes</span>
+        <span class="item-meta">33,102 records &middot; Interactive map</span>
+        <span class="item-desc">Manholes.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/neighborhood-improvement-bond-areas.html">
+        <span class="item-title">Neighborhood Improvement Bond Areas</span>
+        <span class="item-meta">12 records &middot; Interactive map</span>
+        <span class="item-desc">On May 6, 2017, voters approved Proposition 6 for the City’s 2017-2022 Bond Program, authorizing the city to issue bonds in the amount of $20 million…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/outfalls.html">
+        <span class="item-title">Stormwater Outfalls</span>
+        <span class="item-meta">17,069 records &middot; Interactive map</span>
+        <span class="item-desc">Outfalls.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/park-boundaries.html">
+        <span class="item-title">City Park Boundaries</span>
+        <span class="item-meta">337 records &middot; Interactive map</span>
+        <span class="item-desc">Park Boundaries including City of San Antonio, Bexar County, State of Texas, San Antonio River Authority, and National Parks.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/park-trailheads.html">
+        <span class="item-title">Park Trailheads</span>
+        <span class="item-meta">83 records &middot; Interactive map</span>
+        <span class="item-desc">City of San Antonio Parks and Recreation Department Offroad trailhead and parking data for bikes and pedestrians.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/park-trails.html">
+        <span class="item-title">Park Trails</span>
+        <span class="item-meta">4,976 records &middot; Interactive map</span>
+        <span class="item-desc">City of San Antonio Parks and Recreation Department/MPO Offroad trail data for bikes and pedestrians.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/smart-streetlights-air-quality.html">
+        <span class="item-title">SmartSA Street Light Sensors — Air Quality</span>
+        <span class="item-meta">2,457,587 records &middot; Interactive map</span>
+        <span class="item-desc">The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of th…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/smart-streetlights-flood.html">
+        <span class="item-title">SmartSA Street Light Sensors — Flood &amp; Water Level</span>
+        <span class="item-meta">439,167 records &middot; Interactive map</span>
+        <span class="item-desc">The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of th…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/smart-streetlights-sound-level.html">
+        <span class="item-title">SmartSA Street Light Sensors — Ambient Sound Level</span>
+        <span class="item-meta">2,474,979 records &middot; Interactive map</span>
+        <span class="item-desc">The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of th…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/smart-streetlights-weather.html">
+        <span class="item-title">SmartSA Street Light Sensors — Weather</span>
+        <span class="item-meta">2,443,701 records &middot; Interactive map</span>
+        <span class="item-desc">The SmartSA Smart Streetlight program pilots remote lighting controls, and five environmental sensor use-cases on up to 40 streetlights in each of th…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/spark-sites.html">
+        <span class="item-title">SPark School Park Sites</span>
+        <span class="item-meta">32 records &middot; Interactive map</span>
+        <span class="item-desc">This is a geographic database of SPark Sites within the City of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/storm-channels.html">
+        <span class="item-title">Stormwater Channels</span>
+        <span class="item-meta">12,381 records &middot; Interactive map</span>
+        <span class="item-desc">Stormwater Channels published by GIS Data.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/storm-inlets.html">
+        <span class="item-title">Stormwater Inlets</span>
+        <span class="item-meta">30,212 records &middot; Interactive map</span>
+        <span class="item-desc">This is a geographical point dataset depicting the Inlet location and infrastructure within San Antonio, Texas.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/stormwater-underground.html">
+        <span class="item-title">Underground Stormwater Pipes</span>
+        <span class="item-meta">39,399 records &middot; Interactive map</span>
+        <span class="item-desc">This is a geographical polyline dataset depicting the drainage systems and infrastructure within San Antonio, Texas.</span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="card" id="environment-agriculture" aria-labelledby="h-environment-agriculture">
+    <h2 id="h-environment-agriculture" style="margin-top:0;">Environment, Water &amp; Agriculture (26)</h2>
+    <p class="lead" style="font-size:0.94rem;margin-bottom:0.85rem;">FEMA floodplains, Edwards Aquifer zones, creeks and watersheds, USDA soils and cropland, ecoregions, TxGIO bare-earth LiDAR elevation, and 60 cm NAIP aerial imagery for Bexar County, Texas.</p>
+    <ul class="list">
+      <li><a href="https://210maps.com/datasets/bexar-halt-flood-sensors.html">
+        <span class="item-title">Bexar County HALT Flood Warning Sensors</span>
+        <span class="item-meta">93 records &middot; Interactive map</span>
+        <span class="item-desc">Locations and reporting status of Bexar County&#39;s 93 High Water Alert Lifesaving Technology (HALT) automated low-water crossing flood warning sensors…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/edwards-aquifer-wells-springs.html">
+        <span class="item-title">Edwards Aquifer Monitoring Wells, Springs &amp; Gauges</span>
+        <span class="item-meta">198 records &middot; Interactive map</span>
+        <span class="item-desc">Regional network of 198 Edwards Aquifer Authority (EAA) environmental monitoring sites — combining 67 groundwater monitoring wells (including the ico…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/edwards-aquifer-zones.html">
+        <span class="item-title">Edwards Aquifer Recharge, Contributing &amp; Artesian Zones</span>
+        <span class="item-meta">12 records &middot; Interactive map</span>
+        <span class="item-desc">Authoritative Edwards Aquifer Authority (EAA) regulatory hydrogeologic zone polygons covering the Contributing Zone, Recharge Zone, Contributing Zone…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/epa-bexar-ejscreen-walkability.html">
+        <span class="item-title">EPA EJScreen v2.32 Environmental Justice &amp; National Walkability Index (Bexar County Block Groups)</span>
+        <span class="item-meta">1,139 records &middot; Interactive map</span>
+        <span class="item-desc">All 1,139 Bexar County 2020 Census block groups (FIPS 48029) from U.S.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/fema-floodplains.html">
+        <span class="item-title">FEMA National Flood Hazard Layer (Bexar County)</span>
+        <span class="item-meta">8,390 records &middot; Interactive map</span>
+        <span class="item-desc">Regulatory FEMA National Flood Hazard Layer (NFHL) flood hazard zone polygons for Bexar County (DFIRM_ID=&#39;48029C&#39;), including 100-year Special Flood…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/flood-fatalities-bexar.html">
+        <span class="item-title">Flood-Related Fatalities in Bexar County (1993–Present)</span>
+        <span class="item-meta">53 records &middot; Interactive map</span>
+        <span class="item-desc">Historical geocoded record of 53 flood-related fatalities across San Antonio and Bexar County from 1993 through 2025/2026 published by City of San An…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/rrc-bexar-oil-gas-wells.html">
+        <span class="item-title">Texas RRC Oil &amp; Gas Wells, Orphan Wells &amp; Injection Wells (Bexar County)</span>
+        <span class="item-meta">12,248 records &middot; Interactive map</span>
+        <span class="item-desc">All 12,248 Railroad Commission of Texas (RRC) mapped oil and gas well surface locations in Bexar County (API LIKE &#39;029%&#39;), enriched with official RRC…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/rrc-bexar-pipelines.html">
+        <span class="item-title">Texas RRC Regulated Oil &amp; Gas Pipelines (Bexar County)</span>
+        <span class="item-meta">354 records &middot; Interactive map</span>
+        <span class="item-desc">354 Railroad Commission of Texas (RRC) regulated transmission and gathering pipeline segments intersecting Bexar County (665.1 total mapped miles), c…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sara-creeks-rivers.html">
+        <span class="item-title">SARA Creeks &amp; Rivers (San Antonio River Basin)</span>
+        <span class="item-meta">236 records &middot; Interactive map</span>
+        <span class="item-desc">236 named creeks, rivers, and tributary hydrography reaches across the San Antonio River Basin published by the San Antonio River Authority (SARA), d…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sara-flood-damage-centers.html">
+        <span class="item-title">SARA Watershed Master Plan Flood Damage Centers (Bexar County)</span>
+        <span class="item-meta">89 records &middot; Interactive map</span>
+        <span class="item-desc">89 prioritized Flood Damage Center polygons across Bexar County identified by the San Antonio River Authority (SARA) Watershed Master Plan (WMP), doc…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sara-lomr-flood-revisions.html">
+        <span class="item-title">SARA LOMR &amp; LOMC Floodplain Map Revisions (Bexar County)</span>
+        <span class="item-meta">470 records &middot; Interactive map</span>
+        <span class="item-desc">470 FEMA Letters of Map Revision (LOMR) and Letters of Map Change (LOMC) polygons in Bexar County tracked by the San Antonio River Authority (SARA),…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sara-river-parks-paddling.html">
+        <span class="item-title">SARA River Parks, Paddling Trails &amp; Mission Reach Access (Bexar County)</span>
+        <span class="item-meta">120 records &middot; Interactive map</span>
+        <span class="item-desc">Unified San Antonio River Authority (SARA) river recreation dataset for Bexar County combining 9 river park polygons, 8 official paddling trail segme…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sara-water-quality-stations.html">
+        <span class="item-title">SARA Water Quality Monitoring Stations &amp; Live River Telemetry (Bexar County)</span>
+        <span class="item-meta">161 records &middot; Interactive map</span>
+        <span class="item-desc">All 157 San Antonio River Authority (SARA) surface water quality monitoring stations in Bexar County from WQviewer_Stations_PROD, enriched with live…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sara-watersheds.html">
+        <span class="item-title">SARA Major Watersheds (San Antonio River Basin)</span>
+        <span class="item-meta">6 records &middot; Interactive map</span>
+        <span class="item-desc">Boundaries of the 6 major San Antonio River Authority (SARA) watershed master-planning basins — Upper San Antonio, Lower San Antonio, Salado, Leon, M…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/structures-in-floodplain.html">
+        <span class="item-title">Structures in the Floodplain (Bexar County)</span>
+        <span class="item-meta">9,508 records &middot; Interactive map</span>
+        <span class="item-desc">Point inventory of 9,508 residential, commercial, rural, and public structures mapped inside regulatory floodplains across San Antonio and Bexar Coun…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tceq-remediation-lpst.html">
+        <span class="item-title">TCEQ Remediation Programs (VCP, IHWCA, IOP, MSD) &amp; Leaking Petroleum Storage Tanks (Bexar County)</span>
+        <span class="item-meta">4,216 records &middot; Data table</span>
+        <span class="item-desc">Unified Bexar County environmental remediation register combining 1,843 TCEQ Leaking Petroleum Storage Tank (LPST) cases (32 open without closure dat…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tpwd-ecoregions.html">
+        <span class="item-title">TPWD Ecological Regions of Texas (Gould) — Bexar County</span>
+        <span class="item-meta">4 records &middot; Interactive map</span>
+        <span class="item-desc">Texas Parks and Wildlife Department (TPWD) Gould Ecoregions of Texas clipped to Bexar County.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/txgio-bexar-lidar-dem.html">
+        <span class="item-title">TxGIO 2021 Bexar County LiDAR Bare-Earth DEM (5m)</span>
+        <span class="item-meta">357.8 MB &middot; Satellite &amp; elevation imagery</span>
+        <span class="item-desc">Countywide 5-meter bare-earth Digital Elevation Model (DEM) covering 100% of Bexar County, Texas, mosaicked from 98 TxGIO StratMap 2021 2-foot airbor…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/txgio-bexar-naip-2024.html">
+        <span class="item-title">TxGIO / USDA NAIP 2024 Aerial Imagery Mosaic (Bexar County)</span>
+        <span class="item-meta">208.0 MB &middot; Satellite &amp; elevation imagery</span>
+        <span class="item-desc">Countywide 2024 true-color aerial orthoimagery mosaic covering 100% of Bexar County, Texas, built from 101 USDA Farm Service Agency (FSA) National Ag…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/txgio-wbd-watersheds.html">
+        <span class="item-title">Bexar County Watershed Boundaries (USGS WBD HUC12)</span>
+        <span class="item-meta">46 records &middot; Interactive map</span>
+        <span class="item-desc">USGS National Watershed Boundary Dataset (WBD) HUC12 subwatersheds distributed by TxGIO (2024 release) and clipped cleanly to Bexar County (46 subwat…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/usace-bexar-dams.html">
+        <span class="item-title">USACE National Inventory of Dams (Bexar County)</span>
+        <span class="item-meta">68 records &middot; Interactive map</span>
+        <span class="item-desc">All 68 dams in Bexar County from the U.S.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/usda-cropland-2024.html">
+        <span class="item-title">USDA NASS Cropland Data Layer 2024 (Bexar County)</span>
+        <span class="item-meta">1.4 MB &middot; Satellite &amp; elevation imagery</span>
+        <span class="item-desc">Annual 30-meter crop-specific and land-cover classification raster covering Bexar County, Texas (FIPS 48029) for the 2024 growing season, produced by…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/usda-ssurgo-soils.html">
+        <span class="item-title">USDA NRCS SSURGO Soil Survey (Bexar County TX029)</span>
+        <span class="item-meta">6,090 records &middot; Interactive map</span>
+        <span class="item-desc">Complete countywide USDA Natural Resources Conservation Service (NRCS) Soil Survey Geographic (SSURGO) dataset for Bexar County (TX029): 6,090 soil m…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/usfws-bexar-critical-habitat.html">
+        <span class="item-title">USFWS Endangered Species Final Critical Habitat (Bexar County)</span>
+        <span class="item-meta">9 records &middot; Interactive map</span>
+        <span class="item-desc">All 9 U.S.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/usfws-bexar-wetlands.html">
+        <span class="item-title">USFWS National Wetlands Inventory (Bexar County)</span>
+        <span class="item-meta">10,447 records &middot; Interactive map</span>
+        <span class="item-desc">Complete U.S.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/usgs-bexar-geology-karst.html">
+        <span class="item-title">USGS Geologic Atlas (1:250K), Balcones Fault Zone &amp; Carbonate Karst (Bexar County)</span>
+        <span class="item-meta">724 records &middot; Interactive map</span>
+        <span class="item-desc">Unified Bexar County bedrock geology, structural fault, and karst dataset combining 473 USGS/BEG Geologic Atlas of Texas (1:250,000) rock unit polygo…</span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="card" id="public-safety" aria-labelledby="h-public-safety">
+    <h2 id="h-public-safety" style="margin-top:0;">Public Safety (35)</h2>
+    <p class="lead" style="font-size:0.94rem;margin-bottom:0.85rem;">San Antonio Police Department (SAPD), Bexar County Sheriff (BCSO), and San Antonio Fire Department (SAFD) service records, fire stations, response districts, and public safety facilities.</p>
+    <ul class="list">
+      <li><a href="https://210maps.com/datasets/aampo-severe-crashes.html">
+        <span class="item-title">AAMPO Fatal &amp; Serious Injury (KA) Crashes (2019–2024)</span>
+        <span class="item-meta">7,239 records &middot; Interactive map</span>
+        <span class="item-desc">Geocoded fatal (K) and suspected serious injury (A) motor-vehicle, pedestrian, and bicyclist crashes across the Alamo Area Metropolitan Planning Orga…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bcso-incidents-30d.html">
+        <span class="item-title">Bexar County Sheriff&#39;s Office (BCSO) Incidents — Rolling 30 Days</span>
+        <span class="item-meta">10,553 records &middot; Interactive map</span>
+        <span class="item-desc">Rolling 30-day geocoded law enforcement incident locations reported by the Bexar County Sheriff&#39;s Office (maps.bexar.org/.../BCSO/Incidents/MapServer…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bcso-patrol-districts.html">
+        <span class="item-title">Bexar County Sheriff&#39;s Office (BCSO) Patrol Districts &amp; Sections</span>
+        <span class="item-meta">22 records &middot; Interactive map</span>
+        <span class="item-desc">Authoritative Bexar County Sheriff&#39;s Office (BCSO) operational patrol response districts (22 polygons) enriched with parent BCSO patrol sector metada…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-child-safety-zones.html">
+        <span class="item-title">Northeast Bexar Suburban Child Safety Zones (Schertz &amp; Universal City)</span>
+        <span class="item-meta">154 records &middot; Interactive map</span>
+        <span class="item-desc">Unified, source-tagged polygon catalog of municipal Child Safety Zone anchor sites across northeast Bexar County suburbs, combining the City of Scher…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-esd-fire-stations.html">
+        <span class="item-title">Bexar County ESD &amp; Suburban Municipal Fire Stations</span>
+        <span class="item-meta">56 records &middot; Interactive map</span>
+        <span class="item-desc">Point locations for 56 Emergency Services District (ESD) and suburban municipal fire stations serving unincorporated Bexar County and suburban enclav…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/bexar-municipal-crime-rates-2025.html">
+        <span class="item-title">Bexar County Municipal &amp; Unincorporated Crime Rates (2025)</span>
+        <span class="item-meta">29 records &middot; Interactive map</span>
+        <span class="item-desc">Interactive spatial choropleth joining 2025 Texas DPS &#39;Crime in Texas&#39; agency-level Index Crime counts, crime rates per 100,000 residents, clearances…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/fbi-bexar-hate-crimes.html">
+        <span class="item-title">FBI Reported Hate Crime Incidents — Bexar County Agencies (1991–2025)</span>
+        <span class="item-meta">704 records &middot; Data table</span>
+        <span class="item-desc">Incident-level bias-motivated crime records from the FBI Crime Data Explorer Hate Crime Statistics bulk release (hate_crime.zip, 1991–2025), filtered…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/fbi-bexar-leoka.html">
+        <span class="item-title">FBI LEOKA Law Enforcement Officers Assaulted — Bexar County Agencies (1995–2025)</span>
+        <span class="item-meta">941 records &middot; Data table</span>
+        <span class="item-desc">Annual agency-by-activity counts of law enforcement officers assaulted in the line of duty from the FBI Crime Data Explorer Law Enforcement Officers…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/fbi-bexar-police-staffing.html">
+        <span class="item-title">FBI Law Enforcement Employees &amp; Police Staffing — Bexar County Agencies (1960–2025)</span>
+        <span class="item-meta">1,374 records &middot; Data table</span>
+        <span class="item-desc">66-year annual panel (1960–2025) of sworn police officers, civilian personnel, total law enforcement employees, agency-served population, and officer…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/fbi-nibrs-bexar-arrests.html">
+        <span class="item-title">FBI NIBRS Arrestee Records — All 42 Bexar County Agencies (2018–2025)</span>
+        <span class="item-meta">133,547 records &middot; Data table</span>
+        <span class="item-desc">Incident-linked FBI NIBRS Group A and Group B arrestee records from annual Texas statewide extracts (2018–2025), filtered to all 42 verified Bexar Co…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/fbi-nibrs-bexar-incidents.html">
+        <span class="item-title">FBI NIBRS Reported Crime Incidents &amp; Offenses — All 42 Bexar County Agencies (2018–2025)</span>
+        <span class="item-meta">923,274 records &middot; Data table</span>
+        <span class="item-desc">Incident- and offense-level FBI National Incident-Based Reporting System (NIBRS) records from annual Texas statewide extracts (2018–2025), filtered t…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/fire-stations.html">
+        <span class="item-title">San Antonio Fire Stations</span>
+        <span class="item-meta">54 records &middot; Interactive map</span>
+        <span class="item-desc">Locations of San Antonio Fire Department (SAFD) fire stations across San Antonio, published on CoSA ArcGIS Online.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/good-neighbor-engagement-events.html">
+        <span class="item-title">Good Neighbor Engagement Events</span>
+        <span class="item-meta">50 records &middot; Data table</span>
+        <span class="item-desc">This data set contains community input about top public safety of concerns in their neighborhood.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/public-safety-facilities.html">
+        <span class="item-title">Public Safety Facilities</span>
+        <span class="item-meta">108 records &middot; Interactive map</span>
+        <span class="item-desc">This Dataset depicts the location of the San Antonio Fire Department stations and the San Antonio Police Department substations Public Safety Facilit…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/safd-areas.html">
+        <span class="item-title">SAFD Response Areas</span>
+        <span class="item-meta">12 records &middot; Interactive map</span>
+        <span class="item-desc">There are 8 SAFD Battalion Chief Adminstrative Areas.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/safd-areas-of-responsibility.html">
+        <span class="item-title">SAFD Areas of Responsibility</span>
+        <span class="item-meta">53 records &middot; Interactive map</span>
+        <span class="item-desc">This is a polygon dataset depicting the boundaries of the fire stations and there administrative areas.for the San Antonio Fire Department.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/safd-arson-investigations.html">
+        <span class="item-title">SAFD Arson Investigations</span>
+        <span class="item-meta">1,475 records &middot; Data table</span>
+        <span class="item-desc">Fire arson report data.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/safd-battalion-aor.html">
+        <span class="item-title">SAFD Battalion Areas of Responsibility</span>
+        <span class="item-meta">8 records &middot; Interactive map</span>
+        <span class="item-desc">The administrative boundaries are the product of a Dissolve on the SAFDAreasOfResponsibility Feature Class using the Battalion attribute.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/safd-calls-for-service.html">
+        <span class="item-title">SAFD Calls for Service</span>
+        <span class="item-meta">1,214,511 records &middot; Data table</span>
+        <span class="item-desc">Fire calls for service within SAFD jurisdiction.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/safd-inspections.html">
+        <span class="item-title">SAFD Fire Inspections</span>
+        <span class="item-meta">74,140 records &middot; Data table</span>
+        <span class="item-desc">Fire inspection report data.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sapd-arrests.html">
+        <span class="item-title">SAPD Arrests</span>
+        <span class="item-meta">216,813 records &middot; Data table</span>
+        <span class="item-desc">Police arrest reports data.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sapd-bike-patrol-districts.html">
+        <span class="item-title">SAPD Bike Patrol Districts</span>
+        <span class="item-meta">12 records &middot; Interactive map</span>
+        <span class="item-desc">The SAPD Bike Patrol Areas are not used as beats, districts, etc, but rather as areas to help break apart their service area.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sapd-calls-for-service.html">
+        <span class="item-title">SAPD Calls for Service</span>
+        <span class="item-meta">6,577,152 records &middot; Data table</span>
+        <span class="item-desc">Police calls for service within SAPD jurisdiction.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sapd-calls-recent-7d.html">
+        <span class="item-title">SAPD Calls for Service — Rolling 7-Day Geocoded Points</span>
+        <span class="item-meta">21,913 records &middot; Interactive map</span>
+        <span class="item-desc">Rolling 7-day snapshot of geocoded San Antonio Police Department (SAPD) calls for service from CoSA&#39;s public ArcGIS Online FeatureServer (CFS_SAPD_7D…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sapd-districts.html">
+        <span class="item-title">SAPD Patrol Districts</span>
+        <span class="item-meta">115 records &middot; Interactive map</span>
+        <span class="item-desc">This is a polygon dataset depicting the polygon boundaries of the patrol districts for the San Antonio Police Department.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sapd-offenses.html">
+        <span class="item-title">SAPD Reported Offenses</span>
+        <span class="item-meta">569,748 records &middot; Data table</span>
+        <span class="item-desc">Police offense reports data.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sapd-saffe-zones.html">
+        <span class="item-title">SAPD SAFFE Zones</span>
+        <span class="item-meta">88 records &middot; Interactive map</span>
+        <span class="item-desc">The central core of SAPD&#39;s Community Policing activities is the SAFFE (San Antonio Fear Free Environment) Unit.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sapd-service-areas.html">
+        <span class="item-title">SAPD Service Areas</span>
+        <span class="item-meta">7 records &middot; Interactive map</span>
+        <span class="item-desc">This is a polygon dataset depicting the polygon boundaries of the six substations for the San Antonio Police Department.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/schertz-pd-beats.html">
+        <span class="item-title">Schertz Police Department Patrol Beats &amp; Regional Response Areas</span>
+        <span class="item-meta">42 records &middot; Interactive map</span>
+        <span class="item-desc">Authoritative Computer-Aided Dispatch (CAD) police patrol beats and regional mutual-aid response polygons published by the City of Schertz GIS (PD_Re…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tcole-bexar-traffic-stops.html">
+        <span class="item-title">TCOLE Annual Traffic Stops &amp; Racial Profiling Reports (Bexar County, 2011–2025)</span>
+        <span class="item-meta">912 records &middot; Data table</span>
+        <span class="item-desc">Fifteen-year longitudinal panel (2011–2025) of Texas Commission on Law Enforcement (TCOLE) Annual Racial Profiling &amp; Motor Vehicle Stop Reports cover…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tx-dps-bexar-cch-statutes.html">
+        <span class="item-title">Texas DPS CCH Bexar County Arrests &amp; Convictions by Penal Code Statute (2023–2025)</span>
+        <span class="item-meta">1,382 records &middot; Data table</span>
+        <span class="item-desc">Unified Bexar County table of Texas Department of Public Safety Computerized Criminal History (CCH) annual arrest and conviction counts broken down b…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tx-dps-bexar-crime-by-agency.html">
+        <span class="item-title">Texas DPS Crime in Texas by Agency (Bexar County, 2019–2025)</span>
+        <span class="item-meta">242 records &middot; Data table</span>
+        <span class="item-desc">Seven-year annual panel (2019–2025) of Texas Department of Public Safety (DPS) &#39;Crime in Texas&#39; Crime by Jurisdiction statistics covering all Bexar C…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tx-oag-bexar-custodial-deaths.html">
+        <span class="item-title">Texas OAG Custodial Deaths Report (Bexar County, 2005–2025)</span>
+        <span class="item-meta">544 records &middot; Data table</span>
+        <span class="item-desc">Deduplicated statutory Texas Office of the Attorney General (OAG) Custodial Death Reports (Tex.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tx-oag-bexar-officer-shootings.html">
+        <span class="item-title">Texas OAG Officer-Involved Shootings (Bexar County, 2015–2024)</span>
+        <span class="item-meta">218 records &middot; Interactive map</span>
+        <span class="item-desc">Geocoded Bexar County peace officer-involved shooting (OIS) incidents from September 2015 through July 2024 compiled from statutory Texas Office of t…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tx-oca-bexar-criminal-caseloads.html">
+        <span class="item-title">Texas OCA Bexar County Criminal Court Caseloads (2018–2026)</span>
+        <span class="item-meta">96 records &middot; Data table</span>
+        <span class="item-desc">Nine-year time series (2018–2026) of Bexar County District (felony) and County (misdemeanor) criminal court dockets published by the Texas Office of…</span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="card" id="city-services-permits" aria-labelledby="h-city-services-permits">
+    <h2 id="h-city-services-permits" style="margin-top:0;">City Services &amp; Permits (13)</h2>
+    <p class="lead" style="font-size:0.94rem;margin-bottom:0.85rem;">SA311 service requests, address points, Development Services building permits and plan reviews, Board of Adjustment cases, public libraries, schools, and animal shelter intake.</p>
+    <ul class="list">
+      <li><a href="https://210maps.com/datasets/addresses.html">
+        <span class="item-title">San Antonio Address Points</span>
+        <span class="item-meta">626,168 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical point dataset depicting Addresses of San Antonio, Texas.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/board-of-adjustments.html">
+        <span class="item-title">Board of Adjustment Cases</span>
+        <span class="item-meta">1,191 records &middot; Data table</span>
+        <span class="item-desc">The Board of Adjustment (BOA) holds quasi-judicial public hearings to determine requests made by property owners in the City of San Antonio for speci…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/building-permit-applications.html">
+        <span class="item-title">Building Permit Applications Submitted</span>
+        <span class="item-meta">65,299 records &middot; Interactive map</span>
+        <span class="item-desc">The City requires permits for commercial and residential development, such as new single-family homes, commercial construction, remodels, additions a…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/building-permits.html">
+        <span class="item-title">Building Permits Issued</span>
+        <span class="item-meta">528,027 records &middot; Interactive map</span>
+        <span class="item-desc">The City requires permits for commercial and residential development, such as new single-family homes, commercial construction, remodels, additions a…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/daily-shelter-intake.html">
+        <span class="item-title">Animal Care Services Daily Shelter Intake</span>
+        <span class="item-meta">1,469 records &middot; Data table</span>
+        <span class="item-desc">Performance Measures show the most recent data on critical metrics relevant to services and operations at the City of San Antonio.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/hhsc-bexar-childcare.html">
+        <span class="item-title">TX HHSC Licensed Childcare Facilities (Bexar County)</span>
+        <span class="item-meta">841 records &middot; Interactive map</span>
+        <span class="item-desc">Active licensed childcare centers, child-care homes, and residential care operations in Bexar County, Texas from the Texas Health and Human Services…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/libraries.html">
+        <span class="item-title">San Antonio Public Libraries</span>
+        <span class="item-meta">30 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical point dataset depicting the location of the branch libraries of San Antonio, Texas.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/library-branches.html">
+        <span class="item-title">San Antonio Public Library Branches with Amenities</span>
+        <span class="item-meta">31 records &middot; Interactive map</span>
+        <span class="item-desc">San Antonio Public Library (SAPL) branch locations (31 branches) from CoSA ArcGIS Online.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/preliminary-plan-reviews.html">
+        <span class="item-title">Preliminary Plan Review Meetings</span>
+        <span class="item-meta">204 records &middot; Interactive map</span>
+        <span class="item-desc">Preliminary Development Plan Review (PDPR) and Preliminary Plan Review (PPR) meetings offer opportunities for the owner and/or owner’s agent(s) to me…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/service-calls-311.html">
+        <span class="item-title">311 Service Calls</span>
+        <span class="item-meta">518,196 records &middot; Interactive map</span>
+        <span class="item-desc">311 Customer Service connects citizens with specially-trained customer service representatives ready to assist and facilitate City services including…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tea-bexar-school-ratings.html">
+        <span class="item-title">TEA Bexar County A–F School Accountability Ratings (SY 2024–2025)</span>
+        <span class="item-meta">520 records &middot; Interactive map</span>
+        <span class="item-desc">Texas Education Agency (TEA) SY 2024–2025 A–F campus accountability ratings and domain scores for all 520 rated public and open-enrollment charter sc…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tea-public-schools.html">
+        <span class="item-title">Texas Education Agency Public &amp; Charter Schools (Bexar County)</span>
+        <span class="item-meta">550 records &middot; Interactive map</span>
+        <span class="item-desc">Geocoded public and charter school campuses in Bexar County published by the Texas Education Agency (TEA) for the 2023–2024 school year.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tree-variance-requests.html">
+        <span class="item-title">Tree Variance Requests</span>
+        <span class="item-meta">364 records &middot; Data table</span>
+        <span class="item-desc">Variances are not waivers or exceptions.</span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="card" id="economy-demographics" aria-labelledby="h-economy-demographics">
+    <h2 id="h-economy-demographics" style="margin-top:0;">Economy &amp; Demographics (29)</h2>
+    <p class="lead" style="font-size:0.94rem;margin-bottom:0.85rem;">Census tract equity indicators, Tax Increment Reinvestment Zones (TIRZ), Opportunity Zones, economic development incentives, employment, income, food access, and business metrics.</p>
+    <ul class="list">
+      <li><a href="https://210maps.com/datasets/access-to-capital.html">
+        <span class="item-title">Access to Capital by Census Tract</span>
+        <span class="item-meta">11,103 records &middot; Data table</span>
+        <span class="item-desc">Federal small business lending amounts by census tract.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/business-by-zip-code.html">
+        <span class="item-title">Businesses by ZIP Code</span>
+        <span class="item-meta">101 records &middot; Data table</span>
+        <span class="item-desc">Number of business establishments by zip code.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/businesses-by-industry.html">
+        <span class="item-title">Businesses by Industry</span>
+        <span class="item-meta">48 records &middot; Data table</span>
+        <span class="item-desc">Payrolled business locations in San Antonio and its peer cities.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/capital-data.html">
+        <span class="item-title">Small Business Capital Data by Census Tract</span>
+        <span class="item-meta">18,352 records &middot; Data table</span>
+        <span class="item-desc">San Antonio small business loans from 2011 to 2020.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/census-tracts-equity-variables.html">
+        <span class="item-title">Bexar County Census Tracts — Equity Variables</span>
+        <span class="item-meta">375 records &middot; Interactive map</span>
+        <span class="item-desc">Bexar County Census Tracts enriched with City of San Antonio Equity Atlas demographic and socioeconomic indicators.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/economic-development-incentive-metrics.html">
+        <span class="item-title">Economic Development Incentive Metrics</span>
+        <span class="item-meta">6 records &middot; Data table</span>
+        <span class="item-desc">Economic Development Department active agreements and funds of active incentive agreements.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/economic-development-incentives.html">
+        <span class="item-title">Economic Development Incentives and Chapter 380 Programs</span>
+        <span class="item-meta">56 records &middot; Data table</span>
+        <span class="item-desc">Active Incentive Agreements | Economic Development Department.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/economic-performance-metrics.html">
+        <span class="item-title">Economic Development Performance Metrics and Outcomes</span>
+        <span class="item-meta">258 records &middot; Data table</span>
+        <span class="item-desc">EDD performance metrics outcomes.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/education-levels.html">
+        <span class="item-title">Educational Attainment Levels</span>
+        <span class="item-meta">46 records &middot; Data table</span>
+        <span class="item-desc">Education level data for San Antonio, US, Texas and peer cities.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/employment-data.html">
+        <span class="item-title">San Antonio Employment Data</span>
+        <span class="item-meta">2,684 records &middot; Data table</span>
+        <span class="item-desc">Payrolled business locations in San Antonio and its peer cities.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/firm-ownership.html">
+        <span class="item-title">Firm Ownership Demographics</span>
+        <span class="item-meta">144 records &middot; Data table</span>
+        <span class="item-desc">Business ownership demographics for San Antonio and peer cities.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/gdp-satx-and-peers.html">
+        <span class="item-title">Gross Domestic Product — San Antonio and Peer Cities</span>
+        <span class="item-meta">88 records &middot; Data table</span>
+        <span class="item-desc">San Antonio and peer city Gross Regional/Domestic Product and percent change.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/graduates-satx-and-peers.html">
+        <span class="item-title">College Graduates — San Antonio and Peer Cities</span>
+        <span class="item-meta">80 records &middot; Data table</span>
+        <span class="item-desc">San Antonio and peer city program graduates.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/hud-chas-housing-burden.html">
+        <span class="item-title">HUD CHAS Housing Cost Burden by Census Tract (Bexar County)</span>
+        <span class="item-meta">375 records &middot; Interactive map</span>
+        <span class="item-desc">HUD Comprehensive Housing Affordability Strategy (CHAS) 5-year ACS custom tabulations across all 375 Bexar County Census tracts.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/hud-fair-market-rents.html">
+        <span class="item-title">HUD Small Area Fair Market Rents by ZIP (Bexar County)</span>
+        <span class="item-meta">83 records &middot; Interactive map</span>
+        <span class="item-desc">HUD Small Area Fair Market Rents (SAFMRs) and 90%/110% Housing Choice Voucher payment standard bands by ZIP Code Tabulation Area (ZCTA) for Bexar Cou…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/hud-opportunity-zones.html">
+        <span class="item-title">HUD Qualified Opportunity Zones (Bexar County)</span>
+        <span class="item-meta">24 records &middot; Interactive map</span>
+        <span class="item-desc">Official federal Qualified Opportunity Zone (QOZ) census tract boundaries designated in Bexar County, Texas under the 2017 Tax Cuts and Jobs Act (24…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/inclusive-growth-area.html">
+        <span class="item-title">Inclusive Growth Area</span>
+        <span class="item-meta">1 records &middot; Interactive map</span>
+        <span class="item-desc">Chapter 312 of the Texas Tax Code authorizes local governments to abate up to 100% of ad valorem property taxes on the value of new property improvem…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/inclusive-growth-area-tiers.html">
+        <span class="item-title">Inclusive Growth Area Tiers</span>
+        <span class="item-meta">3 records &middot; Interactive map</span>
+        <span class="item-desc">Tier I: Zip code tabulation areas within the IGA that exhibit 20% or greater percentage of population in poverty, all census tracts established as Op…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/income-computer-access.html">
+        <span class="item-title">Household Income and Computer Access</span>
+        <span class="item-meta">320 records &middot; Data table</span>
+        <span class="item-desc">San Antonio and peer city income, poverty, and computer access data.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/median-income.html">
+        <span class="item-title">Median Household Income</span>
+        <span class="item-meta">58 records &middot; Data table</span>
+        <span class="item-desc">Median household income of San Antonio, Texas, US, and peer cities.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/occupation-data.html">
+        <span class="item-title">San Antonio Occupation Data</span>
+        <span class="item-meta">50 records &middot; Data table</span>
+        <span class="item-desc">Employment, hourly earnings, employment concentration in industry sectors by occupation.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/opportunity-zones.html">
+        <span class="item-title">Federal Opportunity Zones</span>
+        <span class="item-meta">24 records &middot; Interactive map</span>
+        <span class="item-desc">OpportunityZone.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/peer-city-industry-data.html">
+        <span class="item-title">Peer City Industry Comparison</span>
+        <span class="item-meta">40 records &middot; Data table</span>
+        <span class="item-desc">Payrolled businesses, employment concentration, jobs, percent change, competitive effect, GDP per strategic industry cluster and city.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/satx-industry-clusters.html">
+        <span class="item-title">San Antonio Industry Clusters</span>
+        <span class="item-meta">5 records &middot; Data table</span>
+        <span class="item-desc">Jobs, employment percentage change, average earnings, and GDP for San Antonio strategic industry clusters.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/sbeda-annual-report.html">
+        <span class="item-title">SBEDA Annual Report</span>
+        <span class="item-meta">17 records &middot; Data table</span>
+        <span class="item-desc">“Small Business Economic Development Advocacy (SBEDA) provides access to City contracts by promoting the participation of eligible local small, minor…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tax-increment-reinvestment-zones.html">
+        <span class="item-title">Tax Increment Reinvestment Zones (TIRZ)</span>
+        <span class="item-meta">21 records &middot; Interactive map</span>
+        <span class="item-desc">This is a graphical polygon dataset of the Tax Improvement Reinvestment Zone (TIRZ) which is a geographic area of the zone covers approximately 5.53…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/tx-bexar-mixed-beverage-sales.html">
+        <span class="item-title">Texas Comptroller Mixed Beverage Gross Receipts (Bexar County)</span>
+        <span class="item-meta">275,547 records &middot; Data table</span>
+        <span class="item-desc">Monthly Mixed Beverage Gross Receipts tax filings for every permitted bar, restaurant, hotel, venue, and club in Bexar County, Texas (San Antonio plu…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/usda-food-access.html">
+        <span class="item-title">USDA Food Access Research Atlas (Bexar County Census Tracts)</span>
+        <span class="item-meta">375 records &middot; Interactive map</span>
+        <span class="item-desc">USDA Economic Research Service (ERS) Food Access Research Atlas — 2025 SNAP-Authorized Retailer Access Map (SRAM) spatially joined to all 375 Bexar C…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/usda-snap-farmers-markets.html">
+        <span class="item-title">USDA SNAP-Authorized Retailers &amp; Farmers Markets (Bexar County)</span>
+        <span class="item-meta">1,263 records &middot; Interactive map</span>
+        <span class="item-desc">Unified Bexar County food-access point layer combining active USDA Food and Nutrition Service (FNS) SNAP-authorized retail locations (supermarkets, g…</span>
+      </a></li>
+    </ul>
+  </section>
+  <section class="card" id="public-health" aria-labelledby="h-public-health">
+    <h2 id="h-public-health" style="margin-top:0;">Public Health (17)</h2>
+    <p class="lead" style="font-size:0.94rem;margin-bottom:0.85rem;">San Antonio Metropolitan Health District and Bexar County COVID-19 surveillance, lab testing, vaccinations, mortality archives, and public health timelines.</p>
+    <ul class="list">
+      <li><a href="https://210maps.com/datasets/cdc-places-bexar.html">
+        <span class="item-title">CDC PLACES Chronic Disease &amp; Health Indicators by Tract (Bexar County, 2025)</span>
+        <span class="item-meta">375 records &middot; Interactive map</span>
+        <span class="item-desc">CDC PLACES 2025 Release small-area model-based health estimates joined to all 375 Bexar County Census tracts (US Census TIGERweb).</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-age-groups-tracker.html">
+        <span class="item-title">COVID-19 Cases and Deaths by Age Group</span>
+        <span class="item-meta">35 records &middot; Data table</span>
+        <span class="item-desc">TO DOWNLOAD THE DATASET, CLICK ON THE &quot;Download&quot; BUTTON CoVID-19 Cases and Deaths reported weekly grouped by Age.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-cases-by-zip-code.html">
+        <span class="item-title">Bexar County COVID-19 Cases by ZIP Code</span>
+        <span class="item-meta">73 records &middot; Interactive map</span>
+        <span class="item-desc">BexarCountyZipCodes_EnrichClip.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-daily-surveillance.html">
+        <span class="item-title">COVID-19 Daily Surveillance Data</span>
+        <span class="item-meta">1,051 records &middot; Data table</span>
+        <span class="item-desc">This is the daily information that are used in the public CoVID-19 Surveillance, Trends, and Progress and Warnings Dashboards.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-deaths-by-zip-code.html">
+        <span class="item-title">COVID-19 Deaths by ZIP Code</span>
+        <span class="item-meta">66 records &middot; Interactive map</span>
+        <span class="item-desc">BexarCountyZipCodes_EnrichClip.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-deaths-by-zip-code-under-5.html">
+        <span class="item-title">COVID-19 Deaths by ZIP Code (Counts Under 5)</span>
+        <span class="item-meta">12 records &middot; Interactive map</span>
+        <span class="item-desc">BexarCountyZipCodes_EnrichClip.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-event-dates.html">
+        <span class="item-title">COVID-19 Event Timeline</span>
+        <span class="item-meta">216 records &middot; Data table</span>
+        <span class="item-desc">TO DOWNLOAD THE DATASET, CLICK ON THE &quot;Download&quot; BUTTON Formerly Onset Dates; this is a dataset that is updated weekly that contains two statistics:…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-event-dates-public.html">
+        <span class="item-title">COVID-19 Public Event Timeline</span>
+        <span class="item-meta">953 records &middot; Data table</span>
+        <span class="item-desc">TO DOWNLOAD THE DATASET, CLICK ON THE &quot;Download&quot; BUTTON Formerly Onset Dates; this is a dataset that is updated weekly that contains two statistics:…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-race-ethnicity-tracker.html">
+        <span class="item-title">COVID-19 Cases and Deaths by Race and Ethnicity</span>
+        <span class="item-meta">35 records &middot; Data table</span>
+        <span class="item-desc">TO DOWNLOAD THE DATASET, CLICK ON THE &quot;Download&quot; BUTTON CoVID-19 Cases and Deaths reported weekly grouped by Race/Ethnicity.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-vaccinations-by-zip-code.html">
+        <span class="item-title">COVID-19 Vaccinations by ZIP Code</span>
+        <span class="item-meta">74 records &middot; Interactive map</span>
+        <span class="item-desc">BexarCountyZipCodes_EnrichClip.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-vaccinations-county-stats.html">
+        <span class="item-title">COVID-19 County Vaccination Statistics</span>
+        <span class="item-meta">28 records &middot; Data table</span>
+        <span class="item-desc">This table contains the data of individuals that have been vaccinated in Bexar County by age group, gender, race/ethnicity, and is updated weekly by…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-vaccinations-county-stats-share.html">
+        <span class="item-title">COVID-19 County Vaccination Time Series</span>
+        <span class="item-meta">2,099 records &middot; Data table</span>
+        <span class="item-desc">This table contains the data of individuals that have been vaccinated in Bexar County by age group, gender, race/ethnicity, and is updated weekly by…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-vaccinations-county-summary.html">
+        <span class="item-title">COVID-19 County Vaccination Summary</span>
+        <span class="item-meta">26 records &middot; Data table</span>
+        <span class="item-desc">{{description}}.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-vaccinations-weekly-totals.html">
+        <span class="item-title">COVID-19 Weekly Vaccination Totals</span>
+        <span class="item-meta">115 records &middot; Data table</span>
+        <span class="item-desc">This table contains the number of individuals vaccinated against COVID-19 with at least one dose and the number fully vaccinated and is updated on a…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-weekly-data.html">
+        <span class="item-title">COVID-19 Weekly Summary Data</span>
+        <span class="item-meta">144 records &middot; Data table</span>
+        <span class="item-desc">TO DOWNLOAD THE DATASET, CLICK ON THE &quot;Download&quot; BUTTON This is the weekly information that is used in the public CoVID-19 Surveillance, Trends, and…</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-weekly-lab-testing.html">
+        <span class="item-title">COVID-19 Weekly Lab Testing Data</span>
+        <span class="item-meta">160 records &middot; Data table</span>
+        <span class="item-desc">TO DOWNLOAD THE DATASET, CLICK ON THE &quot;Download&quot; BUTTON Weekly COVID-19 lab testing of San Antonio residents.</span>
+      </a></li>
+      <li><a href="https://210maps.com/datasets/covid-19-weekly-surveillance.html">
+        <span class="item-title">COVID-19 Weekly Surveillance Data</span>
+        <span class="item-meta">211 records &middot; Interactive map</span>
+        <span class="item-desc">TO DOWNLOAD THE DATASET, CLICK ON THE &quot;Download&quot; BUTTON This is the weekly information that is used in the public CoVID-19 Surveillance and Progress…</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <div class="footer-row">
+    <span>210maps — Community open-data mirror for San Antonio &amp; Bexar County, not an official City website.</span>
+    <span>
+      <a href="https://data.sanantonio.gov/">data.sanantonio.gov</a> &middot;
+      <a href="https://210maps.com/llms.txt">For AI &amp; LLMs (llms.txt)</a>
+    </span>
+  </div>
+  <div class="credit-bar">
+    <span>Built by <a href="https://isaac.earth">Isaac Corley</a></span>
+  </div>
+</footer>
+</body>
+</html>
